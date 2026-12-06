@@ -19,6 +19,11 @@ there, `#/about` loads with no failed requests and the right title.
   360 px and 1280 px.
 - **Not verified:** the token constants (~560 text, ~125 output) are estimates from the code, not measured with a real key.
 
+## 2026-12-06: fast Linux checks on every push
+
+`.github/workflows/linux-tests.yml` (Python tests + ruff, website cost-model tests + build, `ubuntu-latest`). Verified: the same commands pass locally (260 tests, ruff clean,
+8 website tests, site builds); the first GitHub run's result is checked in the next note.
+
 ## 2026-12-06: Screen Recording permission check
 
 - **Why:** the most likely first-run failure. Without the permission macOS gives only the desktop picture, so the AI describes an empty desktop

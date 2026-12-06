@@ -1,0 +1,37 @@
+name: Linux tests
+
+# Fast checks on every push and pull request, on a cheap Linux runner: the Python tests, lint, and the website's tests and build.
+# (The macOS job in ci.yml and the Mac app build in build-mac.yml cover what only a Mac can.)
+on:
+  push:
+    branches: ["claude/**", main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment
+        run: sh scripts/dev_env.sh --py
+      - name: Tests
+        run: .venv/bin/python -m unittest discover -s tests
+      - name: Lint
+        run: .venv/bin/ruff check .
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dependencies
+        run: sh scripts/dev_env.sh --site
+      - name: Cost model tests
+        run: node --test website/tests/*.test.js
+      - name: Build
+        run: cd website && npx vite build --outDir /tmp/site-check --emptyOutDir
