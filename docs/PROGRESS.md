@@ -13,6 +13,7 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
   the import selftest includes `core.budget`. Docs page "Spending limit" mentions the in-app limit (true in code, no price/plan claims).
 - **Why:** the user pays their own API bill; a forgotten session should not run up a bill silently. $3 is roughly a day of very heavy use (a calm hour is ~$0.09).
 - **Verified:** `.venv/bin/python -m unittest discover -s tests` 272 tests OK (12 new in `tests/test_budget.py`); `ruff check .` clean; `py_compile gui.py onitry_app.py`.
+- **CI (read via the public REST API):** `Linux tests` (python, website incl. axe a11y) succeeded on fe096c6, the first run of that workflow; the extensions repo's new `Tests` workflow (unit + e2e on ubuntu) succeeded on 3d7cd6d.
 - **Not verified:** the dialogs and the Settings field on a real Mac (tkinter is unavailable on Linux; the Mac build's `--selftest-gui` is the check, see CI);
   an actual limit trip with a real key.
 
