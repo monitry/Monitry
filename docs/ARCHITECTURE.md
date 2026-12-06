@@ -97,7 +97,8 @@ estimate and says so. If `interval.py` constants, `PRICING` or the prompt size c
 (`node --test website/tests/*.test.js`).
 
 Build: `sh scripts/dev_env.sh --site` (`npm ci`), then `npx vite build --outDir /tmp/x --emptyOutDir`. (History once held a
-macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignored.) Hosting: the `website-deploy` branch holds static build output for Porkbun.
+macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignored.) Vite `base` is `"./"` (relative asset and favicon paths: works at a domain root or in a sub-folder; verified by serving a build from `/onitry/`);
+`public/robots.txt` allows everything. Hosting: the `website-deploy` branch holds static build output for Porkbun.
 
 ## Legacy (not used by the free edition)
 

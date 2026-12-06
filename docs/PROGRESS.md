@@ -5,6 +5,11 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: site works from a sub-folder
+
+`website/vite.config.js` `base: "./"` (QA had noted the absolute `/favicon.svg`), `website/public/robots.txt`. Verified: built to `/onitry/`, served from
+there, `#/about` loads with no failed requests and the right title.
+
 ## 2026-12-06: cost estimator on the Docs page
 
 - **What:** an interactive "Estimate your cost" widget (hours/day, days/month, how often you drift, screenshot size) in Docs section 7.
