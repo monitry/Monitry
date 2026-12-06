@@ -26,7 +26,9 @@ there, `#/about` loads with no failed requests and the right title.
 - **What:** `capture/permission.py` (CoreGraphics preflight/request via ctypes), `gui.py` (`_screen_permission_ok`, `_show_permission_dialog`,
   called from `_start`), `onitry_app.py` (`--selftest-gui`, and `capture.permission` in `--selftest`), workflow step that runs it, Docs "Permissions" text.
 - **Verified:** `tests/test_permission.py` (6 tests, fake CoreGraphics): 260 tests pass, `ruff` clean, `py_compile` of `gui.py`.
-- **Verification by CI:** see the PROGRESS note below once the run finishes (the dialog code can only run on a Mac).
+- **Verified by CI (run `47662614486`, commit `8387435`):** both macOS jobs (Apple Silicon and Intel) passed the new step that runs `Onitry --selftest-gui`: the real
+  window and `_show_permission_dialog()` were built in a screen session and the app exited 0. So the dialog code runs without a Python error on a Mac. (The CI log
+  with the printed permission state needs a signed-in GitHub session; only the pass/fail is visible without one.)
 - **Not verified:** that the real macOS prompt appears, that the Settings link opens the right page, and that preflight reports correctly for the
   bundled app; needs a person on a Mac.
 
