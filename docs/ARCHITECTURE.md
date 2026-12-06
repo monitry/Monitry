@@ -42,6 +42,14 @@ is the start check and makes no network call. `import config` must not import `c
 - First check ~5 s after start. `core/interval.py` `AdaptiveInterval`: base 10 s (`MIN_INTERVAL`), +10 s per check up to 120 s
   (`MAX_INTERVAL`), wait = base x U(0.4, 1.6), floor 10 s minus API time; off-task snaps base to 10 s.
 - `core/idle.py`: reads `ioreg` idle time; checks are skipped after 300 s (`IDLE_THRESHOLD_SECONDS`); fails open.
+- **Spending limit** (`core/budget.py`): setting `session_cost_cap` in `settings.json` (dollars; absent = `DEFAULT_CAP` $3; 0 = none; junk/negative
+  falls back to the default, never to "no limit"). `gui.py` loads it as `self.session_cap`; `_monitor_loop` sets `over_budget =
+  budget.exceeded(cost, cap)` after each successful check, and after handling that check posts `("budget_stop", cost, cap)` and breaks;
+  `_poll_queue` -> `_on_budget_reached` stops, logs and opens `_show_budget_dialog` (returns the Toplevel; `--selftest-gui` builds it).
+  The Settings dialog has the field (`budget.parse` validates, error label under it). It is the app's own estimate (`session_cost()`), the
+  Anthropic Console limit stays the hard stop. Not a monthly cap (the window does not persist spend).
+- First run with no key: `_resolve_start_settings` (free branch) logs the error and opens `_open_key_dialog`, which now says where to get
+  a key and to set a Console spend limit.
 - Pause button: `PAUSE_MINUTES` = 10. Grace period after a popup: setting, 0-300 s, default 60.
 - `core/check.py` `run_check` takes the screenshot (`capture/screen.py`, primary monitor only, `mss`, JPEG, default width 1280,
   quality 75), calls `ai/client.py` `analyze` with task + last 10 log lines (`core/context.py`) + running notes, returns

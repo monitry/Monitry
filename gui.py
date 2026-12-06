@@ -20,9 +20,9 @@ from alerts import notifier
 from capture import permission
 from core import auth as google_auth
 from core import bridge as onitry_bridge
+from core import budget, idle
 from core import context as context_log
 from core import edition as edition_rules
-from core import idle
 from core import license as byok_license
 from core import settings as app_settings
 from core import status as status_file
@@ -244,6 +244,7 @@ class FullFocusApp:
         self._settings = app_settings.load(config.SETTINGS_FILE)
         self.jpeg_quality = self._settings.get("jpeg_quality", 75)
         self.grace_period = self._settings.get("grace_period_seconds", 60)
+        self.session_cap = budget.cap_from_settings(self._settings)  # dollars, or None for no limit
 
         model_label = self._settings.get("model_label", list(MODELS.keys())[0])
         self.model_var = tk.StringVar(value=model_label if model_label in MODELS else list(MODELS.keys())[0])
@@ -526,6 +527,16 @@ class FullFocusApp:
         status_lbl = tk.Label(frame, text="", bg=BG, fg=FG2, anchor="w")
         status_lbl.pack(fill="x")
 
+        tk.Label(
+            frame,
+            text="No key yet? Create one in the Anthropic console (API Keys) and, while you are there, set a "
+                 "monthly spend limit. Onitry only uses the key to call Anthropic from this Mac.",
+            bg=BG, fg=FG2, font=("Helvetica", 10), wraplength=380, justify="left",
+        ).pack(fill="x", pady=(8, 0))
+        link = tk.Label(frame, text="Open console.anthropic.com", bg=BG, fg=BLUE, cursor="hand2", anchor="w")
+        link.pack(fill="x")
+        link.bind("<Button-1>", lambda _: webbrowser.open("https://console.anthropic.com/settings/keys"))
+
         btn_frame = tk.Frame(frame, bg=BG)
         btn_frame.pack(pady=(10, 0))
 
@@ -765,6 +776,25 @@ class FullFocusApp:
 
         tk.Frame(frame, bg=BG3, height=1).pack(fill="x", pady=(0, 14))
 
+        tk.Label(frame, text="Stop when a session has cost (dollars):", bg=BG, fg=FG, anchor="w",
+                 ).pack(fill="x", pady=(0, 4))
+        cap_var = tk.StringVar(value=budget.format_cap(self.session_cap))
+        tk.Entry(
+            frame, textvariable=cap_var, width=10,
+            relief="flat", bg=BG2, fg=FG, insertbackground=FG,
+            highlightthickness=1, highlightbackground=BG3, highlightcolor=BLUE,
+        ).pack(anchor="w", ipady=3)
+        cap_error = tk.Label(frame, text="", bg=BG, fg="#f85149", anchor="w", font=("Helvetica", 10))
+        cap_error.pack(fill="x")
+        tk.Label(
+            frame,
+            text="A safety net for your own API bill. Onitry stops and tells you when the running cost of this "
+                 "session reaches it. 0 turns it off. The cost is Onitry's own estimate, not Anthropic's invoice.",
+            bg=BG, fg=FG2, font=("Helvetica", 10), wraplength=340, justify="left",
+        ).pack(fill="x", pady=(0, 14))
+
+        tk.Frame(frame, bg=BG3, height=1).pack(fill="x", pady=(0, 14))
+
         # Dev + LEGACY flag only: test the (not offered) managed proxy without a Google account.
         managed_var = tk.BooleanVar(value=config.MANAGED_MODE)
         managed_token_var = tk.StringVar(value=config.MANAGED_TOKEN)
@@ -830,16 +860,23 @@ class FullFocusApp:
         btn_frame.pack(anchor="w")
 
         def save():
+            try:
+                cap_value = budget.parse(cap_var.get())
+            except ValueError as exc:
+                cap_error.config(text=str(exc))
+                return
             if config.EDITION == "dev":
                 self.model_var.set(model_var.get())
             self.res_var.set(res_var.get())
             self.jpeg_quality = quality_var.get()
             self.grace_period = grace_var.get()
+            self.session_cap = cap_value or None
 
             settings_to_save = {
                 "jpeg_quality": self.jpeg_quality,
                 "resolution_label": res_var.get(),
                 "grace_period_seconds": self.grace_period,
+                budget.KEY: cap_value,
             }
             if config.EDITION == "dev":
                 settings_to_save["model_label"] = model_var.get()
@@ -934,6 +971,8 @@ class FullFocusApp:
             )
             if error:
                 self._enqueue_log(error)
+                if not config.ANTHROPIC_API_KEY:
+                    self.root.after(0, self._open_key_dialog)  # first run: ask for the key right here
                 return None
             config.MANAGED_MODE = False
             config.MODEL = config.HAIKU_MODEL
@@ -1100,11 +1139,13 @@ class FullFocusApp:
             t0 = time.time()
             elapsed_since_report = t0 - last_report_time
             last_report_time = t0
+            over_budget = False
             try:
                 context = context_log.read_tail(config.CONTEXT_FILE)
                 result = run_check(task, context, max_width, quality, elapsed_since_report)
                 cost = session_cost()
                 self._log_queue.put(("cost", cost))
+                over_budget = budget.exceeded(cost, self.session_cap)
                 self._bridge_last_error = ""
 
                 on_task = result.get("onTask", True)
@@ -1138,6 +1179,10 @@ class FullFocusApp:
                 self._enqueue_log(f"Error: {exc}")
                 activity = "error"
                 on_task = None  # don't fire alerts on API errors, don't count toward the timeline
+
+            if over_budget:
+                self._log_queue.put(("budget_stop", session_cost(), self.session_cap))
+                break
 
             elapsed = time.time() - t0
             sleep_seconds, effective = interval.sample_wait(elapsed)
@@ -1185,6 +1230,8 @@ class FullFocusApp:
                     self._show_popup(item[1])
                 elif item[0] == "daily_limit":
                     self._on_daily_limit_reached(item[1])
+                elif item[0] == "budget_stop":
+                    self._on_budget_reached(item[1], item[2])
                 elif item[0] == "bridge_start":
                     self._bridge_start(item[1], item[2])
                 elif item[0] == "bridge_stop":
@@ -1198,6 +1245,40 @@ class FullFocusApp:
         except queue.Empty:
             pass
         self.root.after(200, self._poll_queue)
+
+    # ── Spending limit ───────────────────────────────────────────────────────
+
+    def _on_budget_reached(self, cost: float, cap: float):
+        if self._running:
+            self._stop()
+        self._enqueue_log(f"Stopped: this session reached your spending limit (${cost:.2f} of ${cap:.2f}).")
+        self._show_budget_dialog(cost, cap)
+
+    def _show_budget_dialog(self, cost: float, cap: float):
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Spending limit reached")
+        dialog.resizable(False, False)
+        dialog.configure(bg=BG)
+        dialog.minsize(400, 160)
+
+        frame = tk.Frame(dialog, bg=BG, padx=20, pady=16)
+        frame.pack(fill="both", expand=True)
+        tk.Label(frame, text="Monitoring stopped", bg=BG, fg="#e3b341",
+                 font=("Helvetica", 14, "bold")).pack(anchor="w", pady=(0, 8))
+        tk.Label(
+            frame,
+            text=f"This session has cost about ${cost:.2f} of your own Anthropic usage (Onitry's estimate), which "
+                 f"reached the ${cap:.2f} limit you set. Nothing is wrong: this is the safety net doing its job.\n\n"
+                 "To keep going, start a new session, or raise the limit in Settings.",
+            bg=BG, fg=FG, wraplength=360, justify="left",
+        ).pack(anchor="w", pady=(0, 14))
+        buttons = tk.Frame(frame, bg=BG)
+        buttons.pack(anchor="w")
+        _Btn(buttons, text="Open Settings", command=lambda: (dialog.destroy(), self._open_settings_dialog()),
+             bg=GREEN, hover=GREEN_HV, padx=12, pady=6).pack(side="left")
+        _Btn(buttons, text="OK", command=dialog.destroy,
+             bg=BG3, fg=FG, hover="#444", padx=12, pady=6).pack(side="left", padx=(8, 0))
+        return dialog
 
     # ── Screen Recording permission ──────────────────────────────────────────
 

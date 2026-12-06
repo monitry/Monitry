@@ -5,6 +5,18 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: spending limit per session and first-run key prompt
+
+- **What:** `core/budget.py` (pure logic: `cap_from_settings`, `parse`, `exceeded`, `format_cap`; default $3, 0 = off) wired into `gui.py`: Settings field,
+  stop in `_monitor_loop` with a dialog (`_on_budget_reached`, `_show_budget_dialog`). If Start is pressed with no API key, the Set Key dialog now opens
+  (with a link to the Anthropic console and a reminder to set a monthly limit there). `onitry_app.py` `--selftest-gui` also builds the budget dialog;
+  the import selftest includes `core.budget`. Docs page "Spending limit" mentions the in-app limit (true in code, no price/plan claims).
+- **Why:** the user pays their own API bill; a forgotten session should not run up a bill silently. $3 is roughly a day of very heavy use (a calm hour is ~$0.09).
+- **Verified:** `.venv/bin/python -m unittest discover -s tests` 272 tests OK (12 new in `tests/test_budget.py`); `ruff check .` clean; `py_compile gui.py onitry_app.py`.
+- **Not verified:** the dialogs and the Settings field on a real Mac (tkinter is unavailable on Linux; the Mac build's `--selftest-gui` is the check, see CI);
+  an actual limit trip with a real key.
+
+
 ## 2026-12-06: site works from a sub-folder
 
 `website/vite.config.js` `base: "./"` (QA had noted the absolute `/favicon.svg`), `website/public/robots.txt`. Verified: built to `/onitry/`, served from

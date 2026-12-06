@@ -57,3 +57,9 @@ Unit-tested with mocks only; no evidence of accuracy on real footage; it observe
 
 Merged `main` into the work branch (instead of rebasing) to keep history and resolve conflicts once. `website/node_modules` was removed
 from tracking (it was already in `.gitignore`). Git history still holds personal commit emails; rewriting history is the owner's call.
+
+## Per-session spending limit defaults to $3
+
+The window keeps an in-memory cost estimate, so the limit is per session (not monthly: spend is not persisted). Default on, $3, 0 turns it off,
+because a bring-your-own-key app should fail safe. Junk in settings.json falls back to the default, never to "no limit". Rejected: a monthly cap
+(needs persisted spend, which would be a new data file for little gain; the Anthropic console limit is the right monthly control), and default off.

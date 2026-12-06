@@ -13,7 +13,7 @@ import sys
 def selftest() -> int:
     """Import every module the window needs, without opening one. Exits non-zero with the reason on failure."""
     problems = []
-    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "numpy", "cv2", "config", "gui", "core.paths", "capture.permission"):
+    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "numpy", "cv2", "config", "gui", "core.paths", "core.budget", "capture.permission"):
         try:
             __import__(name)
         except Exception as exc:  # report every failure, not just the first
@@ -59,10 +59,10 @@ def selftest_gui() -> int:
     root = tk.Tk()
     app = gui.FullFocusApp(root)
     root.update()
-    dialog = app._show_permission_dialog()
-    root.update()
-    dialog.destroy()
-    root.update()
+    for dialog in (app._show_permission_dialog(), app._show_budget_dialog(3.0, 3.0)):
+        root.update()
+        dialog.destroy()
+        root.update()
     print("screen recording permission:", {True: "granted", False: "not granted", None: "unknown"}[permission.screen_recording_granted()])
     root.destroy()
     print("selftest-gui ok")
