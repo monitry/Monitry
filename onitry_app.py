@@ -2,6 +2,7 @@
 
     Onitry.app            opens the Full Focus window
     Onitry --selftest     imports everything the app needs and exits 0 (used by CI to check a build)
+    Onitry --selftest-gui builds the window and the permission dialog, then exits 0 (CI; needs a screen)
 
 From a checkout you can still run `python gui.py` or `python menubar.py` as before.
 """
@@ -12,7 +13,7 @@ import sys
 def selftest() -> int:
     """Import every module the window needs, without opening one. Exits non-zero with the reason on failure."""
     problems = []
-    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "numpy", "cv2", "config", "gui", "core.paths"):
+    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "numpy", "cv2", "config", "gui", "core.paths", "capture.permission"):
         try:
             __import__(name)
         except Exception as exc:  # report every failure, not just the first
@@ -47,10 +48,33 @@ def selftest() -> int:
     return 0
 
 
+def selftest_gui() -> int:
+    """Build the real window and the Screen Recording dialog (the code a person would only reach by clicking), then quit.
+    Catches runtime errors in dialog code that no import check can see."""
+    import tkinter as tk
+
+    import gui
+    from capture import permission
+
+    root = tk.Tk()
+    app = gui.FullFocusApp(root)
+    root.update()
+    dialog = app._show_permission_dialog()
+    root.update()
+    dialog.destroy()
+    root.update()
+    print("screen recording permission:", {True: "granted", False: "not granted", None: "unknown"}[permission.screen_recording_granted()])
+    root.destroy()
+    print("selftest-gui ok")
+    return 0
+
+
 def main() -> int:
     multiprocessing.freeze_support()  # needed in a frozen app before anything else
     if "--selftest" in sys.argv:
         return selftest()
+    if "--selftest-gui" in sys.argv:
+        return selftest_gui()
     import gui
 
     gui.main()

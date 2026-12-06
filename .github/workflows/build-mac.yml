@@ -48,6 +48,14 @@ jobs:
           ONITRY_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.0.0' }}
         run: sh packaging/build_mac.sh "dist/Onitry-${{ matrix.arch }}.dmg"
 
+      - name: Build the window and the permission dialog (a real screen session)
+        run: |
+          dist/Onitry.app/Contents/MacOS/Onitry --selftest-gui &
+          PID=$!
+          for i in $(seq 1 40); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+          if kill -0 $PID 2>/dev/null; then kill $PID; echo "selftest-gui hung"; exit 1; fi
+          wait $PID
+
       - name: Open the app for a few seconds (it must start and stay up)
         run: |
           open dist/Onitry.app

@@ -5,6 +5,17 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: Screen Recording permission check
+
+- **Why:** the most likely first-run failure. Without the permission macOS gives only the desktop picture, so the AI describes an empty desktop
+  and every check costs money for nothing; nothing told the user.
+- **What:** `capture/permission.py` (CoreGraphics preflight/request via ctypes), `gui.py` (`_screen_permission_ok`, `_show_permission_dialog`,
+  called from `_start`), `onitry_app.py` (`--selftest-gui`, and `capture.permission` in `--selftest`), workflow step that runs it, Docs "Permissions" text.
+- **Verified:** `tests/test_permission.py` (6 tests, fake CoreGraphics): 260 tests pass, `ruff` clean, `py_compile` of `gui.py`.
+- **Verification by CI:** see the PROGRESS note below once the run finishes (the dialog code can only run on a Mac).
+- **Not verified:** that the real macOS prompt appears, that the Settings link opens the right page, and that preflight reports correctly for the
+  bundled app; needs a person on a Mac.
+
 ## 2026-12-06: audit fixes (terminal tools, model, texts)
 
 - **What:** the issues listed under "Known issues" in the 2026-11-26 audit:

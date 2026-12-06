@@ -17,6 +17,7 @@ import config
 from ai import review as review_ai
 from ai.client import DailyLimitReached
 from alerts import notifier
+from capture import permission
 from core import auth as google_auth
 from core import bridge as onitry_bridge
 from core import context as context_log
@@ -964,6 +965,9 @@ class FullFocusApp:
         if max_width is None:
             return  # a gating check already logged why
 
+        if not self._screen_permission_ok():
+            return
+
         reset_session()
         self._timeline = []
         self._interrupt_count = 0
@@ -1194,6 +1198,58 @@ class FullFocusApp:
         except queue.Empty:
             pass
         self.root.after(200, self._poll_queue)
+
+    # ── Screen Recording permission ──────────────────────────────────────────
+
+    _skip_permission_check = False  # set by "Start anyway" for the rest of this run
+
+    def _screen_permission_ok(self) -> bool:
+        """False (after explaining) if macOS says Onitry can't see the screen. Without the permission macOS returns
+        only the desktop picture, so every check would describe an empty desktop. None ("can't tell") counts as OK."""
+        if self._skip_permission_check or permission.screen_recording_granted() is not False:
+            return True
+        permission.request_screen_recording()  # first time: macOS shows its own prompt and lists Onitry
+        self._enqueue_log("Screen Recording is off for this app, so there is nothing to look at. See the dialog.")
+        self._show_permission_dialog()
+        return False
+
+    def _show_permission_dialog(self):
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Allow Screen Recording")
+        dialog.resizable(False, False)
+        dialog.configure(bg=BG)
+        dialog.minsize(420, 200)
+
+        frame = tk.Frame(dialog, bg=BG, padx=20, pady=16)
+        frame.pack(fill="both", expand=True)
+        tk.Label(frame, text="Onitry can't see your screen yet", bg=BG, fg="#e3b341",
+                 font=("Helvetica", 14, "bold")).pack(anchor="w", pady=(0, 8))
+        tk.Label(
+            frame,
+            text="macOS only shows an app your other windows after you allow it. Until then Onitry would "
+                 "see an empty desktop and every check would be wasted.\n\n"
+                 "1. Press Open System Settings.\n"
+                 "2. Switch on Onitry under Screen Recording (if you started it from a terminal, "
+                 "switch on that terminal).\n"
+                 "3. Quit Onitry and open it again. macOS only applies the change to a fresh start.",
+            bg=BG, fg=FG, wraplength=380, justify="left",
+        ).pack(anchor="w", pady=(0, 14))
+
+        buttons = tk.Frame(frame, bg=BG)
+        buttons.pack(anchor="w")
+        _Btn(buttons, text="Open System Settings", command=permission.open_settings,
+             bg=GREEN, hover=GREEN_HV, padx=12, pady=6).pack(side="left")
+
+        def start_anyway():
+            self._skip_permission_check = True
+            dialog.destroy()
+            self._start()
+
+        _Btn(buttons, text="Start anyway", command=start_anyway,
+             bg=BG3, fg=FG, hover="#444", padx=12, pady=6).pack(side="left", padx=(8, 0))
+        _Btn(buttons, text="Cancel", command=dialog.destroy,
+             bg=BG3, fg=FG, hover="#444", padx=12, pady=6).pack(side="left", padx=(8, 0))
+        return dialog
 
     def _on_daily_limit_reached(self, message: str):
         self._stop()

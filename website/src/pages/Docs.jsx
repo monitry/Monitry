@@ -238,6 +238,12 @@ function Permissions() {
         app you start: <strong>Onitry</strong> if you use the Mac app, or, if you run it from source,
         the terminal that runs Python (Terminal, iTerm2 and so on).
       </p>
+      <p>
+        When you press Start, Onitry asks macOS whether it is allowed. If not, it stops and shows a
+        short dialog with a button that opens the right Settings page, instead of quietly looking at
+        an empty desktop. (If macOS cannot say, which can happen on very old versions, Onitry just
+        starts.)
+      </p>
       <ol>
         <li>
           Open <strong>System Settings, Privacy &amp; Security, Screen Recording</strong>. (On older
