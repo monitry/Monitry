@@ -5,6 +5,14 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: new container, dev environment script
+
+- **Situation:** the sandbox was replaced; both repos were intact (everything had been pushed) but `.venv`, `website/node_modules`
+  and other untracked files were gone. The GitHub MCP tools were retired and `gh` had an invalid token; plain `git push` still works,
+  and the repo `monitry/Monitry` is **public** (unauthenticated `api.github.com` calls work, so Actions results are readable).
+- **What:** `scripts/dev_env.sh` (new) builds `.venv` and runs `npm ci`; `.venv/` added to `.gitignore`.
+- **Verified:** ran it from scratch: 243 tests pass (Python 3.13), `ruff` clean, site builds.
+
 ## 2026-11-26: Mac app (`af55823`, `d2b9a0c`)
 
 - **What:** a clickable `Onitry.app` (and `.dmg`) built by CI for Apple Silicon and Intel; icon; data folder that works inside a

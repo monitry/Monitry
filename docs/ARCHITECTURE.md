@@ -76,9 +76,8 @@ Vite + React, CSS modules, no router library. **Hash routes**: `#/`, `#/fullfocu
 `#/about`, `#/privacy`, `#/terms` (`src/App.jsx`; docs sections scroll to `id="sec-<section>"`). Pages call
 `onNav("docs")`, which sets the hash. `src/site.js` holds URLs and constants (`REPO_URL`, `ISSUES_URL`, `DOWNLOAD_URL`,
 `CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`); change URLs only there. Copy rules: `docs/WEBSITE_BRIEF.md`.
-Build quirk: committed history had macOS-only `node_modules`; it is now untracked. On Linux run
-`npm install --no-save @rollup/rollup-linux-x64-gnu` once, then `npx vite build`. Use `--outDir /tmp/x` to avoid touching the
-tracked `website/dist`. Hosting: the `website-deploy` branch holds static build output for Porkbun.
+Build: `sh scripts/dev_env.sh --site` (`npm ci`), then `npx vite build --outDir /tmp/x --emptyOutDir`. (History once held a
+macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignored.) Hosting: the `website-deploy` branch holds static build output for Porkbun.
 
 ## Legacy (not used by the free edition)
 
@@ -87,8 +86,10 @@ tracked `website/dist`. Hosting: the `website-deploy` branch holds static build 
 
 ## Testing
 
-- `python -m unittest discover -s tests` (243 at last run). Needs: anthropic, httpx, keyring, fastapi, stripe, pydantic,
-  google-auth, uvicorn, numpy, pillow, opencv-python-headless, mss. Bare system Python lacks them; make a venv.
+- **Set up first:** `sh scripts/dev_env.sh` (about 15 s) creates `.venv` (without macOS-only `rumps`, with
+  `opencv-python-headless`) and runs `npm ci` in `website/`. Containers start empty every time, so expect to run it.
+  `--py` / `--site` do half. Verified on Python 3.13 on Linux.
+- `.venv/bin/python -m unittest discover -s tests` (243 at last run). Bare system Python lacks the dependencies.
 - `ruff check .` must pass (CI lints).
 - Cannot be tested on Linux: the GUI (no tkinter), macOS permissions, the packaged app's behaviour (CI covers build, selftest
   and "stays running for 8 s"), a real monitoring session (needs a real key and screen).

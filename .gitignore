@@ -19,3 +19,6 @@ website/dist/
 packaging/Onitry.icns
 packaging/Onitry-preview.png
 *.spec.bak
+
+# local dev environment (scripts/dev_env.sh)
+.venv/
