@@ -7,6 +7,7 @@ import {
   DOWNLOAD_URL,
   ISSUES_URL,
 } from "../site.js";
+import CostEstimator from "../components/CostEstimator.jsx";
 import styles from "./Docs.module.css";
 
 // Folder name git creates when cloning CLONE_URL (e.g. ".../Monitry.git" -> "Monitry").
@@ -550,6 +551,8 @@ function Costs() {
         check roughly every 10 seconds (about 300 an hour, about $0.75), but popups pause checking and
         the grace period adds a gap, so you are unlikely to get near it.
       </p>
+
+      <CostEstimator />
 
       <h3>What the app shows</h3>
       <p>

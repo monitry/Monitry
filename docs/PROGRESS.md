@@ -5,6 +5,15 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: cost estimator on the Docs page
+
+- **What:** an interactive "Estimate your cost" widget (hours/day, days/month, how often you drift, screenshot size) in Docs section 7.
+  `website/src/costModel.js` (the model), `website/src/components/CostEstimator.{jsx,module.css}`, `website/tests/costModel.test.js`.
+- **Verified:** `node --test website/tests/*.test.js` 8/8 (calm hour 34-40 checks and $0.08-0.10; 20% drift $0.17-0.24; one check at 1280 px
+  within $0.0001 of $0.00255); site builds; in a real browser the numbers respond to the controls, no console errors, no horizontal scroll at
+  360 px and 1280 px.
+- **Not verified:** the token constants (~560 text, ~125 output) are estimates from the code, not measured with a real key.
+
 ## 2026-12-06: Screen Recording permission check
 
 - **Why:** the most likely first-run failure. Without the permission macOS gives only the desktop picture, so the AI describes an empty desktop

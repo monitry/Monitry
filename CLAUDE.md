@@ -43,6 +43,7 @@ website copy. Update them when the facts they hold change.
 python -m unittest discover -s tests        # needs the deps in requirements*.txt; see ARCHITECTURE.md "Testing"
 ruff check .
 cd website && npx vite build --outDir /tmp/site-check --emptyOutDir   # the site builds
+node --test website/tests/*.test.js                                   # the website's cost model
 ```
 
 The Mac app is built and smoke-tested by `.github/workflows/build-mac.yml` on real Macs; you can read results with the

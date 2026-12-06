@@ -89,6 +89,13 @@ Vite + React, CSS modules, no router library. **Hash routes**: `#/`, `#/fullfocu
 `#/about`, `#/privacy`, `#/terms` (`src/App.jsx`; docs sections scroll to `id="sec-<section>"`). Pages call
 `onNav("docs")`, which sets the hash. `src/site.js` holds URLs and constants (`REPO_URL`, `ISSUES_URL`, `DOWNLOAD_URL`,
 `CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`); change URLs only there. Copy rules: `docs/WEBSITE_BRIEF.md`.
+**Cost estimator** (Docs, "What it costs"): `src/components/CostEstimator.jsx` over `src/costModel.js`, a seeded simulation of the real
+check interval (`core/interval.py`: base 10 s, +10 s per check, cap 120 s, wait = base x U(0.4, 1.6) floored at 10 s, off-task snaps to 10 s;
+first check 5 s; a check takes ~3 s) times the price of a check (Haiku $1/$5 per M tokens; image tokens = w x 0.625w / 750; ~560 text
+tokens; ~125 output tokens). Calm hour: ~36 checks, ~$0.09; 10% drift: ~56, ~$0.14; 20%: ~82, ~$0.21; ceiling ~313, ~$0.80. It is an
+estimate and says so. If `interval.py` constants, `PRICING` or the prompt size change, update `costModel.js` and its tests
+(`node --test website/tests/*.test.js`).
+
 Build: `sh scripts/dev_env.sh --site` (`npm ci`), then `npx vite build --outDir /tmp/x --emptyOutDir`. (History once held a
 macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignored.) Hosting: the `website-deploy` branch holds static build output for Porkbun.
 
