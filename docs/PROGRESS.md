@@ -19,6 +19,17 @@ there, `#/about` loads with no failed requests and the right title.
   360 px and 1280 px.
 - **Not verified:** the token constants (~560 text, ~125 output) are estimates from the code, not measured with a real key.
 
+## 2026-12-06: accessibility audit with axe-core
+
+- **Found (and the manual QA of 2026-11-26 had missed):** the nav's green button (white on `#2ea043`) had a contrast ratio of 3.37 (needs 4.5), the same on the
+  Full Focus preview button; horizontally scrollable code blocks on Privacy and ClassWatch could not be reached by keyboard (`scrollable-region-focusable`).
+  And one real bug: the phone menu stayed open after back/forward or a deep link (only clicking one of its links closed it).
+- **Fixed:** darker green `#238636` for those buttons (as `.btnPrimary` already used), `tabIndex={0}` and an `aria-label` on those blocks, `Nav.jsx` closes the
+  menu on `hashchange`.
+- **Verified:** `website/tests/a11y.mjs` (new): 8 routes x 2 widths + phone menu open: no violations (the tags are wcag2a/2aa/21a/21aa and axe's best-practice rules).
+  Added to `linux-tests.yml`.
+- **Not verified:** screen-reader behaviour by ear; axe only catches what can be tested automatically (about a third of real issues).
+
 ## 2026-12-06: fast Linux checks on every push
 
 `.github/workflows/linux-tests.yml` (Python tests + ruff, website cost-model tests + build, `ubuntu-latest`). Verified: the same commands pass locally (260 tests, ruff clean,

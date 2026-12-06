@@ -159,7 +159,7 @@ export default function ClassWatch() {
           </ul>
 
           <h3 className={styles.subTitle}>Run it</h3>
-          <pre className={styles.cmd}>
+          <pre className={styles.cmd} tabIndex={0} aria-label="Example ClassWatch command">
 {`pip install -r requirements-room.txt
 export ANTHROPIC_API_KEY=your_key_here
 python room_cli.py --task "working on the lab assignment" --interval 20`}

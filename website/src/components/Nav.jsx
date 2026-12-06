@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Nav.module.css";
 
 const TABS = [
@@ -12,6 +12,12 @@ const TABS = [
 export default function Nav({ current }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const close = () => setMobileOpen(false);
+
+  // Any route change (back/forward, a deep link, a button inside a page) closes the phone menu, not only clicking one of its links.
+  useEffect(() => {
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
+  }, []);
 
   return (
     <nav className={styles.nav} aria-label="Main">

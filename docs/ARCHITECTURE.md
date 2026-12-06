@@ -83,7 +83,8 @@ always uploads an artifact. **Not notarized**: macOS asks for approval on first 
 Privacy & Security, Open Anyway). Notarization needs an Apple Developer account (not set up).
 `ci.yml` (tests on macOS) runs on pushes to `main` and pull requests.
 `linux-tests.yml` (new 2026-12-06): on every push to `claude/**`/`main` and on pull requests, on `ubuntu-latest`: `scripts/dev_env.sh --py` then
-`unittest` and `ruff`; `scripts/dev_env.sh --site` then `node --test website/tests/*.test.js` and a site build. Cheap and fast; the Mac jobs stay for what
+`unittest` and `ruff`; `scripts/dev_env.sh --site` then `node --test website/tests/*.test.js`, a site build and `website/tests/a11y.mjs` (axe-core on every route at 360 and 1280 px, plus the open phone menu;
+needs `npm i --no-save playwright axe-core`). Cheap and fast; the Mac jobs stay for what
 only a Mac can check.
 
 ## Website (`website/`)

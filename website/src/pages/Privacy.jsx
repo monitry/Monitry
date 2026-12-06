@@ -195,7 +195,7 @@ export default function Privacy() {
             <li>
               <strong>Your key in the Keychain.</strong> Open Keychain Access, search for{" "}
               <code>onitry</code> and delete the entry. Or run:
-              <pre className={styles.cmd}>security delete-generic-password -s onitry -a anthropic_api_key</pre>
+              <pre className={styles.cmd} tabIndex={0} aria-label="Command that deletes the saved API key">security delete-generic-password -s onitry -a anthropic_api_key</pre>
             </li>
             <li>
               <strong>Your key at Anthropic.</strong> Delete or replace it in the{" "}

@@ -35,3 +35,9 @@ jobs:
         run: node --test website/tests/*.test.js
       - name: Build
         run: cd website && npx vite build --outDir /tmp/site-check --emptyOutDir
+      - name: Accessibility (axe-core in Chromium)
+        run: |
+          cd website
+          npm install --no-save playwright axe-core
+          npx playwright install --with-deps chromium
+          node tests/a11y.mjs /tmp/site-check

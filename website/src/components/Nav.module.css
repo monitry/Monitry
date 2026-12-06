@@ -57,7 +57,7 @@
 }
 
 .cta {
-  background: var(--green);
+  background: #238636; /* darker than --green so white text passes 4.5:1 */
   color: white;
   border: none;
   cursor: pointer;
@@ -139,7 +139,7 @@
 
   .mobileCta {
     margin-top: 8px;
-    background: var(--green);
+    background: #238636;
     color: white;
     border: none;
     cursor: pointer;
