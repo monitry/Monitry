@@ -43,8 +43,8 @@ distraction gate and a journal. It talks to Onitry over a local bridge. Mention 
 - Python 3.11 is what CI uses; 3.10 is the floor (`X | None` annotations). Needs Tk (conda and python.org builds have it).
 - Dependencies: `requirements.txt` (anthropic, httpx, keyring, rumps, mss, opencv-python, Pillow, numpy).
 - Run: `python gui.py` (window) or `python menubar.py` (menu bar app, optional) or `python cli.py "task"` (terminal).
-- API key: stored in the macOS Keychain (service `onitry`) through the app's Set Key row, or `ANTHROPIC_API_KEY` for
-  `cli.py`. "No minimum macOS version" is known; do not write "macOS 13+".
+- API key: stored in the macOS Keychain (service `onitry`) through the app's Set Key row. `cli.py` and `room_cli.py` read that
+  same item, else `ANTHROPIC_API_KEY`. `cli.py` and the menu bar chat use Haiku like the window (`ONITRY_MODEL` overrides, terminal only). "No minimum macOS version" is known; do not write "macOS 13+".
 
 **Permissions**
 - Screen Recording for the app that runs Python (the terminal or Python itself). `capture/screen.py` uses `mss`.

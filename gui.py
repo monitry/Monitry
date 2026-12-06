@@ -820,7 +820,7 @@ class FullFocusApp:
                  font=("Helvetica", 11), padx=10, pady=4).pack(side="left", padx=(8, 0))
         tk.Label(
             frame,
-            text=f"Paste this into the browser extension (Today → Settings → Onitry) so starting a focus block there "
+            text=f"Paste this into the browser extension (Timecheck → ⚙ → Onitry) so starting a focus block there "
                  f"starts monitoring here. Listening on 127.0.0.1:{config.BRIDGE_PORT} only.",
             bg=BG, fg=FG2, font=("Helvetica", 10), wraplength=340, justify="left",
         ).pack(fill="x", pady=(0, 14))

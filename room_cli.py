@@ -21,15 +21,18 @@ import time
 import cv2
 
 import config
+from core import apikey
 from room.analyzer import session_cost
 from room.session import RoomSession
 
 
 def check_api_key():
-    if not config.ANTHROPIC_API_KEY:
-        print("Error: ANTHROPIC_API_KEY environment variable is not set.")
-        print("Export it before running: export ANTHROPIC_API_KEY=your_key_here")
+    """Use the key saved by the app (Keychain) or ANTHROPIC_API_KEY; stop with help if there is neither."""
+    key = apikey.resolve()
+    if not key:
+        print(apikey.NO_KEY_HELP)
         sys.exit(1)
+    config.ANTHROPIC_API_KEY = key
 
 
 def run(camera_index: int, interval: float, conf: float, task: str, report_path: str, max_cycles: int | None):
@@ -92,8 +95,6 @@ def run(camera_index: int, interval: float, conf: float, task: str, report_path:
 
 
 if __name__ == "__main__":
-    check_api_key()
-
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--camera", type=int, default=0, help="camera index (default: 0)")
     parser.add_argument("--interval", type=float, default=15.0, help="seconds between capture cycles (default: 15)")
@@ -101,6 +102,7 @@ if __name__ == "__main__":
     parser.add_argument("--task", default="", help="shared task for every screen — omit to just log activity")
     parser.add_argument("--report-path", default="data/room/report.md", help="where to write the final report")
     parser.add_argument("--max-cycles", type=int, default=None, help="stop after N cycles (default: run forever)")
-    args = parser.parse_args()
+    args = parser.parse_args()  # so --help works without a key
+    check_api_key()
 
     run(args.camera, args.interval, args.conf, args.task, args.report_path, args.max_cycles)

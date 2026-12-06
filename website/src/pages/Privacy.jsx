@@ -126,8 +126,8 @@ export default function Privacy() {
           <h3>Your API key</h3>
           <p>
             When you use the app&rsquo;s Set Key button, your Anthropic key is stored in the macOS Keychain
-            (service name <code>onitry</code>). The terminal tools and ClassWatch read it from the{" "}
-            <code>ANTHROPIC_API_KEY</code> environment variable instead. It is not written to the{" "}
+            (service name <code>onitry</code>). The terminal tools and ClassWatch read that same Keychain item, or the{" "}
+            <code>ANTHROPIC_API_KEY</code> environment variable if nothing is saved. It is not written to the{" "}
             <code>data</code> folder. The key is sent to Anthropic with each request, which is how they know
             the request is yours.
           </p>

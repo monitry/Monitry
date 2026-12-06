@@ -20,7 +20,7 @@ PYTHON = sys.executable
 GUI_SCRIPT = os.path.join(os.path.dirname(__file__), "gui.py")
 
 ICONS = {
-    "idle":     "M",
+    "idle":     "O",
     "on_task":  "✓",
     "off_task": "⚠",
     "paused":   "⏸",
@@ -180,7 +180,7 @@ class FullFocusBar(rumps.App):
         task   = data.get("task",   "")
         cost   = data.get("cost",   0.0)
 
-        self.title = ICONS.get(status, "M")
+        self.title = ICONS.get(status, "O")
 
         if status == "on_task":
             self._status_item.title = "On task"

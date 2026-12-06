@@ -5,6 +5,19 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-06: audit fixes (terminal tools, model, texts)
+
+- **What:** the issues listed under "Known issues" in the 2026-11-26 audit:
+  `config.MODEL` defaults to Haiku (`ONITRY_MODEL` override) so `cli.py` and the menu bar chat cost like the window;
+  `core/apikey.py` (new) lets `cli.py` and `room_cli.py` use the Keychain item the app saves (then `ANTHROPIC_API_KEY`);
+  `room_cli.py` parses arguments before demanding a key so `--help` works; `cli.py` prints the real 10-120 s ramp; GUI pairing text now
+  says "Timecheck -> gear -> Onitry"; unused `CONTEXT_MAX_CHARS` removed; menu bar idle icon "M" -> "O".
+- **Website text** changed to match (Docs: key lookup, `ONITRY_MODEL`, cli/chat now Haiku, ClassWatch key and `--help`; Privacy: key lookup).
+- **Verified:** `.venv/bin/python -m unittest discover -s tests`: 254 pass (11 new in `tests/test_apikey.py`), `ruff` clean, site builds.
+- **Not verified:** the menu bar app and GUI text on a Mac (no rumps/tkinter here); a real `cli.py` run with a real key.
+- **Left unchanged on purpose:** `REVIEW_MODEL` (`claude-opus-5-5`) still has no entry in `PRICING` because its price isn't known here;
+  the Docs say review cost is not estimated.
+
 ## 2026-12-06: new container, dev environment script
 
 - **Situation:** the sandbox was replaced; both repos were intact (everything had been pushed) but `.venv`, `website/node_modules`

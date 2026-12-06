@@ -211,10 +211,12 @@ function ApiKey() {
         but a key saved in the Keychain takes priority.
       </p>
 
-      <h3>Give the key to cli.py</h3>
+      <h3>The terminal tools use the same key</h3>
       <p>
-        <code>cli.py</code> and ClassWatch read only the environment variable. They do not look in
-        the Keychain.
+        <code>cli.py</code> and ClassWatch look for the key in the Keychain first (the one saved with
+        Set Key), then in the <code>ANTHROPIC_API_KEY</code> environment variable. So once you have
+        saved it in the app you do not need to do anything else. If you have not, set it for the
+        terminal session:
       </p>
       <Code label="Set the key for this terminal session">{`export ANTHROPIC_API_KEY=your_key_here
 python cli.py "write the introduction of my essay"`}</Code>
@@ -361,11 +363,10 @@ function StartMonitoring() {
       <Note title="cli.py is more limited" tone="warn">
         <code>python cli.py &quot;task&quot;</code> checks the same way and skips checks when you are
         idle, but it has no window: no typing challenge, no pause button, no flagging, no session
-        summary. A hard interrupt is spoken aloud and a soft one is a banner. It also does not use
-        Haiku: it runs on <code>claude-sonnet-4-6</code> (the default in <code>config.py</code>),
-        which costs roughly three times as much per check as the window does. Its startup message
-        says it checks every 10 seconds; it actually uses the same 10 to 120 second ramp as the
-        window.
+        summary. A hard interrupt is spoken aloud and a soft one is a banner. It uses Haiku, like
+        the window, and the same 10 to 120 second ramp. To try another model from the terminal, set{" "}
+        <code>ONITRY_MODEL</code> (for example <code>claude-sonnet-4-6</code>); the window always uses
+        Haiku.
       </Note>
     </>
   );
@@ -575,12 +576,9 @@ function Costs() {
       <h3>Other things that use your key</h3>
       <ul>
         <li>
-          <code>cli.py</code> runs on <code>claude-sonnet-4-6</code> ($3 and $15 per million tokens),
-          so about three times the figures above.
-        </li>
-        <li>
-          The menu bar app&rsquo;s <em>Ask Claude&hellip;</em> box also uses{" "}
-          <code>claude-sonnet-4-6</code>.
+          <code>cli.py</code> and the menu bar app&rsquo;s <em>Ask Claude&hellip;</em> box also use
+          Haiku, so the figures above apply. If you set <code>ONITRY_MODEL</code> to a larger model
+          (Sonnet is about three times the price), they cost more.
         </li>
         <li>
           The browser extension&rsquo;s weekly review (section 9) uses a larger model, by default{" "}
@@ -781,8 +779,8 @@ function ClassWatchDocs() {
           camera&rdquo;.
         </li>
         <li>
-          <strong>API key:</strong> ClassWatch reads <code>ANTHROPIC_API_KEY</code> from the
-          environment only, not the Keychain.
+          <strong>API key:</strong> ClassWatch uses the key saved in the Keychain, or else the{" "}
+          <code>ANTHROPIC_API_KEY</code> environment variable.
         </li>
       </ul>
 
@@ -792,8 +790,7 @@ python room_cli.py
 python room_cli.py --task "working on the lab assignment" --interval 20
 python room_cli.py --camera 1 --conf 0.3 --max-cycles 5`}</Code>
       <p>
-        The key has to be set before you run it, even for <code>--help</code>, because the script
-        checks for it first.
+        <code>--help</code> works without a key; running it needs one (saved in the app or exported).
       </p>
       <TableWrap label="room_cli.py options">
         <thead>
@@ -879,7 +876,11 @@ function Advanced() {
         <tbody>
           <tr>
             <td><code>ANTHROPIC_API_KEY</code></td>
-            <td>Your key for <code>cli.py</code> and ClassWatch. The window uses it too if nothing is saved in the Keychain.</td>
+            <td>Your key for the terminal tools and ClassWatch if nothing is saved in the Keychain. The window uses it too if nothing is saved there.</td>
+          </tr>
+          <tr>
+            <td><code>ONITRY_MODEL</code></td>
+            <td>The model <code>cli.py</code> and the menu bar&rsquo;s Ask Claude box use (default Haiku 4.5). The window ignores it.</td>
           </tr>
           <tr>
             <td><code>ONITRY_BRIDGE_PORT</code></td>
@@ -919,10 +920,7 @@ function Advanced() {
           <code>cli.py</code> only. The window ignores it.
         </li>
       </ul>
-      <p>
-        <code>CONTEXT_MAX_CHARS</code> also appears in <code>config.py</code> but nothing reads it.
-        The app always sends the last 10 log lines.
-      </p>
+      <p>The app always sends the last 10 log lines of the activity log.</p>
     </>
   );
 }

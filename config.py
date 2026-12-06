@@ -6,8 +6,15 @@ from core import paths  # pure helper, does not import config
 # Where Onitry keeps its files: the repo's data/ folder, or ~/Library/Application Support/Onitry in the packaged app.
 DATA_DIR = paths.data_dir(os.path.dirname(os.path.abspath(__file__)))
 
+# Set by the Keychain/env lookup in core/apikey.py (cli.py, room_cli.py) or the window's Set Key button.
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
-MODEL = "claude-sonnet-4-6"
+
+# Haiku is the model the whole free edition uses (and the cheapest: about $0.06-$0.20 per hour of monitoring).
+HAIKU_MODEL = "claude-haiku-4-5-20251001"
+
+# The model cli.py and the menu bar "Ask Claude" box use. The window always uses HAIKU_MODEL (the picker exists only in `dev`).
+# Set ONITRY_MODEL (for example claude-sonnet-4-6) to use something else from the terminal.
+MODEL = os.environ.get("ONITRY_MODEL", "").strip() or HAIKU_MODEL
 
 # Weekly review for the Timecheck extension (ai/review.py) — one call a week.
 REVIEW_MODEL = os.environ.get("ONITRY_REVIEW_MODEL", "claude-opus-5-5")
@@ -20,9 +27,6 @@ MAX_TOKENS_PER_RESPONSE = 512
 
 # Path to the running context log
 CONTEXT_FILE = os.path.join(DATA_DIR, "context.txt")
-
-# Max chars from context log to send to Claude (keep tokens reasonable)
-CONTEXT_MAX_CHARS = 2000
 
 # Shared status file read by the menu bar app
 STATUS_FILE = os.path.join(DATA_DIR, "status.json")
@@ -52,9 +56,6 @@ SETTINGS_FILE = os.path.join(DATA_DIR, "settings.json")
 #             otherwise they fall back to "free" so a stale env var can't resurrect them.
 LEGACY_EDITIONS_ENABLED = os.environ.get("ONITRY_ENABLE_LEGACY_EDITIONS", "") == "1"
 EDITION = _edition.resolve(os.environ.get("ONITRY_EDITION", ""), LEGACY_EDITIONS_ENABLED)
-
-# The free edition always uses this model (same as the old byok edition did).
-HAIKU_MODEL = "claude-haiku-4-5-20251001"
 
 # ── LEGACY (not offered; see above) ─────────────────────────────────────────
 

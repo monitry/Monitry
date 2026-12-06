@@ -13,15 +13,17 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 | `onitry_app.py` | The packaged app's entry. Opens the Full Focus window. `--selftest` imports everything and exits 0 (used by CI) |
 | `gui.py` | Full Focus window (tkinter). `FullFocusApp`, `main()`. Also the bridge controller (`_BrowserBridgeController`) |
 | `menubar.py` | Optional menu bar app (rumps). Spawns `gui.py` with `subprocess` using `sys.executable`. Not in the packaged app |
-| `cli.py` | Terminal version. Reads `ANTHROPIC_API_KEY` from the environment only (not the Keychain). Uses `config.MODEL` (Sonnet) |
+| `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default) |
 | `room_cli.py` + `room/` | ClassWatch. Needs `requirements-room.txt` (ultralytics, torch) and a camera |
 
 ## Configuration and files
 
 - `config.py`: constants and edition. `DATA_DIR = core/paths.data_dir(...)`; `CONTEXT_FILE`, `STATUS_FILE`, `SETTINGS_FILE`,
-  `BRIDGE_TOKEN_FILE` are in it. `MODEL` (Sonnet 4.6, used by `cli.py` and the menu bar "Ask Claude"), `HAIKU_MODEL`
+  `BRIDGE_TOKEN_FILE` are in it. `MODEL` (= `ONITRY_MODEL` env or `HAIKU_MODEL`; used by `cli.py` and the menu bar "Ask Claude"; the window always sets Haiku), `HAIKU_MODEL`
   (`claude-haiku-4-5-20251001`, the free edition), `REVIEW_MODEL` (`claude-opus-5-5`, weekly review; no entry in the cost
   table), `BRIDGE_PORT` 47323.
+- `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
+  terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when
   `sys.frozen` (packaged app); else `<repo>/data`. `room/session.py` uses `<data>/room`.
 - Files in the data folder (plain text, unencrypted): `context.txt` (activity lines, overwritten per session), `status.json`,
@@ -96,11 +98,10 @@ macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignor
 
 ## Known issues and traps (from the 2026-11-26 audit)
 
-- `cli.py` and the menu bar chat use Sonnet (about 3x Haiku cost); `cli.py` ignores the Keychain and prints "every 10s" though it
-  ramps; `room_cli.py` demands the API key even for `--help`.
-- GUI text says pairing is under "Today -> Settings -> Onitry" while `BRIDGE.md` says the extension's settings, Onitry section.
+- Fixed 2026-12-06: `cli.py`/chat now default to Haiku (`ONITRY_MODEL` overrides), `cli.py` and `room_cli.py` read the Keychain
+  (`core/apikey.py`, Keychain first then `ANTHROPIC_API_KEY`), `room_cli.py --help` works without a key, `cli.py` prints the real
+  10-120 s ramp, the GUI pairing text says "Timecheck -> gear -> Onitry", `CONTEXT_MAX_CHARS` removed, menu bar idle icon is "O".
 - `REVIEW_MODEL` has no price in `PRICING`, so review cost is not in the session cost.
-- `CONTEXT_MAX_CHARS` (config) is unused; `CHECK_INTERVAL` only affects `cli.py`.
+- `CHECK_INTERVAL` (config) only affects `cli.py`.
 - Git history contains two personal commit emails and an early real activity log (removed later, still in history).
 - No LICENSE file. `ultralytics` (ClassWatch) is AGPL-3.0.
-- Menu bar idle icon is the letter "M" (leftover from the old name).

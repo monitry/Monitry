@@ -4,8 +4,8 @@ import time
 
 import config
 from alerts import notifier
+from core import apikey, idle
 from core import context as context_log
-from core import idle
 from core.check import run_check
 from core.interval import AdaptiveInterval
 
@@ -13,19 +13,21 @@ IDLE_THRESHOLD_SECONDS = 300  # skip checks (and their API cost) after 5 min wit
 
 
 def check_api_key():
-    if not config.ANTHROPIC_API_KEY:
-        print("Error: ANTHROPIC_API_KEY environment variable is not set.")
-        print("Export it before running: export ANTHROPIC_API_KEY=your_key_here")
+    """Use the key saved by the app (Keychain) or ANTHROPIC_API_KEY; stop with help if there is neither."""
+    key = apikey.resolve()
+    if not key:
+        print(apikey.NO_KEY_HELP)
         sys.exit(1)
+    config.ANTHROPIC_API_KEY = key
 
 
 def run(task: str):
     print("\nFull Focus started.")
     print(f"Task: {task}")
-    print(f"Checking every {config.CHECK_INTERVAL}s. Press Ctrl+C to stop.\n")
 
     context_log.init_log(config.CONTEXT_FILE, task)
     interval = AdaptiveInterval(min_interval=config.CHECK_INTERVAL)
+    print(f"Checking every {interval.min_interval:.0f}-{interval.max_interval:.0f} s (it slows down while you stay on task). Press Ctrl+C to stop.\n")
     was_idle = False
 
     try:
