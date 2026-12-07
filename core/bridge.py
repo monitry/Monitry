@@ -117,7 +117,13 @@ def make_handler(controller: BridgeController, token: str, port: int):
             return True
 
         def _json_body(self, limit: int = MAX_BODY_BYTES) -> dict | None:
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = -1
+            if length < 0:  # a negative length would make rfile.read() wait for the connection to close
+                self._send(400, {"error": "bad Content-Length"})
+                return None
             if length > limit:
                 self._send(413, {"error": "body too large"})
                 return None

@@ -153,6 +153,22 @@ class TestBridge(unittest.TestCase):
         status, _, _ = self.request("POST", "/v1/review", {"stats": {}}, {"Origin": EXT_ORIGIN})
         self.assertEqual(status, 401)
 
+    def test_bad_content_length_is_rejected_not_waited_on(self):
+        # a raw request: http.client would refuse to send these
+        import socket
+
+        for value in ("-1", "abc", "1e3"):
+            with socket.create_connection(("127.0.0.1", self.server.port), timeout=3) as s:
+                s.sendall(
+                    (
+                        f"POST /v1/task HTTP/1.1\r\nHost: 127.0.0.1:{self.server.port}\r\nOrigin: {EXT_ORIGIN}\r\n"
+                        f"X-Onitry-Token: ABCD-EFGH\r\nContent-Length: {value}\r\nConnection: close\r\n\r\n"
+                    ).encode()
+                )
+                reply = s.recv(4096).decode()
+            self.assertTrue(reply.startswith("HTTP/1.0 400") or reply.startswith("HTTP/1.1 400"), (value, reply[:60]))
+        self.assertEqual(self.controller.started, [])
+
     def test_review_allows_larger_body(self):
         big = {"journal": ["x" * 200] * 150}  # ~30 KB: over the normal limit, under the review limit
         status, _, _ = self.request("POST", "/v1/review", {"stats": big}, self.auth())

@@ -68,6 +68,9 @@ pairing code (`data/bridge_token`, shown in Configure). Only `chrome-extension:/
 is the client. `native_host/` (`host.py`, `install.py`): Chrome native-messaging host `com.onitry.host` so the extension can
 launch Onitry; `launch_gui` opens `/Applications/Onitry.app` (or `~/Applications`) with `open` if installed, else runs
 `gui.py`. Locked to Timecheck's fixed extension ID `dadagbofodnllhcohbhmjkdolklihcgn`.
+Request bodies: `Content-Length` must be a non-negative integer within the limit (16 KB, 64 KB for `/v1/review`), else 400/413; a negative or junk value used
+to hang the handler thread in `rfile.read(-1)` until the client closed (fixed 2026-12-07). No rate limit on wrong pairing codes (8 characters from a 32-letter
+alphabet, about 1e12 guesses; accepted for a loopback server).
 
 ## Screen Recording permission (`capture/permission.py`)
 

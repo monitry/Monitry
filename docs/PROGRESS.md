@@ -5,6 +5,15 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-07: bridge hardening: bad Content-Length
+
+- **Found by reading `core/bridge.py`:** `int(Content-Length)` raised on junk and a negative value passed the size check and reached `self.rfile.read(-1)`, which waits for the client to close
+  the connection (one stuck handler thread per request; the server is threaded so it kept serving). Now 400 `bad Content-Length`.
+- **Test:** `tests/test_bridge.py::test_bad_content_length_is_rejected_not_waited_on` (raw socket, values `-1`, `abc`, `1e3`); with the old `bridge.py` it errors (timeout), with the fix it passes.
+- **Verified:** `tests.test_bridge` 20 OK; 273 tests OK, ruff clean.
+- **Not verified:** other malformed-request shapes (chunked bodies, huge headers) rely on `http.server` defaults.
+
+
 ## 2026-12-06: spending limit per session and first-run key prompt
 
 - **What:** `core/budget.py` (pure logic: `cap_from_settings`, `parse`, `exceeded`, `format_cap`; default $3, 0 = off) wired into `gui.py`: Settings field,
