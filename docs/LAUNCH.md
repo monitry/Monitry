@@ -121,3 +121,17 @@ Still open, in order:
 5. **Merge and deploy:** open the pull request, merge, tag `v1.0.0`, build the site, push `dist/` to `website-deploy`,
    upload to Porkbun, re-run the browser checks on the real domain. Publish the Timecheck extension (or link it) first.
 6. **Decide about git history:** it contains two personal commit emails and an early real activity log.
+
+## Status update (2026-12-07)
+
+Changed since the list above (all on `claude/bold-davinci-spz652`, still not merged, no pull request):
+
+- Open item 2 (small product issues) is **done**: Haiku for `cli.py` and the menu-bar box, Keychain used by `cli.py` (`core/apikey.py`),
+  `room_cli.py --help` works without a key, one pairing-code instruction everywhere, `claude-opus-5-5` priced in the review. See PROGRESS 2026-12-06.
+- Added: Screen Recording permission check and a dialog before the first session (`capture/permission.py`); a per-session **spending limit**
+  (default $3, Settings, `core/budget.py`) and the Set Key dialog opening on first run with a link to the Anthropic console; the website's
+  cost estimator; accessibility audit of the site (axe-core, 8 routes x 2 widths, clean); fast Linux CI (`linux-tests.yml`: tests, ruff, site
+  build, cost tests, axe).
+- CI state: `Linux tests` and `Build Mac app` are green on the latest commits (read with the public REST API; `gh` has no valid token here).
+- Still needs a person: items 1, 3 (try the app on a Mac, including the new permission and spending-limit dialogs), 4, 5, 6 above.
+  `--selftest-gui` only proves the dialogs build; it does not prove a limit trips with a real key.
