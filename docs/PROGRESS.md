@@ -5,6 +5,17 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: current Claude models in the price table; one table for the room monitor
+
+- `ai/client.py` `PRICING` gained `claude-opus-5-5` ($4/$20), `claude-sonnet-5-5` ($2/$10), `claude-haiku-5-5` ($0.10/$0.50); new `LONG_PROMPT_PRICING`
+  (Haiku 5.5 is $0.50/$2.50 above 100K prompt tokens) and `price_for(model, input_tokens=0)`. Prices are the Anthropic first-party list prices from the
+  Claude API reference bundled with the agent tooling (cached 2026-11-03); not checked against the live pricing page (that host isn't reachable here).
+- Why: with `ONITRY_MODEL=claude-opus-5-5` (or the review model) the cost was estimated at the dearest-known fallback ($5/$25); with Haiku 5.5 at 50x its price, so the
+  spending limit would have tripped far too early. Known models are now exact.
+- `room/analyzer.py` dropped its copy of the table and calls `price_for` (its comment said "kept in sync", which nothing enforced).
+- Corrected `docs/LAUNCH.md`: the 2026-12-07 status said `claude-opus-5-5` was priced; it wasn't (note added under it).
+- Verified: 287 tests OK (new: Opus/Sonnet 5.5 prices, Haiku 5.5 long-prompt tier), ruff clean. The GUI model menu (`gui.py` `MODELS`) is unchanged.
+
 ## 2026-12-12: the spending cap is also checked after a failed check (gui.py)
 
 - **Found by reading the monitor loop:** `ai/client.py` adds a reply's cost to the session total before parsing it, but `gui.py` only evaluated `budget.exceeded(...)` inside the `try` after a successful `run_check`. If the model kept returning unparseable JSON (or an empty `content`), each check cost money, the loop logged "Error: ..." and went on, and the cap could never trip. Now the `except Exception` branch also pushes the `("cost", ...)` update and sets `over_budget` from `session_cost()`.

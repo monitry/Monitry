@@ -128,6 +128,7 @@ Changed since the list above (all on `claude/bold-davinci-spz652`, still not mer
 
 - Open item 2 (small product issues) is **done**: Haiku for `cli.py` and the menu-bar box, Keychain used by `cli.py` (`core/apikey.py`),
   `room_cli.py --help` works without a key, one pairing-code instruction everywhere, `claude-opus-5-5` priced in the review. See PROGRESS 2026-12-06.
+  *(Correction 2026-12-12: `claude-opus-5-5` was NOT in the price table then; it is since 2026-12-12, see PROGRESS.)*
 - Added: Screen Recording permission check and a dialog before the first session (`capture/permission.py`); a per-session **spending limit**
   (default $3, Settings, `core/budget.py`) and the Set Key dialog opening on first run with a link to the Anthropic console; the website's
   cost estimator; accessibility audit of the site (axe-core, 8 routes x 2 widths, clean); fast Linux CI (`linux-tests.yml`: tests, ruff, site

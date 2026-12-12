@@ -9,22 +9,31 @@ import config
 _client = None
 notes = None
 
-# $ per 1M tokens: (input, output)
+# $ per 1M tokens: (input, output). Anthropic first-party API list prices, checked 2026-12-12.
 PRICING = {
     "claude-haiku-4-5-20251001": (1.00, 5.00),
     "claude-sonnet-4-6": (3.00, 15.00),
     "claude-opus-4-8": (5.00, 25.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+# Models whose price goes up for long prompts: model -> (prompt tokens above which it applies, (input, output)).
+LONG_PROMPT_PRICING = {
+    "claude-haiku-5-5": (100_000, (0.50, 2.50)),
 }
 
 _session_cost = 0.0
 _session_checks = 0
 
 
-def price_for(model):
-    """($ per 1M input tokens, $ per 1M output tokens) for a model.
+def price_for(model, input_tokens=0):
+    """($ per 1M input tokens, $ per 1M output tokens) for a model and a prompt of `input_tokens`.
 
     A model that isn't in PRICING (say ONITRY_MODEL points at a newer one) is charged at the dearest known
     price. Counting it as free would let the session spending limit (core/budget.py) never trip."""
+    if model in LONG_PROMPT_PRICING and input_tokens > LONG_PROMPT_PRICING[model][0]:
+        return LONG_PROMPT_PRICING[model][1]
     if model in PRICING:
         return PRICING[model]
     return max(p[0] for p in PRICING.values()), max(p[1] for p in PRICING.values())
@@ -152,7 +161,7 @@ Analyze the screenshot and determine if the user is on task."""
     )
 
     global _session_cost, _session_checks
-    in_price, out_price = price_for(config.MODEL)
+    in_price, out_price = price_for(config.MODEL, message.usage.input_tokens)
     _session_cost += (message.usage.input_tokens / 1_000_000) * in_price
     _session_cost += (message.usage.output_tokens / 1_000_000) * out_price
     _session_checks += 1

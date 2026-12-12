@@ -24,7 +24,7 @@ What to update, and how:
 
 Research-only tasks need no docs change unless you learned something a future agent would otherwise have to rediscover.
 
-Related files: `docs/LAUNCH.md` is the launch plan and its status; `docs/WEBSITE_BRIEF.md` is the verified-facts brief for
+Related files: `docs/PLAN.md` is the current work plan (update it as tasks start/finish); `docs/LAUNCH.md` is the launch plan and its status; `docs/WEBSITE_BRIEF.md` is the verified-facts brief for
 website copy. Update them when the facts they hold change.
 
 ## Hard constraints

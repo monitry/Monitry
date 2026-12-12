@@ -60,11 +60,17 @@ class TestSessionCost(unittest.TestCase):
         self.assertAlmostEqual(client.session_cost(), 30.0, places=6)
 
 
-
 class TestPriceFor(unittest.TestCase):
     def test_known_model_uses_its_own_price(self):
         self.assertEqual(client.price_for("claude-haiku-4-5-20251001"), (1.00, 5.00))
         self.assertEqual(client.price_for("claude-sonnet-4-6"), (3.00, 15.00))
+        self.assertEqual(client.price_for("claude-opus-5-5"), (4.00, 20.00))
+        self.assertEqual(client.price_for("claude-sonnet-5-5"), (2.00, 10.00))
+
+    def test_haiku_5_5_costs_more_for_a_long_prompt(self):
+        self.assertEqual(client.price_for("claude-haiku-5-5", 2_000), (0.10, 0.50))
+        self.assertEqual(client.price_for("claude-haiku-5-5", 100_000), (0.10, 0.50))
+        self.assertEqual(client.price_for("claude-haiku-5-5", 100_001), (0.50, 2.50))
 
     def test_unknown_model_is_charged_at_the_dearest_known_price_not_zero(self):
         # otherwise the spending limit could never trip for a model we have no price for

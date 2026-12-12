@@ -17,18 +17,13 @@ import time
 import anthropic
 
 import config
+from ai.client import price_for  # one price table for the whole app
 
 _client = None
 _notes: dict[str, str] = {}
 _session_cost = 0.0
 _session_checks = 0
 
-# $ per 1M tokens: (input, output) — kept in sync with ai/client.py's PRICING
-PRICING = {
-    "claude-haiku-4-5-20251001": (1.00, 5.00),
-    "claude-sonnet-4-6": (3.00, 15.00),
-    "claude-opus-4-8": (5.00, 25.00),
-}
 
 _RETRYABLE_ERRORS = (
     anthropic.APIConnectionError,
@@ -128,7 +123,7 @@ Analyze the photo of this screen."""
     )
 
     global _session_cost, _session_checks
-    in_price, out_price = PRICING.get(config.HAIKU_MODEL, (0.0, 0.0))
+    in_price, out_price = price_for(config.HAIKU_MODEL, message.usage.input_tokens)
     _session_cost += (message.usage.input_tokens / 1_000_000) * in_price
     _session_cost += (message.usage.output_tokens / 1_000_000) * out_price
     _session_checks += 1

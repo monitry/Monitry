@@ -20,8 +20,10 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 
 - `config.py`: constants and edition. `DATA_DIR = core/paths.data_dir(...)`; `CONTEXT_FILE`, `STATUS_FILE`, `SETTINGS_FILE`,
   `BRIDGE_TOKEN_FILE` are in it. `MODEL` (= `ONITRY_MODEL` env or `HAIKU_MODEL`; used by `cli.py` and the menu bar "Ask Claude"; the window always sets Haiku), `HAIKU_MODEL`
-  (`claude-haiku-4-5-20251001`, the free edition), `REVIEW_MODEL` (`claude-opus-5-5`, weekly review; no entry in the cost
-  table), `BRIDGE_PORT` 47323.
+  (`claude-haiku-4-5-20251001`, the free edition), `REVIEW_MODEL` (`claude-opus-5-5`, weekly review), `BRIDGE_PORT` 47323.
+- Prices: one table, `ai/client.py` `PRICING` (Haiku 4.5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Sonnet 5.5, Opus 5.5; list prices checked 2026-12-12)
+  plus `LONG_PROMPT_PRICING` (Haiku 5.5 costs $0.50/$2.50 above 100K prompt tokens). `price_for(model, input_tokens)`; unknown model = dearest
+  known price. `room/analyzer.py` uses `price_for` too (it had its own copy). `server/app.py` (legacy) still has its own table.
 - `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
   terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when
@@ -136,7 +138,7 @@ macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignor
 - Fixed 2026-12-06: `cli.py`/chat now default to Haiku (`ONITRY_MODEL` overrides), `cli.py` and `room_cli.py` read the Keychain
   (`core/apikey.py`, Keychain first then `ANTHROPIC_API_KEY`), `room_cli.py --help` works without a key, `cli.py` prints the real
   10-120 s ramp, the GUI pairing text says "Timecheck -> gear -> Onitry", `CONTEXT_MAX_CHARS` removed, menu bar idle icon is "O".
-- `REVIEW_MODEL` has no price in `PRICING`, so review cost is not in the session cost.
+- The weekly review (`ai/review.py`) is not counted in any cost estimate: it runs outside a monitoring session. `REVIEW_MODEL` is priced in `PRICING` since 2026-12-12.
 - `CHECK_INTERVAL` (config) only affects `cli.py`.
 - Git history contains two personal commit emails and an early real activity log (removed later, still in history).
 - No LICENSE file. `ultralytics` (ClassWatch) is AGPL-3.0.
