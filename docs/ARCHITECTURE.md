@@ -23,6 +23,7 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
   (`claude-haiku-4-5-20251001`, the free edition), `REVIEW_MODEL` (`claude-opus-5-5`, weekly review; no entry in the cost
   table), `BRIDGE_PORT` 47323.
 - `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
+  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
   terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when
   `sys.frozen` (packaged app); else `<repo>/data`. `room/session.py` uses `<data>/room`.
@@ -39,7 +40,6 @@ is the start check and makes no network call. `import config` must not import `c
 
 ## The monitoring loop (`gui.py`, `core/`)
 
-  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
 - First check ~5 s after start. `core/interval.py` `AdaptiveInterval`: base 10 s (`MIN_INTERVAL`), +10 s per check up to 120 s
   (`MAX_INTERVAL`), wait = base x U(0.4, 1.6), floor 10 s minus API time; off-task snaps base to 10 s.
 - `core/idle.py`: reads `ioreg` idle time; checks are skipped after 300 s (`IDLE_THRESHOLD_SECONDS`); fails open.
