@@ -20,6 +20,16 @@ _session_cost = 0.0
 _session_checks = 0
 
 
+def price_for(model):
+    """($ per 1M input tokens, $ per 1M output tokens) for a model.
+
+    A model that isn't in PRICING (say ONITRY_MODEL points at a newer one) is charged at the dearest known
+    price. Counting it as free would let the session spending limit (core/budget.py) never trip."""
+    if model in PRICING:
+        return PRICING[model]
+    return max(p[0] for p in PRICING.values()), max(p[1] for p in PRICING.values())
+
+
 class DailyLimitReached(Exception):
     """LEGACY managed edition only (not offered) — the server rejected the check because
     today's cap is used up. Never raised in the free edition."""
@@ -142,7 +152,7 @@ Analyze the screenshot and determine if the user is on task."""
     )
 
     global _session_cost, _session_checks
-    in_price, out_price = PRICING.get(config.MODEL, (0.0, 0.0))
+    in_price, out_price = price_for(config.MODEL)
     _session_cost += (message.usage.input_tokens / 1_000_000) * in_price
     _session_cost += (message.usage.output_tokens / 1_000_000) * out_price
     _session_checks += 1

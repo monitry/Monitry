@@ -5,6 +5,15 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: spending limit counts unknown models (found by reading `ai/client.py`)
+
+- **Bug:** `PRICING.get(config.MODEL, (0.0, 0.0))` made any model not in the table cost $0, so with `ONITRY_MODEL=<newer model>` the session limit added in the 2026-12-06 entry could never trip.
+- **Fix:** `ai/client.py` `price_for(model)`: known price, else the dearest known input/output price. `room/analyzer.py` uses the fixed `HAIKU_MODEL`, so it was not affected.
+- **Tests:** `tests/test_client_cost.py` (old `test_unknown_model_costs_nothing` now asserts the new behaviour; new `TestPriceFor`). 276 tests OK, ruff clean.
+- **Not verified:** nothing needs a Mac for this; `REVIEW_MODEL` calls still aren't counted in the session cost (see ARCHITECTURE known issues).
+
+---
+
 ## 2026-12-07: bridge hardening: bad Content-Length
 
 - **Found by reading `core/bridge.py`:** `int(Content-Length)` raised on junk and a negative value passed the size check and reached `self.rfile.read(-1)`, which waits for the client to close

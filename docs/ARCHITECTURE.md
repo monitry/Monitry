@@ -53,7 +53,7 @@ is the start check and makes no network call. `import config` must not import `c
 - Pause button: `PAUSE_MINUTES` = 10. Grace period after a popup: setting, 0-300 s, default 60.
 - `core/check.py` `run_check` takes the screenshot (`capture/screen.py`, primary monitor only, `mss`, JPEG, default width 1280,
   quality 75), calls `ai/client.py` `analyze` with task + last 10 log lines (`core/context.py`) + running notes, returns
-  status/activity/reminder/interrupt. Session cost is computed in memory from the `PRICING` table (token counts are not logged).
+  status/activity/reminder/interrupt. Session cost is computed in memory from the `PRICING` table via `ai.client.price_for(model)` (token counts are not logged). A model missing from `PRICING` is charged at the dearest known input and output price, never 0, so the spending limit can still trip.
 - Interrupts: the AI sets `interrupt`; a hard popup is topmost, speaks via `say`, and needs a typing challenge (one of ten fixed
   sentences, 14-18 words, `gui.py` ~l.100); it auto-dismisses after 90 s and has a "Not actually off task?" flag button that
   appends a correction to the log. Soft: a silent `osascript` notification (`alerts/notifier.py`).

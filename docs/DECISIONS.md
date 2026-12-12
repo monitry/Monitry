@@ -63,3 +63,9 @@ from tracking (it was already in `.gitignore`). Git history still holds personal
 The window keeps an in-memory cost estimate, so the limit is per session (not monthly: spend is not persisted). Default on, $3, 0 turns it off,
 because a bring-your-own-key app should fail safe. Junk in settings.json falls back to the default, never to "no limit". Rejected: a monthly cap
 (needs persisted spend, which would be a new data file for little gain; the Anthropic console limit is the right monthly control), and default off.
+
+## Unknown model = dearest known price, not free
+
+- **Decision:** `ai.client.price_for(model)` returns the model's `PRICING` entry, else the maximum input and maximum output price in the table.
+- **Why:** the spending limit (`core/budget.py`) compares against the estimated session cost. Setting `ONITRY_MODEL` to a model with no table entry used to count as $0, so the limit silently never tripped. Erring high only makes it stop early.
+- **Rejected:** raising an error for unknown models (breaks the terminal tools for no good reason); asking Anthropic for prices at runtime (adds a network call and a new failure mode).
