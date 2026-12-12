@@ -1179,6 +1179,10 @@ class FullFocusApp:
                 self._enqueue_log(f"Error: {exc}")
                 activity = "error"
                 on_task = None  # don't fire alerts on API errors, don't count toward the timeline
+                # A reply we couldn't parse was still paid for (ai/client.py counts the cost before parsing), so the cap
+                # must be checked on this path too, or a model that keeps returning bad JSON would never hit it.
+                self._log_queue.put(("cost", session_cost()))
+                over_budget = budget.exceeded(session_cost(), self.session_cap)
 
             if over_budget:
                 self._log_queue.put(("budget_stop", session_cost(), self.session_cap))
