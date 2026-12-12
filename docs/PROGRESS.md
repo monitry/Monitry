@@ -9,6 +9,7 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 - **Found by reading the monitor loop:** `ai/client.py` adds a reply's cost to the session total before parsing it, but `gui.py` only evaluated `budget.exceeded(...)` inside the `try` after a successful `run_check`. If the model kept returning unparseable JSON (or an empty `content`), each check cost money, the loop logged "Error: ..." and went on, and the cap could never trip. Now the `except Exception` branch also pushes the `("cost", ...)` update and sets `over_budget` from `session_cost()`.
 - Files: `gui.py` only (monitor loop, ~line 1180). `core/budget.py` already unit tested.
+- Same session: `cli.py` had no spending cap at all; it now reads `session_cost_cap` via `core/settings.load` + `core/budget.cap_from_settings`, prints the limit at start and stops after the check that reaches it (also after a failed one). New `tests/test_cli_cap.py` (2 tests, fake check/cost/sleep). `menubar.py` makes single "Ask Claude" calls, not a loop, so no cap there.
 - Verified: `py_compile gui.py`, ruff clean. Not verified: the loop itself (the GUI can't run on Linux; no unit test reaches it). A real Mac run with a forced bad reply would confirm it.
 
 ## 2026-12-12: settings values of the wrong type are repaired; an infinite spending cap is rejected

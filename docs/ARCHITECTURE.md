@@ -13,7 +13,7 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 | `onitry_app.py` | The packaged app's entry. Opens the Full Focus window. `--selftest` imports everything and exits 0 (used by CI) |
 | `gui.py` | Full Focus window (tkinter). `FullFocusApp`, `main()`. Also the bridge controller (`_BrowserBridgeController`) |
 | `menubar.py` | Optional menu bar app (rumps). Spawns `gui.py` with `subprocess` using `sys.executable`. Not in the packaged app |
-| `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default) |
+| `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default). Stops at the same `session_cost_cap` as the window (read from `settings.json`; checked after every check, failed ones too) |
 | `room_cli.py` + `room/` | ClassWatch. Needs `requirements-room.txt` (ultralytics, torch) and a camera |
 
 ## Configuration and files
