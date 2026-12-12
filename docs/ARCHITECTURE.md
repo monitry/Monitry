@@ -39,6 +39,7 @@ is the start check and makes no network call. `import config` must not import `c
 
 ## The monitoring loop (`gui.py`, `core/`)
 
+  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
 - First check ~5 s after start. `core/interval.py` `AdaptiveInterval`: base 10 s (`MIN_INTERVAL`), +10 s per check up to 120 s
   (`MAX_INTERVAL`), wait = base x U(0.4, 1.6), floor 10 s minus API time; off-task snaps base to 10 s.
 - `core/idle.py`: reads `ioreg` idle time; checks are skipped after 300 s (`IDLE_THRESHOLD_SECONDS`); fails open.

@@ -26,6 +26,12 @@ class TestStatusWrite(unittest.TestCase):
             data, {"status": "on_task", "task": "write code", "activity": "coding", "cost": 1.23}
         )
 
+    def test_swaps_the_file_in_and_leaves_no_temp_file(self):
+        path = os.path.join(self._tmpdir, "status.json")
+        status.write(path, "idle")
+        status.write(path, "on_task", task="t")
+        self.assertEqual(sorted(os.listdir(self._tmpdir)), ["status.json"])
+
     def test_creates_missing_parent_directories(self):
         path = os.path.join(self._tmpdir, "nested", "dirs", "status.json")
         status.write(path, "idle")

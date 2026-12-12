@@ -5,6 +5,15 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: settings.json and status.json can't be corrupted or crash startup
+
+- **Found by reading `core/settings.py`:** `load` only caught `OSError`/`JSONDecodeError`, so a settings file holding `[1]`, `3` or non-UTF-8 bytes crashed `settings.update(...)` at start-up; `save` truncated the real file before writing, so a crash mid-write lost every setting (including the spending limit and task history). `status.write` had the same truncate-then-write shape and is read by the menu bar app and the bridge.
+- **Fix:** `load` reads UTF-8, catches `ValueError`, ignores non-dict JSON; `save` and `status.write` write `<path>.tmp` then `os.replace`; `save` removes the temp file if the write fails.
+- **Tests:** `tests/test_settings.py` (corrupt file kinds, recover by saving, no temp left, failed write keeps the old file), `tests/test_status.py`. 281 tests OK, ruff clean.
+- **Not verified:** on a real Mac (`os.replace` is atomic on APFS; not exercised there). `context.txt` and the room report files are still plain writes (low stakes).
+
+---
+
 ## 2026-12-12: spending limit counts unknown models (found by reading `ai/client.py`)
 
 - **Bug:** `PRICING.get(config.MODEL, (0.0, 0.0))` made any model not in the table cost $0, so with `ONITRY_MODEL=<newer model>` the session limit added in the 2026-12-06 entry could never trip.
