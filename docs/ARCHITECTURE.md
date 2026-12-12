@@ -23,13 +23,13 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
   (`claude-haiku-4-5-20251001`, the free edition), `REVIEW_MODEL` (`claude-opus-5-5`, weekly review; no entry in the cost
   table), `BRIDGE_PORT` 47323.
 - `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
-  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
   terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when
   `sys.frozen` (packaged app); else `<repo>/data`. `room/session.py` uses `<data>/room`.
 - Files in the data folder (plain text, unencrypted): `context.txt` (activity lines, overwritten per session), `status.json`,
   `settings.json` (settings and last 8 task titles), `bridge_token`, `native_launch.log`, `room/*`. API key: macOS Keychain,
   service `onitry`, account `anthropic_api_key` (via `keyring`). **No screenshot is ever written to disk.**
+  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
 
 ## Editions (`core/edition.py`, `config.EDITION`)
 
