@@ -5,6 +5,17 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: the terminal version uses `perform_check` too
+
+- `cli.py` `run` now calls `core/check.perform_check(task, context, cap)` instead of `run_check` + its own cost/limit code, so the window and
+  the terminal make the same decision. Printing, alerts and the context log stay in `cli.py`. Behaviour kept: errors print `Error during check`;
+  the limit stops the session after failed checks too. New: an exception from the notifier or the log write prints `Error after the check` and
+  the loop goes on (before, it was caught by the same broad `except`); `DailyLimitReached` (legacy managed edition) stops with its message
+  instead of looping on errors.
+- Files: `cli.py`, `tests/test_cli_cap.py` (patches moved to `core.check`; +2 tests: off-task alert and log, a failing notifier), `docs/ARCHITECTURE.md`, `docs/PLAN.md`.
+- Verified: `.venv/bin/python -m unittest discover -s tests` 304 tests OK; `ruff check .` clean.
+- Not verified: a real terminal session on a Mac (screenshots, notifications); needs a Mac and a key.
+
 ## 2026-12-12: the window's per-check decision is a tested function (`core/check.perform_check`)
 
 - `gui.py` `_monitor_loop` had the check, the cost and the spending-limit decision inline (untestable on Linux: tkinter). They are now

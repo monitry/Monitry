@@ -9,6 +9,7 @@ from unittest import mock
 
 import cli
 import config
+from core import check as core_check
 
 
 class CliCapTests(unittest.TestCase):
@@ -20,7 +21,7 @@ class CliCapTests(unittest.TestCase):
                 json.dump(settings, f)
             calls = []
 
-            def fake_check(task, context):
+            def fake_check(task, context, *rest):
                 calls.append(1)
                 return check()
 
@@ -37,8 +38,8 @@ class CliCapTests(unittest.TestCase):
             out = io.StringIO()
             with mock.patch.object(config, "SETTINGS_FILE", path), \
                     mock.patch.object(config, "CONTEXT_FILE", os.path.join(tmp, "context.txt")), \
-                    mock.patch.object(cli, "run_check", fake_check), \
-                    mock.patch.object(cli, "session_cost", fake_cost), \
+                    mock.patch.object(core_check, "run_check", fake_check), \
+                    mock.patch.object(core_check, "session_cost", fake_cost), \
                     mock.patch.object(cli.idle, "get_idle_seconds", return_value=0.0), \
                     mock.patch.object(cli.time, "sleep"), \
                     redirect_stdout(out):
@@ -57,6 +58,28 @@ class CliCapTests(unittest.TestCase):
         out, checks = self.run_cli({"session_cost_cap": 0.5}, [0.3, 0.6], bad)
         self.assertEqual(checks, 2)
         self.assertIn("spending limit", out)
+        self.assertIn("Error during check: not json", out)
+
+    def test_off_task_alerts_and_logs(self):
+        alerts = []
+        with mock.patch.object(cli.notifier, "alert_off_task", lambda task, reminder, interrupt: alerts.append((reminder, interrupt))):
+            out, checks = self.run_cli(
+                {"session_cost_cap": 0.5}, [0.1, 0.6],
+                lambda: {"onTask": False, "activity": "video site", "reminder": "Back to the essay", "interrupt": True},
+            )
+        self.assertEqual(checks, 2)
+        self.assertEqual(alerts, [("Back to the essay", True)] * 2)
+        self.assertIn("OFF TASK: video site", out)
+        self.assertIn("Reminder: Back to the essay", out)
+
+    def test_a_failing_notification_does_not_end_the_session(self):
+        def broken(*a):
+            raise OSError("no notifier")
+
+        with mock.patch.object(cli.notifier, "alert_off_task", broken):
+            out, checks = self.run_cli({"session_cost_cap": 0.5}, [0.1, 0.2, 0.6], lambda: {"onTask": False, "activity": "x", "reminder": "r"})
+        self.assertEqual(checks, 3)
+        self.assertIn("Error after the check: no notifier", out)
 
 
 if __name__ == "__main__":

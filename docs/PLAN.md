@@ -17,7 +17,6 @@ Last updated: 2026-12-12.
 
 ## Agent work queued (rough priority)
 
-- `cli.py` could use `core/check.perform_check` like the window (one loop decision instead of two).
 - `server/app.py` (legacy, unreachable) still keeps its own price table; delete it or point it at `ai/client.price_for` if the legacy
   editions are ever revived.
 - Measure real tokens per check on the 5.5 models (needs a key) and replace the "est." labels in `gui.py` `MODELS`.
@@ -25,6 +24,7 @@ Last updated: 2026-12-12.
 
 ## Done this session (2026-12-12), newest first
 
+- `cli.py` uses `core/check.perform_check` like the window (2 more tests in `tests/test_cli_cap.py`).
 - The window's per-check decision is `core/check.perform_check` (5 unit tests); `_monitor_loop` only does the UI.
 - The 5.x models work: replies read by block type (`reply_text`), refusals raise `ModelRefused`, effort low (`model_options`); 5.5 in the dev picker.
 - Current Claude models priced (`PRICING`, `LONG_PROMPT_PRICING`); `room/analyzer.py` uses the same table.

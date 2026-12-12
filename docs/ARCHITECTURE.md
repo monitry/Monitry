@@ -13,7 +13,7 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 | `onitry_app.py` | The packaged app's entry. Opens the Full Focus window. `--selftest` imports everything and exits 0 (used by CI) |
 | `gui.py` | Full Focus window (tkinter). `FullFocusApp`, `main()`. Also the bridge controller (`_BrowserBridgeController`) |
 | `menubar.py` | Optional menu bar app (rumps). Spawns `gui.py` with `subprocess` using `sys.executable`. Not in the packaged app |
-| `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default). Stops at the same `session_cost_cap` as the window (read from `settings.json`; checked after every check, failed ones too) |
+| `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default). Each check goes through `core/check.perform_check` like the window (same cost and limit decision); it stops at the same `session_cost_cap` (read from `settings.json`; failed checks count). A failing notification or log write prints `Error after the check` and the session goes on; `DailyLimitReached` (legacy) stops it |
 | `room_cli.py` + `room/` | ClassWatch. Needs `requirements-room.txt` (ultralytics, torch) and a camera |
 
 ## Configuration and files
@@ -60,7 +60,8 @@ is the start check and makes no network call. `import config` must not import `c
   cap, ...)`, which returns a `CheckOutcome` (`on_task` None on failure, `activity`, `reminder`, `interrupt`, `cost`, `over_budget`, `error`;
   `over_budget = budget.exceeded(cost, cap)` on success and failure alike, since a failed reply was still paid for; `DailyLimitReached`
   is re-raised). The loop only does the UI side; after handling the check, if `over_budget` it posts `("budget_stop", cost, cap)` and breaks
-  (unit tests: `tests/test_check.py` `TestPerformCheck`; the loop itself still only runs on a Mac);
+  (unit tests: `tests/test_check.py` `TestPerformCheck`; the loop itself still only runs on a Mac). `cli.py` `run` uses the same function
+  (tests: `tests/test_cli_cap.py`, which patches `core.check.run_check` / `core.check.session_cost`);
   `_poll_queue` -> `_on_budget_reached` stops, logs and opens `_show_budget_dialog` (returns the Toplevel; `--selftest-gui` builds it).
   The Settings dialog has the field (`budget.parse` validates, error label under it). It is the app's own estimate (`session_cost()`), the
   Anthropic Console limit stays the hard stop. Not a monthly cap (the window does not persist spend).

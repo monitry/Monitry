@@ -3,11 +3,12 @@ import sys
 import time
 
 import config
+from ai import client as ai_client
 from alerts import notifier
 from core import apikey, budget, idle
 from core import context as context_log
 from core import settings as app_settings
-from core.check import run_check, session_cost
+from core.check import perform_check
 from core.interval import AdaptiveInterval
 
 IDLE_THRESHOLD_SECONDS = 300  # skip checks (and their API cost) after 5 min with no mouse/keyboard input
@@ -48,35 +49,31 @@ def run(task: str):
                 was_idle = False
 
             t0 = time.time()
+            print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] Capturing...")
+            # The same check-and-limit decision as the window (core/check.perform_check): a failed check comes back as an
+            # outcome with on_task None, and its cost still counts toward the limit.
             try:
-                print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] Capturing...")
-
-                context = context_log.read_tail(config.CONTEXT_FILE)
-                result = run_check(task, context)
-
-                on_task = result.get("onTask", True)
-                activity = result.get("activity", "unknown")
-                reminder = result.get("reminder", "")
-                interrupt = result.get("interrupt", False)
-
-                status = "ON TASK" if on_task else "OFF TASK"
-                print(f"  {status}: {activity}")
-
-                if on_task:
-                    context_log.append(config.CONTEXT_FILE, activity)
+                outcome = perform_check(task, context_log.read_tail(config.CONTEXT_FILE), cap)
+            except ai_client.DailyLimitReached as e:  # legacy managed edition only
+                print(f"\nStopped: {e}")
+                return
+            try:
+                if outcome.on_task is None:
+                    print(f"  Error during check: {outcome.error}")
+                elif outcome.on_task:
+                    print(f"  ON TASK: {outcome.activity}")
+                    context_log.append(config.CONTEXT_FILE, outcome.activity)
                 else:
-                    print(f"  Reminder: {reminder}")
-                    notifier.alert_off_task(task, reminder, interrupt)
-                    context_log.append(config.CONTEXT_FILE, f"[OFF-TASK] {activity}")
+                    print(f"  OFF TASK: {outcome.activity}")
+                    print(f"  Reminder: {outcome.reminder}")
+                    notifier.alert_off_task(task, outcome.reminder, outcome.interrupt)
+                    context_log.append(config.CONTEXT_FILE, f"[OFF-TASK] {outcome.activity}")
                     interval.snap_down()
+            except Exception as e:  # a notification or log write failing shouldn't end the session
+                print(f"  Error after the check: {e}")
 
-            except KeyboardInterrupt:
-                raise
-            except Exception as e:
-                print(f"  Error during check: {e}")
-
-            if budget.exceeded(session_cost(), cap):  # also after a failed check: a reply we couldn't parse was still paid for
-                print(f"\nStopped: this session reached its ${cap:.2f} spending limit (estimated ${session_cost():.2f}).")
+            if outcome.over_budget:
+                print(f"\nStopped: this session reached its ${cap:.2f} spending limit (estimated ${outcome.cost:.2f}).")
                 return
 
             elapsed = time.time() - t0
