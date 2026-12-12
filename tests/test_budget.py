@@ -18,7 +18,7 @@ class CapFromSettingsTests(unittest.TestCase):
         self.assertIsNone(budget.cap_from_settings({"session_cost_cap": 0.0}))
 
     def test_junk_falls_back_to_the_default_never_to_no_limit(self):
-        for junk in (None, "abc", -4, float("nan"), [], {}):
+        for junk in (None, "abc", -4, float("nan"), float("inf"), "Infinity", [], {}):
             self.assertEqual(budget.cap_from_settings({"session_cost_cap": junk}), budget.DEFAULT_CAP, repr(junk))
 
 

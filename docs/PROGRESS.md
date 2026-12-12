@@ -5,6 +5,14 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: settings values of the wrong type are repaired; an infinite spending cap is rejected
+
+- `core/settings.py` `_clean` after `load` (see ARCHITECTURE); `DEFAULTS` gained `task_history: []`. `core/budget.py` `cap_from_settings`: `Infinity` (valid in Python's JSON, e.g. a hand-edited file) used to mean "no limit"; now it falls back to the $3 default like other junk.
+- Verified: 284 tests OK (new: wrong types repaired, good values survive, bool is not a number, `inf`/`"Infinity"` caps), ruff clean.
+- Not verified: the GUI starting from such a file on a Mac (the loaders are unit-tested; gui.py only reads the cleaned dict).
+
+---
+
 ## 2026-12-12: settings.json and status.json can't be corrupted or crash startup
 
 - **Found by reading `core/settings.py`:** `load` only caught `OSError`/`JSONDecodeError`, so a settings file holding `[1]`, `3` or non-UTF-8 bytes crashed `settings.update(...)` at start-up; `save` truncated the real file before writing, so a crash mid-write lost every setting (including the spending limit and task history). `status.write` had the same truncate-then-write shape and is read by the menu bar app and the bridge.

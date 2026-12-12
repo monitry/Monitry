@@ -29,7 +29,7 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 - Files in the data folder (plain text, unencrypted): `context.txt` (activity lines, overwritten per session), `status.json`,
   `settings.json` (settings and last 8 task titles), `bridge_token`, `native_launch.log`, `room/*`. API key: macOS Keychain,
   service `onitry`, account `anthropic_api_key` (via `keyring`). **No screenshot is ever written to disk.**
-  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults.
+  `settings.json` and `status.json` are written to `<name>.tmp` and swapped in with `os.replace` (`core/settings.py` `save`, `core/status.py` `write`), so a crash or a reader in another process never sees a half-written file. `settings.load` treats a missing, unreadable, non-UTF-8, non-JSON or non-object file as defaults, then `_clean` repairs wrong types for the keys the app reads (`jpeg_quality` 1-100 int, `grace_period_seconds` 0-3600 or dropped, `task_history` list of at most 8 strings); unknown keys pass through. `core/budget.py` `cap_from_settings` also rejects `Infinity`.
 
 ## Editions (`core/edition.py`, `config.EDITION`)
 

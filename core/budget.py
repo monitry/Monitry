@@ -17,7 +17,7 @@ def cap_from_settings(settings: dict) -> float | None:
         value = float(raw)
     except (TypeError, ValueError):
         return DEFAULT_CAP
-    if math.isnan(value) or value < 0:
+    if math.isnan(value) or math.isinf(value) or value < 0:  # Infinity in a hand-edited file would mean no limit at all
         return DEFAULT_CAP
     return value if value > 0 else None
 

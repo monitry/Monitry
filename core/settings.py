@@ -3,6 +3,7 @@ import os
 
 DEFAULTS = {
     "jpeg_quality": 75,
+    "task_history": [],  # the last 8 task titles
 }
 
 
@@ -17,6 +18,25 @@ def load(path: str) -> dict:
             return settings
         if isinstance(data, dict):  # a file holding a list or a number is as good as no file
             settings.update(data)
+    return _clean(settings)
+
+
+def _number(value, low, high) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and low <= value <= high
+
+
+def _clean(settings: dict) -> dict:
+    """Drop or repair values of the wrong type (a hand-edited or damaged file) so the app never starts on nonsense."""
+    if not _number(settings.get("jpeg_quality"), 1, 100):
+        settings["jpeg_quality"] = DEFAULTS["jpeg_quality"]
+    else:
+        settings["jpeg_quality"] = int(settings["jpeg_quality"])
+    if "grace_period_seconds" in settings and not _number(settings["grace_period_seconds"], 0, 3600):
+        del settings["grace_period_seconds"]
+    history = settings.get("task_history", [])
+    if not isinstance(history, list):
+        history = []
+    settings["task_history"] = [t for t in history if isinstance(t, str)][:8]
     return settings
 
 

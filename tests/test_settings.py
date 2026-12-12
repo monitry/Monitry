@@ -81,6 +81,24 @@ class TestSettings(unittest.TestCase):
         self.assertEqual(settings.load(self.path)["jpeg_quality"], 40)
         self.assertEqual(sorted(os.listdir(self.tmpdir)), ["settings.json"], "no temp file left behind")
 
+    def test_wrong_types_are_repaired_not_passed_on(self):
+        self._write(b'{"jpeg_quality": "high", "grace_period_seconds": -5, "task_history": "abc", "model_label": "Haiku"}')
+        loaded = settings.load(self.path)
+        self.assertEqual(loaded["jpeg_quality"], settings.DEFAULTS["jpeg_quality"])
+        self.assertNotIn("grace_period_seconds", loaded)  # the app's own default applies
+        self.assertEqual(loaded["task_history"], [])
+        self.assertEqual(loaded["model_label"], "Haiku", "keys it doesn't know about are left alone")
+
+    def test_good_values_survive(self):
+        self._write(b'{"jpeg_quality": 60.0, "grace_period_seconds": 30, "task_history": ["a", 3, "b"]}')
+        loaded = settings.load(self.path)
+        self.assertEqual((loaded["jpeg_quality"], loaded["grace_period_seconds"]), (60, 30))
+        self.assertEqual(loaded["task_history"], ["a", "b"])
+
+    def test_bool_is_not_a_number(self):
+        self._write(b'{"jpeg_quality": true}')
+        self.assertEqual(settings.load(self.path)["jpeg_quality"], settings.DEFAULTS["jpeg_quality"])
+
 
 if __name__ == "__main__":
     unittest.main()
