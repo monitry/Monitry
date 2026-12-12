@@ -85,10 +85,17 @@ class _Btn(tk.Frame):
         self._lbl.configure(text=text)
 
 
+# The `dev` edition's model picker (the free edition always uses config.HAIKU_MODEL). $/hr = 36 checks (a calm hour) at
+# 1280 px: ~1365 image + ~560 text tokens in, ~125 out (website/src/costModel.js). The 5.5 labels are estimates, not
+# measured: their tokenizer counts text ~30% higher, and the reply includes some thinking at effort "low" (assumed 0 to
+# 300 tokens); see docs/ARCHITECTURE.md "Models". First entry = default.
 MODELS = {
     "Haiku 4.5  — ~$0.09/hr": "claude-haiku-4-5-20251001",
+    "Haiku 5.5  — ~$0.01/hr (est.)": "claude-haiku-5-5",
     "Sonnet 4.6 — ~$0.28/hr": "claude-sonnet-4-6",
+    "Sonnet 5.5 — ~$0.2–0.3/hr (est.)": "claude-sonnet-5-5",
     "Opus 4.8   — ~$0.47/hr": "claude-opus-4-8",
+    "Opus 5.5   — ~$0.4–0.6/hr (est.)": "claude-opus-5-5",
 }
 
 RESOLUTIONS = {

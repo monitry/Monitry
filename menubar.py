@@ -14,6 +14,7 @@ import threading
 import rumps
 
 import config
+from ai.client import model_options, reply_text
 from core import context as context_log
 
 PYTHON = sys.executable
@@ -115,11 +116,11 @@ class FullFocusBar(rumps.App):
             client = anthropic.Anthropic(api_key=api_key)
             msg = client.messages.create(
                 model=config.MODEL,
-                max_tokens=512,
+                **model_options(config.MODEL, 512),
                 system=system,
                 messages=[{"role": "user", "content": user_msg}],
             )
-            reply = msg.content[0].text.strip()
+            reply = reply_text(msg)
             self._reply_pending = ("Claude", reply)
 
         except Exception as exc:

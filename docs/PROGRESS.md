@@ -5,6 +5,21 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: the 5.x models work: replies read by block type, refusals handled, low effort for checks
+
+- Found while pricing the model picker: `ai/client.py`, `room/analyzer.py` and `menubar.py` read `message.content[0].text`. The Claude 5 family
+  (Haiku/Sonnet/Opus 5.5, Sonnet 5, Opus 5, Fable) thinks by default, so the first block is a `thinking` block (no `.text`) and every check
+  would fail with an AttributeError; thinking also counts toward the 512-token `max_tokens`, so the JSON could be cut off. The default
+  (Haiku 4.5) was never affected; `ONITRY_MODEL=claude-sonnet-5-5` (or any 5.x) for `cli.py`/"Ask Claude" was.
+- Fix: `reply_text`, `model_options`, `ModelRefused` in `ai/client.py` (see ARCHITECTURE "Models that think by default"); used by all three callers.
+- `gui.py` `MODELS` (dev edition picker) now also offers Haiku 5.5, Sonnet 5.5, Opus 5.5 with estimated $/hr (marked "est.").
+- Verified: `.venv/bin/python -m unittest discover -s tests` 297 OK (new `tests/test_client_thinking.py`, 10 tests with fake replies: thinking
+  first, refusal, out of tokens, request options per model, cost with thinking billed as output); `ruff check .` clean; `py_compile gui.py`.
+- Not verified: a real request to any 5.x model (no API key here). Whether effort "low" keeps the on-task judgement as good as Haiku 4.5's;
+  real token counts per check on 5.5 (the $/hr labels are arithmetic, not measurement). The menu bar change was only compiled (rumps is macOS-only).
+- Left (needs a person with a key): run a session on Haiku 5.5. It is about 9x cheaper per check than Haiku 4.5 by list price; if its judgement
+  holds up it could become the free edition's model (then update `config.HAIKU_MODEL`, the website cost model and WEBSITE_BRIEF together).
+
 ## 2026-12-12: current Claude models in the price table; one table for the room monitor
 
 - `ai/client.py` `PRICING` gained `claude-opus-5-5` ($4/$20), `claude-sonnet-5-5` ($2/$10), `claude-haiku-5-5` ($0.10/$0.50); new `LONG_PROMPT_PRICING`

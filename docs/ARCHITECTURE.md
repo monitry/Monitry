@@ -24,6 +24,16 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 - Prices: one table, `ai/client.py` `PRICING` (Haiku 4.5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Sonnet 5.5, Opus 5.5; list prices checked 2026-12-12)
   plus `LONG_PROMPT_PRICING` (Haiku 5.5 costs $0.50/$2.50 above 100K prompt tokens). `price_for(model, input_tokens)`; unknown model = dearest
   known price. `room/analyzer.py` uses `price_for` too (it had its own copy). `server/app.py` (legacy) still has its own table.
+- **Models that think by default** (`_THINKS_BY_DEFAULT` in `ai/client.py`: `claude-(opus|sonnet|haiku)-5…`, `claude-fable…`, `claude-mythos…`):
+  their reply can start with `thinking` blocks, and thinking counts toward `max_tokens`. Every caller reads replies with
+  `reply_text(message)` (joins the `text` blocks; raises `ModelRefused` on `stop_reason == "refusal"`, ValueError when the reply hit
+  `max_tokens` before any text) and builds the request with `model_options(model, max_tokens)` (these models: `max_tokens ≥ 2048` and
+  `output_config={"effort": "low"}`; older models: unchanged, Haiku 4.5 rejects `effort`). Callers: `ai/client._analyze_direct`,
+  `room/analyzer.analyze_screen`, `menubar.py` "Ask Claude". `ai/review.py` already read by type and handles refusals. A refused check is
+  still charged (usage is counted before parsing) and shows up as a failed check in the window/cli. Haiku 5.5 has no server-side fallback;
+  none is sent. Not verified against the real API (no key in the dev environment): shapes come from the Claude API migration guide.
+- `gui.py` `MODELS` (dev edition picker): Haiku/Sonnet/Opus 4.x and 5.5. The 5.5 $/hr labels are estimates (text tokens ×1.3, 0–300
+  thinking tokens at effort low), not measurements.
 - `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
   terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when

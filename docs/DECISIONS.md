@@ -69,3 +69,16 @@ because a bring-your-own-key app should fail safe. Junk in settings.json falls b
 - **Decision:** `ai.client.price_for(model)` returns the model's `PRICING` entry, else the maximum input and maximum output price in the table.
 - **Why:** the spending limit (`core/budget.py`) compares against the estimated session cost. Setting `ONITRY_MODEL` to a model with no table entry used to count as $0, so the limit silently never tripped. Erring high only makes it stop early.
 - **Rejected:** raising an error for unknown models (breaks the terminal tools for no good reason); asking Anthropic for prices at runtime (adds a network call and a new failure mode).
+
+## 2026-12-12: 5.x models get effort "low" and a larger max_tokens, not thinking turned off; the free edition stays on Haiku 4.5
+
+- **Chosen:** for models that think by default, a check sends `output_config={"effort": "low"}` and `max_tokens` ≥ 2048, and the reply is read by
+  block type. Older models get exactly the request they got before.
+- **Why:** the Claude API migration guide says to use effort as the lever, not `disabled`; Opus 5.5 rejects `disabled` at every effort level, Sonnet
+  5.5 wants `between_tools` instead, Haiku 5.5 accepts `disabled` only up to effort high. One rule (effort low) works on all of them. Only
+  generated tokens are billed, so the larger `max_tokens` costs nothing unless used; it stops the JSON being cut off after the thinking.
+- **Rejected:** per-model `thinking` settings (three different spellings, one per model, each with its own 400s); keeping `max_tokens` 512 (a
+  thinking block can use it all up).
+- **Not changed:** the free edition's model (Haiku 4.5). Haiku 5.5 is ~9x cheaper per check by list price, but nobody has run a real session on
+  it: its judgement, refusal rate on screenshots and real token use are unknown. That switch is for a person with a key (PLAN.md).
+

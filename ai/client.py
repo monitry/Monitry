@@ -1,4 +1,5 @@
 import json
+import re
 import time
 
 import anthropic
@@ -37,6 +38,38 @@ def price_for(model, input_tokens=0):
     if model in PRICING:
         return PRICING[model]
     return max(p[0] for p in PRICING.values()), max(p[1] for p in PRICING.values())
+
+
+# Models that think by default (the Claude 5 family, Fable, Mythos). Their reply can start with `thinking` blocks before
+# the text, and the thinking counts toward max_tokens. Haiku 4.5, Sonnet 4.6 and Opus 4.8 think only when asked.
+_THINKS_BY_DEFAULT = re.compile(r"^claude-(?:(?:opus|sonnet|haiku)-5|fable|mythos)")
+
+
+def model_options(model, max_tokens):
+    """Request arguments that depend on the model. A check needs a short JSON answer, not deep reasoning: a model that
+    thinks by default gets effort "low" and room for some thinking (max_tokens at least 2048; only what is generated is
+    billed). Older models get the request as before (Haiku 4.5 rejects `effort`)."""
+    if _THINKS_BY_DEFAULT.match(model or ""):
+        return {"max_tokens": max(max_tokens, 2048), "output_config": {"effort": "low"}}
+    return {"max_tokens": max_tokens}
+
+
+class ModelRefused(Exception):
+    """The model declined the request (stop_reason "refusal": a safety classifier). HTTP 200, so no retry."""
+
+
+def reply_text(message):
+    """The text of a reply: every text block, joined. Read by type, not position: a model that thinks puts `thinking`
+    blocks first. Raises ModelRefused for a refusal, and ValueError when the reply ran out of tokens before any text."""
+    stop = getattr(message, "stop_reason", None)
+    if stop == "refusal":
+        raise ModelRefused("The model declined this request (an Anthropic safety filter). Try again, or pick another model.")
+    text = "".join(
+        b.text for b in message.content if getattr(b, "type", "text") == "text" and isinstance(getattr(b, "text", None), str)
+    ).strip()
+    if not text and stop == "max_tokens":
+        raise ValueError("The model used up its reply on thinking and wrote no answer.")
+    return text
 
 
 class DailyLimitReached(Exception):
@@ -140,7 +173,7 @@ Analyze the screenshot and determine if the user is on task."""
 
     message = _create_with_retry(
         model=config.MODEL,
-        max_tokens=config.MAX_TOKENS_PER_RESPONSE,
+        **model_options(config.MODEL, config.MAX_TOKENS_PER_RESPONSE),
         system=SYSTEM_PROMPT,
         messages=[
             {
@@ -166,7 +199,7 @@ Analyze the screenshot and determine if the user is on task."""
     _session_cost += (message.usage.output_tokens / 1_000_000) * out_price
     _session_checks += 1
 
-    raw = message.content[0].text.strip()
+    raw = reply_text(message)
     # Strip markdown code fences if Claude wraps it anyway. Trim the leading/trailing
     # fence directly rather than splitting on every "```" in the text — the JSON
     # payload itself can legitimately contain that sequence (e.g. an "activity"

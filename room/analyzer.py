@@ -17,7 +17,7 @@ import time
 import anthropic
 
 import config
-from ai.client import price_for  # one price table for the whole app
+from ai.client import model_options, price_for, reply_text  # one price table, one reply reader
 
 _client = None
 _notes: dict[str, str] = {}
@@ -102,7 +102,7 @@ Analyze the photo of this screen."""
 
     message = _create_with_retry(
         model=config.HAIKU_MODEL,
-        max_tokens=config.MAX_TOKENS_PER_RESPONSE,
+        **model_options(config.HAIKU_MODEL, config.MAX_TOKENS_PER_RESPONSE),
         system=SYSTEM_PROMPT,
         messages=[
             {
@@ -128,7 +128,7 @@ Analyze the photo of this screen."""
     _session_cost += (message.usage.output_tokens / 1_000_000) * out_price
     _session_checks += 1
 
-    raw = message.content[0].text.strip()
+    raw = reply_text(message)
     if raw.startswith("```"):
         raw = raw.removeprefix("```json").removeprefix("```").strip()
         if raw.endswith("```"):
