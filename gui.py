@@ -26,7 +26,7 @@ from core import edition as edition_rules
 from core import license as byok_license
 from core import settings as app_settings
 from core import status as status_file
-from core.check import reset_session, run_check, session_cost
+from core.check import CheckOutcome, perform_check, reset_session, session_cost
 from core.interval import AdaptiveInterval
 
 KEYCHAIN_SERVICE = "onitry"
@@ -1146,52 +1146,47 @@ class FullFocusApp:
             t0 = time.time()
             elapsed_since_report = t0 - last_report_time
             last_report_time = t0
-            over_budget = False
+            # The check and the spending-limit decision live in core/check.perform_check (unit-tested); this loop only
+            # turns the outcome into status, log lines, alerts and the popup.
             try:
                 context = context_log.read_tail(config.CONTEXT_FILE)
-                result = run_check(task, context, max_width, quality, elapsed_since_report)
-                cost = session_cost()
-                self._log_queue.put(("cost", cost))
-                over_budget = budget.exceeded(cost, self.session_cap)
-                self._bridge_last_error = ""
-
-                on_task = result.get("onTask", True)
-                activity = result.get("activity", "unknown")
-                reminder = result.get("reminder", "")
-                interrupt = result.get("interrupt", False)
-
-                if on_task:
-                    self._enqueue_status("ON TASK", STATUS_COLORS["on_task"])
-                    context_log.append(config.CONTEXT_FILE, activity)
-                    status_file.write(config.STATUS_FILE, "on_task", task, activity, cost)
-                else:
-                    self._enqueue_status("OFF TASK", STATUS_COLORS["off_task"])
-                    context_log.append(config.CONTEXT_FILE, f"[OFF-TASK] {activity}")
-                    status_file.write(config.STATUS_FILE, "off_task", task, activity, cost)
-                    interval.snap_down()
-                    self._last_off_task_activity = activity
-                msg = reminder if reminder else ""
-                if reminder:
-                    self._enqueue_log(f"  → {reminder}")
-                    notifier.alert_off_task(task, reminder, interrupt)
-                    if interrupt:
-                        self._log_queue.put(("popup", msg))
-                        self._interrupt_count += 1
-
+                outcome = perform_check(task, context, self.session_cap, max_width, quality, elapsed_since_report)
             except DailyLimitReached as exc:
                 self._log_queue.put(("daily_limit", str(exc)))
                 break
+            except Exception as exc:  # the context log couldn't be read: no check was made
+                cost = session_cost()
+                outcome = CheckOutcome(None, "error", "", False, cost, budget.exceeded(cost, self.session_cap), error=str(exc))
+            self._log_queue.put(("cost", outcome.cost))
+            on_task = outcome.on_task  # None: an error, no alerts and not counted in the timeline
+            activity = outcome.activity
+            if on_task is None:
+                self._enqueue_log(f"Error: {outcome.error}")
+            else:
+                self._bridge_last_error = ""
+                try:
+                    if on_task:
+                        self._enqueue_status("ON TASK", STATUS_COLORS["on_task"])
+                        context_log.append(config.CONTEXT_FILE, activity)
+                        status_file.write(config.STATUS_FILE, "on_task", task, activity, outcome.cost)
+                    else:
+                        self._enqueue_status("OFF TASK", STATUS_COLORS["off_task"])
+                        context_log.append(config.CONTEXT_FILE, f"[OFF-TASK] {activity}")
+                        status_file.write(config.STATUS_FILE, "off_task", task, activity, outcome.cost)
+                        interval.snap_down()
+                        self._last_off_task_activity = activity
+                    if outcome.reminder:
+                        self._enqueue_log(f"  → {outcome.reminder}")
+                        notifier.alert_off_task(task, outcome.reminder, outcome.interrupt)
+                        if outcome.interrupt:
+                            self._log_queue.put(("popup", outcome.reminder))
+                            self._interrupt_count += 1
+                except Exception as exc:
+                    self._enqueue_log(f"Error: {exc}")
+                    activity = "error"
+                    on_task = None
 
-            except Exception as exc:
-                self._enqueue_log(f"Error: {exc}")
-                activity = "error"
-                on_task = None  # don't fire alerts on API errors, don't count toward the timeline
-                # A reply we couldn't parse was still paid for (ai/client.py counts the cost before parsing), so the cap
-                # must be checked on this path too, or a model that keeps returning bad JSON would never hit it.
-                self._log_queue.put(("cost", session_cost()))
-                over_budget = budget.exceeded(session_cost(), self.session_cap)
-
-            if over_budget:
+            if outcome.over_budget:
                 self._log_queue.put(("budget_stop", session_cost(), self.session_cap))
                 break
 

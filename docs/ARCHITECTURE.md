@@ -56,8 +56,11 @@ is the start check and makes no network call. `import config` must not import `c
   (`MAX_INTERVAL`), wait = base x U(0.4, 1.6), floor 10 s minus API time; off-task snaps base to 10 s.
 - `core/idle.py`: reads `ioreg` idle time; checks are skipped after 300 s (`IDLE_THRESHOLD_SECONDS`); fails open.
 - **Spending limit** (`core/budget.py`): setting `session_cost_cap` in `settings.json` (dollars; absent = `DEFAULT_CAP` $3; 0 = none; junk/negative
-  falls back to the default, never to "no limit"). `gui.py` loads it as `self.session_cap`; `_monitor_loop` sets `over_budget =
-  budget.exceeded(cost, cap)` after each successful check, and after handling that check posts `("budget_stop", cost, cap)` and breaks;
+  falls back to the default, never to "no limit"). `gui.py` loads it as `self.session_cap`; `_monitor_loop` calls `core/check.perform_check(task, context,
+  cap, ...)`, which returns a `CheckOutcome` (`on_task` None on failure, `activity`, `reminder`, `interrupt`, `cost`, `over_budget`, `error`;
+  `over_budget = budget.exceeded(cost, cap)` on success and failure alike, since a failed reply was still paid for; `DailyLimitReached`
+  is re-raised). The loop only does the UI side; after handling the check, if `over_budget` it posts `("budget_stop", cost, cap)` and breaks
+  (unit tests: `tests/test_check.py` `TestPerformCheck`; the loop itself still only runs on a Mac);
   `_poll_queue` -> `_on_budget_reached` stops, logs and opens `_show_budget_dialog` (returns the Toplevel; `--selftest-gui` builds it).
   The Settings dialog has the field (`budget.parse` validates, error label under it). It is the app's own estimate (`session_cost()`), the
   Anthropic Console limit stays the hard stop. Not a monthly cap (the window does not persist spend).

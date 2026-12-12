@@ -5,6 +5,18 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-12: the window's per-check decision is a tested function (`core/check.perform_check`)
+
+- `gui.py` `_monitor_loop` had the check, the cost and the spending-limit decision inline (untestable on Linux: tkinter). They are now
+  `perform_check(task, context, cap, max_width, quality, elapsed_seconds) -> CheckOutcome` in `core/check.py`; the loop keeps only the UI
+  side (status, log, context log, status file, notifier, popup, timeline). Behaviour kept: a failed check (bad JSON, refusal, network) is
+  logged as `Error: ...`, not counted in the timeline, and still checks the cap; an exception in the UI side effects turns the check into an
+  error as before; `DailyLimitReached` still ends the loop.
+- Verified: 5 new tests in `tests/test_check.py` (on task, off task over the cap, missing fields, a failed check over the cap, daily limit
+  re-raised); full suite 302 OK; `ruff check .` clean; `py_compile gui.py`.
+- Not verified: the loop on a Mac (needs a person; `build-mac.yml` only imports and builds the window, it doesn't run a session).
+- `cli.py` keeps its own loop (its tests patch `cli.run_check`); it could use `perform_check` too.
+
 ## 2026-12-12: the 5.x models work: replies read by block type, refusals handled, low effort for checks
 
 - Found while pricing the model picker: `ai/client.py`, `room/analyzer.py` and `menubar.py` read `message.content[0].text`. The Claude 5 family
