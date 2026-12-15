@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E&amp;M simulation lab</title>
+<meta name="claude:search" content="An interactive study site for AP Physics C: Electricity and Magnetism with seventeen physics simulations covering Units 8 to 13. Learners drag charges, wires and loops, adjust sliders, read live values and graphs, then work through a short lesson, key equations, guided experiments and practice questions for each topic. Copper-coloured header with white simulation stages showing field lines, equipotentials, circuits and magnetic fields; similar to a PhET-style physics simulation collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#units" aria-label="E&amp;M simulation lab, all topics">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="15" cy="15" r="6"/><path d="M15 12v6M12 15h6M15 2v5M15 23v5M2 15h5M23 15h5M5.8 5.8l3.5 3.5M20.7 20.7l3.5 3.5M5.8 24.2l3.5-3.5M20.7 9.3l3.5-3.5"/></g></svg>
+    <span>E&amp;M Lab <small>AP Physics C</small></span>
+  </a>
+  <label for="jump" class="sr">Jump to a topic</label>
+  <select id="jump"></select>
+</header>
+
+<div id="home">
+  <section class="hero band">
+    <div class="in">
+      <div>
+        <p class="kick">AP Physics C: Electricity and Magnetism</p>
+        <h1>E&amp;M simulation lab</h1>
+        <p>Seventeen simulations covering Units 8–13. Every topic pairs a working model with a short lesson, the key equations, guided experiments and practice questions with explanations.</p>
+        <div class="acts">
+          <a class="btn light" href="#coulomb">Start with Coulomb’s law</a>
+          <a class="btn ghost" href="#units">Browse all topics</a>
+        </div>
+        <p class="prog" id="prog"></p>
+      </div>
+      <div class="stage" id="herosim"><span class="cap">Drag the charges</span></div>
+    </div>
+  </section>
+
+  <section class="band units" id="units">
+    <div class="in">
+      <h2 class="sec">Topics by unit</h2>
+      <p class="sub">Units follow the College Board course framework, which numbers them 8–13 after the seven mechanics units. Percentages are the published exam weightings for multiple choice.</p>
+      <div id="unitlist"></div>
+    </div>
+  </section>
+
+  <section class="band how">
+    <div class="in">
+      <h2>How each topic works</h2>
+      <div class="steps">
+        <div><b>Play</b><p>The simulation opens running. Drag things, move sliders and watch the readouts and graphs respond.</p></div>
+        <div><b>Read</b><p>A short lesson explains the idea, with the equations you’ll use on the exam.</p></div>
+        <div><b>Experiment</b><p>Guided “try this” tasks point you at the behaviour that matters. Tick them off as you go.</p></div>
+        <div><b>Check</b><p>Practice questions explain every answer. Solved questions are remembered in this browser.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="topic" hidden></div>
+
+<footer class="band">
+  <div class="in">
+    <p>Built for students of AP Physics C: Electricity and Magnetism. Not affiliated with or endorsed by the College Board, which owns the AP trademark.</p>
+    <p>Unit names and exam weightings: <a href="https://apcentral.collegeboard.org/courses/ap-physics-c-electricity-and-magnetism">AP Physics C: Electricity and Magnetism course page</a> (2026–27). Simulations use ideal models: point charges, ideal wires, batteries and meters.</p>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/topics/unit8.js"></script>
+<script src="js/topics/unit9.js"></script>
+<script src="js/topics/unit10.js"></script>
+<script src="js/topics/unit11.js"></script>
+<script src="js/topics/unit12.js"></script>
+<script src="js/topics/unit13.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
