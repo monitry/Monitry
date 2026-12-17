@@ -8,6 +8,10 @@ quiz with explanations, and exam tips.
 This folder is self-contained. It is unrelated to the Monitry app in the rest of the
 repository and shares no code with it.
 
+Sister site: `../mech-lab` (AP Physics C: Mechanics, Units 1–7) was built from a copy of
+this engine. Its README lists what changed there (for example `D.fit` for text that must
+fit narrow screens, and readout `.label()`); port those back if you need them here.
+
 ## Running it
 
 There is no build step and there are no dependencies. Either open `index.html`
