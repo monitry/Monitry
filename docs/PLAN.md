@@ -4,9 +4,16 @@ What is being worked on now, what is queued, and why. Update it when a task star
 `PROGRESS.md`, how things work is in `ARCHITECTURE.md`, and the launch checklist (decisions only a person can make) is in
 `LAUNCH.md`. This file is the "what next" for agents.
 
-Last updated: 2026-12-12.
+Last updated: 2026-12-23.
 
-## Needs a person (blocking launch, see LAUNCH.md "Still open")
+## Now: the extensions launch first (2026-12-23)
+
+The user wants the suite out before Christmas: Inkwell and Timecheck (without Onitry) go to the Chrome Web Store first;
+Onitry follows after a Mac test. The ordered to-do list for the user and the marketing plan are at the top of
+`LAUNCH.md` ("Suite launch, December 2026"). Store packages and listing text live in the extensions repo
+(`docs/STORE.md`). Nothing in this repo blocks the extensions launch.
+
+## Needs a person (blocking the Onitry launch, see LAUNCH.md "Still open")
 
 1. Decide: repo public + license, one name, contact address, ClassWatch in or out.
 2. Try the app on a real Mac: the permission dialog, the spending limit tripping with a real key, a full session.

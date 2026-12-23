@@ -5,6 +5,20 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-23: suite launch checklist and marketing plan (docs only)
+
+- `docs/LAUNCH.md` has a new top section, "Suite launch, December 2026". It lists, in order, what the user must do to
+  publish Inkwell and Timecheck on the Chrome Web Store: the $5 developer account (trader/non-trader, age), the
+  privacy-policy URL, uploading Timecheck first and then building Inkwell with its ID, review time, a domain and email
+  (optional), and Onitry later. It also has the marketing plan: audience, the January semester push, $0 channels, store
+  keywords, what not to do, and how to measure. `docs/PLAN.md` "Now" points at it. The old Onitry plan below it is unchanged.
+- Why: the user asked for "everything I need to do (payments, buy website, etc)" and a marketing plan, and wants to launch
+  before Christmas. The store packages themselves are in the extensions repo (`craig47313/ChromeExtensionTest`, same
+  branch, commit f3cf9ba).
+- Not verified: the store fees, review times and dashboard wording come from what the store published as of mid-2026,
+  not checked live today (no network access to Google's pages from this session). Domain prices are estimates.
+- No code changed, so no tests were run.
+
 ## 2026-12-12: the terminal version uses `perform_check` too
 
 - `cli.py` `run` now calls `core/check.perform_check(task, context, cap)` instead of `run_check` + its own cost/limit code, so the window and
