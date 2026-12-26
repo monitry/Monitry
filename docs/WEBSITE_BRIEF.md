@@ -13,8 +13,14 @@ Two products share one site:
 - **Full Focus**: watches your screen and interrupts you when you drift. This is the launch product.
 - **ClassWatch**: points a camera at a room and logs each screen it sees. **Experimental.** Say so.
 
-Companion (separate download, not part of this repo): the **Timecheck** Chrome extension, a planner with focus blocks, a
-distraction gate and a journal. It talks to Onitry over a local bridge. Mention it briefly; don't oversell it.
+Two free Chrome extensions from the same author have their own pages (added 2026-12-26, at the user's request: "please
+add those as different sections of the onitry website not just in the extension"). They live in a separate repo
+(`EXTENSIONS_REPO_URL` in `site.js`, github.com/Craig47313/ChromeExtensionTest), need no Onitry and no API key, and keep
+everything in the browser:
+- **Inkwell** (`#/inkwell`): notes, drawings and a graphing calculator in Chrome's side panel.
+- **Timecheck** (`#/timecheck`): a school-day planner with focus blocks and a distraction gate. The copy loaded from source
+  also talks to Onitry over a local bridge; the **Chrome Web Store build has no Onitry link** (`timecheck/lib/edition.js`
+  in that repo). Say which version a claim is about.
 
 ## Rules for every page
 
@@ -30,8 +36,9 @@ distraction gate and a journal. It talks to Onitry over a local bridge. Mention 
    terminal. Say both plainly.
 6. **Be honest about cost and privacy** using the verified facts below. Never write "Anthropic never stores images".
 7. Use `site.js` constants for any URL. Don't hardcode `github.com/...` or an email.
-8. Hash routes: pages are `#/`, `#/fullfocus`, `#/classwatch`, `#/docs`, `#/about`, `#/privacy`, `#/terms`. Link with
-   `href="#/docs"` (or call the `onNav("docs")` prop pages already receive).
+8. Hash routes: pages are `#/`, `#/fullfocus`, `#/classwatch`, `#/inkwell`, `#/timecheck`, `#/docs`, `#/about`,
+   `#/privacy`, `#/terms`. Link with `href="#/docs"` (or call the `onNav("docs")` prop pages already receive).
+   `#/docs/<s>` scrolls to `id="sec-<s>"`; `#/<page>/<s>` on any other page scrolls to `id="<s>"` (e.g. `#/timecheck/privacy`).
 9. Keep the existing visual language (dark theme, CSS variables in `src/index.css`, CSS modules). Don't add
    dependencies. Responsive down to 360px. Real headings in order, alt text, visible focus, sufficient contrast.
 10. Only edit the files your task owns. `npm run build` in `website/` must pass when you finish.
@@ -87,6 +94,23 @@ torch); model weights download on first run. Detects screens with YOLO, tracks t
 Markdown report on Ctrl+C. Roughly $0.25 to $0.40 per screen-hour (estimate). Unit-tested with mocks only; no evidence of
 accuracy on real classroom footage. It observes other people: say plainly that consent and local rules apply. Do not call
 it production-ready.
+
+**Inkwell and Timecheck** (repo `Craig47313/ChromeExtensionTest`; verify there, not here). Sources for the pages:
+Inkwell's built-in guide `guide.html` (its calculator examples are checked by `tests/guide.test.js` in that repo), the
+store manifests made by `scripts/build-store.js`, `timecheck/README.md`, `timecheck/docs.html` and `timecheck/lib/planner.js`
+(`DEFAULT_SITES`, `DEFAULT_SETTINGS.breakBudget` = 45). Facts the pages rely on:
+- Neither makes network requests or has analytics (store builds). Inkwell data is `chrome.storage.local`, not synced,
+  deleted on uninstall; ⋯ → Back up all notes. Timecheck has ⚙ → Export backup.
+- Store listings are not live yet: `INKWELL_STORE_URL` / `TIMECHECK_STORE_URL` in `site.js` are `""`, so the pages show
+  "Coming to the Chrome Web Store" and a load-unpacked route. Paste the listing URLs there once approved.
+- `EXTENSIONS_ZIP_URL` points at that repo's `main` branch. On 2026-12-26 `main` did not yet hold the extensions (the code
+  was on `claude/bold-davinci-spz652`), so merge before deploying the site or the download is wrong.
+- Inkwell's manifest has no `key`, so an unpacked copy from a different folder gets a new ID and empty storage. The
+  install text says to update in the same folder and back up first.
+- The source Timecheck's weekly review sends `weekStats()` (totals, task titles, gate-pass reasons, moods) to Onitry,
+  which sends it to Claude with the user's key. Don't call it "just numbers".
+- Screenshots: `website/public/shots/*.webp`, converted from `node scripts/store-shots.js` output in that repo
+  (1280×800, made-up demo data). Retake after a visible UI change.
 
 ## Things that were wrong on the old site (don't repeat)
 

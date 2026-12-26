@@ -133,8 +133,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The Chrome extensions */}
+      <section className={`${styles.section} ${styles.altBg}`} id="extensions">
+        <div className={styles.inner}>
+          <p className={styles.sectionLabel}>For your browser</p>
+          <h2 className={styles.sectionTitle}>Two free Chrome extensions</h2>
+          <p className={styles.sectionSub}>
+            They work on any computer with Chrome, without Onitry and without an API key. No account; everything stays
+            in your browser.
+          </p>
+
+          <div className={styles.cardGrid}>
+            <article className={styles.card}>
+              <span className={styles.cardTag}>Chrome extension</span>
+              <h3>Inkwell</h3>
+              <p className={styles.cardLead}>Notes, drawings and a graphing calculator in Chrome&rsquo;s side panel.</p>
+              <ul className={styles.cardList}>
+                <li>Rich notes, an infinite drawing canvas and stickies</li>
+                <li>A calculator with a live graph: calculus, solving, statistics, matrices</li>
+                <li>Clip text from any site, and draw right on top of a page</li>
+              </ul>
+              <a className={`${styles.btnOutline} ${styles.cardCta}`} href="#/inkwell">About Inkwell</a>
+            </article>
+
+            <article className={styles.card}>
+              <span className={styles.cardTag}>Chrome extension</span>
+              <h3>Timecheck</h3>
+              <p className={styles.cardLead}>A school-day planner that runs your focus blocks and gates distracting sites.</p>
+              <ul className={styles.cardList}>
+                <li>A queue of focus blocks that runs itself, around your A/B/C/D class blocks</li>
+                <li>YouTube, Reddit and others wait behind a gate while you work</li>
+                <li>Breaks with a daily budget, a log, and a weekly review</li>
+              </ul>
+              <a className={`${styles.btnOutline} ${styles.cardCta}`} href="#/timecheck">About Timecheck</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Cost */}
-      <section className={`${styles.section} ${styles.altBg}`} id="cost">
+      <section className={styles.section} id="cost">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>What it costs</p>
           <h2 className={styles.sectionTitle}>The app is free. The API usage is yours.</h2>
@@ -166,7 +204,7 @@ export default function Home() {
       </section>
 
       {/* Privacy */}
-      <section className={styles.section} id="privacy-summary">
+      <section className={`${styles.section} ${styles.altBg}`} id="privacy-summary">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Privacy</p>
           <h2 className={styles.sectionTitle}>What leaves your Mac, and what stays</h2>
@@ -201,7 +239,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className={`${styles.section} ${styles.altBg}`} id="faq">
+      <section className={styles.section} id="faq">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Questions</p>
           <h2 className={styles.sectionTitle}>Plain answers</h2>

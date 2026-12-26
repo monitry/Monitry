@@ -48,7 +48,7 @@ const server = http
 await new Promise((r) => server.on("listening", r));
 const base = `http://localhost:${server.address().port}/`;
 
-const routes = ["", "fullfocus", "classwatch", "docs", "docs/costs", "about", "privacy", "terms"];
+const routes = ["", "fullfocus", "classwatch", "inkwell", "timecheck", "docs", "docs/costs", "about", "privacy", "terms"];
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"];
 const browser = await chromium.launch();
 const found = [];

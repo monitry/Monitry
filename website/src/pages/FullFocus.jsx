@@ -215,7 +215,8 @@ export default function FullFocus() {
           <div className={styles.factGrid}>
             <Fact2 title="What it is">
               Timecheck is a separate Chrome extension: a planner with focus blocks, a distraction gate and a
-              journal. It is a separate download and Full Focus does not need it.
+              journal. It is a separate download and Full Focus does not need it. The link to Full Focus is only in
+              the copy loaded from source, not the Chrome Web Store version. <a href="#/timecheck">About Timecheck</a>
             </Fact2>
             <Fact2 title="What the link does">
               Once paired, starting a focus block in the browser starts Full Focus on that task, and the on-task
@@ -225,7 +226,7 @@ export default function FullFocus() {
             <Fact2 title="How it connects">
               Over a connection that stays on your computer (127.0.0.1). It needs a pairing code that Full Focus
               shows in Configure. The extension can also ask for a weekly review, which is one more request on
-              your key; the week&rsquo;s planner stats go to Anthropic with it.
+              your key; the week&rsquo;s planner summary (totals, task names, gate-pass reasons) goes to Anthropic with it.
             </Fact2>
           </div>
         </div>

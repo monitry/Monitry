@@ -5,6 +5,32 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-26: Inkwell and Timecheck pages on the website
+
+- New pages `#/inkwell` and `#/timecheck` (`website/src/pages/Inkwell.jsx`, `Timecheck.jsx`, shared `Product.module.css`
+  and `components/ExtensionInstall.jsx`), nav tabs, and a "Two free Chrome extensions" section on Home (the Home stripes
+  after it were re-alternated). Each page: hero, screenshot, features, how-to, privacy and permissions, install (store link
+  when `site.js` has one, else "Coming to the Chrome Web Store" and load-unpacked from GitHub).
+- Why: the user asked for the extensions' docs "as different sections of the onitry website not just in the extension".
+- Other changes: `site.js` gains `EXTENSIONS_REPO_URL`, `EXTENSIONS_ISSUES_URL`, `EXTENSIONS_ZIP_URL`, `INKWELL_STORE_URL`,
+  `TIMECHECK_STORE_URL` (store URLs empty). `routeFromHash` (App.jsx) now keeps a section for every page, so
+  `#/timecheck/privacy` scrolls to `id="privacy"`. Docs' Timecheck section links the page and says the store build has no
+  Onitry link; FullFocus says the same. Privacy, About and FullFocus said the weekly review sends "the week's numbers": it
+  sends `weekStats()` from the extension, which includes task titles and gate-pass reasons, so the wording now says so.
+  `tests/a11y.mjs` covers the two new routes. `WEBSITE_BRIEF.md` has the extension facts and their sources; ARCHITECTURE,
+  DECISIONS, PLAN and LAUNCH step 9 updated.
+- Screenshots: `website/public/shots/*.webp` (8 files, all used), from the extensions repo's `node scripts/store-shots.js`
+  after `node scripts/build-store.js` (Inkwell 1.89.0, Timecheck 0.9.0), converted with PIL at quality 82.
+- Verified: `npx vite build` passes; `AXE_PATH=… node website/tests/a11y.mjs` "no accessibility violations on 10 routes at
+  2 widths, and the phone menu"; `node --test website/tests/*.test.js` 8 pass; a Playwright script found no console errors,
+  no horizontal scroll at 390, 1024 and 1280 px, all 14 internal `#/` links resolve (pages and section targets), the
+  `#/timecheck/privacy`, `#/inkwell/install` and `#/docs/timecheck` deep links scroll to their targets, and all 8 images load.
+  I read the page screenshots at 1280 and 390 px. Each claim was checked against the extensions' code or guide (list in
+  WEBSITE_BRIEF.md).
+- Not verified: the ZIP link (`…/archive/refs/heads/main.zip`) gives the extensions only after that repo's branch is merged
+  to `main`; on 2026-12-26 `main` held an old page. Nobody has followed the load-unpacked steps from the ZIP. Not deployed.
+- Left: store URLs into `site.js` after approval; merge the extensions repo; deploy.
+
 ## 2026-12-23: suite launch checklist and marketing plan (docs only)
 
 - `docs/LAUNCH.md` has a new top section, "Suite launch, December 2026". It lists, in order, what the user must do to

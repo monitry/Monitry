@@ -64,8 +64,9 @@ export default function Privacy() {
           <p>
             Two smaller things also use your key. The optional menu bar app has an &ldquo;Ask
             Claude&rdquo; box that sends your question, your current task and the last 10 log lines. And if
-            you use the Timecheck extension&rsquo;s weekly review, Onitry forwards the week&rsquo;s numbers
-            that the extension sends it to Anthropic.
+            you use the Timecheck extension&rsquo;s weekly review, Onitry forwards the week&rsquo;s summary that
+            the extension sends it (totals, task names, the reasons you gave for gate passes, check-in moods) to
+            Anthropic.
           </p>
 
           <h3>What Anthropic does with it</h3>
@@ -142,8 +143,9 @@ export default function Privacy() {
             task, and the interruption count.
           </p>
           <p>
-            Timecheck is a separate download with its own behavior. This page covers Onitry only, so check the
-            extension&rsquo;s own description for what it stores.
+            Timecheck is a separate download with its own behavior. This page covers Onitry only; the{" "}
+            <a href="#/timecheck/privacy">Timecheck</a> and <a href="#/inkwell/privacy">Inkwell</a> pages say what
+            those extensions store (everything stays in your browser).
           </p>
         </section>
 

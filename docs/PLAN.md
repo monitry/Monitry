@@ -13,6 +13,10 @@ Onitry follows after a Mac test. The ordered to-do list for the user and the mar
 `LAUNCH.md` ("Suite launch, December 2026"). Store packages and listing text live in the extensions repo
 (`docs/STORE.md`). Nothing in this repo blocks the extensions launch.
 
+Website pages for the extensions (`#/inkwell`, `#/timecheck`) were added 2026-12-26 at the user's request. Left: paste the
+store URLs into `website/src/site.js` once approved, merge the extensions repo's branch to `main` (the ZIP link), then
+deploy (LAUNCH.md step 9). Retake `public/shots/*.webp` after any visible UI change.
+
 ## Needs a person (blocking the Onitry launch, see LAUNCH.md "Still open")
 
 1. Decide: repo public + license, one name, contact address, ClassWatch in or out.

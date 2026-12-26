@@ -21,7 +21,7 @@ Money: **US$5 once** for the extensions. Everything else on the list is optional
 | 6 | Install both from the store on your own Chrome, connect them (Timecheck asks), run one focus block, make one calculator note | — | 15 min | The only test on real Chrome with the store IDs. |
 | 7 | Domain (optional now) | about $10–15/year for a .com | 15 min | Porkbun is already the plan for hosting. A domain gives a real privacy-policy URL, a support page and an email address. Not needed for the store listing. |
 | 8 | Role email (optional) | usually free forwarding with the domain | 10 min | e.g. hello@<domain>, forwarded to your inbox, so the store's contact email isn't your personal one. |
-| 9 | Website (later) | Porkbun static hosting or GitHub Pages (free) | | This repo's `website/` is Onitry-only today. Add an extensions page before pointing store listings at it. |
+| 9 | Website (later) | Porkbun static hosting or GitHub Pages (free) | 10 min | Since 2026-12-26 the site has `#/inkwell` and `#/timecheck` pages. Before deploying: paste the two store listing URLs into `INKWELL_STORE_URL` / `TIMECHECK_STORE_URL` in `website/src/site.js` (empty shows "Coming to the Chrome Web Store"), and merge the extensions branch to that repo's `main`, because the pages' download link is `main.zip`. Then the store listings can point at the pages. |
 | 10 | Onitry (later) | Apple Developer $99/year only if you want the app notarized | | Test on a Mac first (section 4 below); then a Timecheck build with Onitry on. |
 
 **Payments:** none needed. Nothing is sold, and the hard constraint is no prices, plans or accounts. If you ever want

@@ -2,6 +2,20 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## The extensions get pages on the Onitry site (2026-12-26)
+
+- **Decision:** Inkwell and Timecheck each get a product page on this site (`#/inkwell`, `#/timecheck`), a Home section and nav
+  tabs, written from the extensions' own code and guides. The user asked for it: "please add those as different sections of
+  the onitry website not just in the extension".
+- **Why here:** one site to deploy and keep honest, and the extensions already link to Onitry. A page in the extensions repo
+  (GitHub Pages) would be a second site with its own styles.
+- **How the claims stay true:** facts are listed with their source in `docs/WEBSITE_BRIEF.md` (Inkwell and Timecheck section);
+  calculator examples come only from Inkwell's guide, whose examples are tested. Store links are empty constants in `site.js`
+  until the listings exist, so the pages never link to a store page that isn't there.
+- **Rejected:** one combined "Extensions" page (two products, two audiences: the calculator is for any student, Timecheck is
+  for school schedules); linking the built-in guides directly (they are extension pages, not reachable from the web);
+  embedding screenshots as PNG (WebP is 5–10× smaller).
+
 ## Free + bring your own key
 
 - **Decision:** no license, subscription, account or Onitry server. The user's Anthropic key calls Anthropic directly.

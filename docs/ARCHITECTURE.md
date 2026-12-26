@@ -117,10 +117,21 @@ only a Mac can check.
 
 ## Website (`website/`)
 
-Vite + React, CSS modules, no router library. **Hash routes**: `#/`, `#/fullfocus`, `#/classwatch`, `#/docs[/<section>]`,
-`#/about`, `#/privacy`, `#/terms` (`src/App.jsx`; docs sections scroll to `id="sec-<section>"`). Pages call
-`onNav("docs")`, which sets the hash. `src/site.js` holds URLs and constants (`REPO_URL`, `ISSUES_URL`, `DOWNLOAD_URL`,
-`CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`); change URLs only there. Copy rules: `docs/WEBSITE_BRIEF.md`.
+Vite + React, CSS modules, no router library. **Hash routes**: `#/`, `#/fullfocus`, `#/classwatch`, `#/inkwell`,
+`#/timecheck`, `#/docs[/<section>]`, `#/about`, `#/privacy`, `#/terms` (`PAGES` and `TITLES` in `src/App.jsx`; nav tabs are
+`TABS` in `src/components/Nav.jsx`). `routeFromHash` keeps a second segment for every page: `#/docs/<s>` scrolls to
+`id="sec-<s>"`, `#/<page>/<s>` elsewhere scrolls to `id="<s>"` (e.g. `#/timecheck/privacy`); an unknown id goes to the top.
+Pages call `onNav("docs")`, which sets the hash. `src/site.js` holds URLs and constants (`REPO_URL`, `ISSUES_URL`,
+`DOWNLOAD_URL`, `CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`, and for the extensions `EXTENSIONS_REPO_URL`,
+`EXTENSIONS_ISSUES_URL`, `EXTENSIONS_ZIP_URL`, `INKWELL_STORE_URL`, `TIMECHECK_STORE_URL`); change URLs only there. Copy
+rules: `docs/WEBSITE_BRIEF.md`.
+**Extension pages** (2026-12-26): `src/pages/Inkwell.jsx` and `src/pages/Timecheck.jsx` share `src/pages/Product.module.css`
+(started from `ClassWatch.module.css`, plus `.shot`/`.shotGrid` figures, `.features` cards and `kbd`) and
+`src/components/ExtensionInstall.jsx` (`StoreButton`: an "Add to Chrome" link when the store URL is set, else a
+"Coming to the Chrome Web Store" badge; `InstallSteps`: store link or load-unpacked steps from `EXTENSIONS_ZIP_URL`).
+Home has an "extensions" section with a card for each. Screenshots are `public/shots/{inkwell,timecheck}-N.webp`
+(1280×800, quality 82, 15–48 KB), converted with PIL from `node scripts/store-shots.js` in the extensions repo; `<img>`
+tags give `width`/`height` and `loading="lazy"` below the fold, and paths are relative (`shots/…`) because of `base: "./"`.
 **Cost estimator** (Docs, "What it costs"): `src/components/CostEstimator.jsx` over `src/costModel.js`, a seeded simulation of the real
 check interval (`core/interval.py`: base 10 s, +10 s per check, cap 120 s, wait = base x U(0.4, 1.6) floored at 10 s, off-task snaps to 10 s;
 first check 5 s; a check takes ~3 s) times the price of a check (Haiku $1/$5 per M tokens; image tokens = w x 0.625w / 750; ~560 text

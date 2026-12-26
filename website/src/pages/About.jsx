@@ -47,7 +47,7 @@ const FULLFOCUS_BUILT = [
   },
   {
     title: "Weekly review",
-    body: "On request from the Timecheck extension, Claude writes a short review of your week from the numbers the extension sends, using your own API key.",
+    body: "On request from the Timecheck extension, Claude writes a short review of your week from the summary the extension sends (totals, task names, gate-pass reasons), using your own API key.",
   },
 ];
 

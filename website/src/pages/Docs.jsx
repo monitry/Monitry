@@ -696,9 +696,13 @@ function Bridge() {
     <>
       <p>
         <strong>Timecheck</strong> is a separate Chrome extension (a planner with focus blocks, a
-        distraction gate and a journal). It is not part of this repository and is not covered here
-        beyond how it connects to Onitry. The connection is a small local web server that runs inside
-        the Full Focus window.
+        distraction gate and a journal; see the <a href="#/timecheck">Timecheck page</a>). It is not
+        part of this repository and is not covered here beyond how it connects to Onitry. The connection
+        is a small local web server that runs inside the Full Focus window.
+      </p>
+      <p>
+        Only the copy of Timecheck loaded from its source code has this connection. The Chrome Web Store
+        version leaves it out and works on its own.
       </p>
 
       <h3>Pair it</h3>

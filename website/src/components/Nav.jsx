@@ -5,6 +5,8 @@ const TABS = [
   { id: "home", label: "Home", href: "#/" },
   { id: "fullfocus", label: "Full Focus", href: "#/fullfocus" },
   { id: "classwatch", label: "ClassWatch", href: "#/classwatch" },
+  { id: "inkwell", label: "Inkwell", href: "#/inkwell" },
+  { id: "timecheck", label: "Timecheck", href: "#/timecheck" },
   { id: "docs", label: "Documentation", href: "#/docs" },
   { id: "about", label: "About", href: "#/about" },
 ];
