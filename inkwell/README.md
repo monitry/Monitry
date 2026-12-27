@@ -2,11 +2,11 @@
 
 Inkwell is a Manifest V3 Chrome extension for notes, drawings, stickies and a Desmos-style graphing calculator. It runs in Chrome's side panel, next to the page you're reading, and it can also open in a full tab. You can clip text from websites and draw directly on top of any page.
 
-> The planner that briefly lived here is now its own extension, **Timecheck**, in [`timecheck/`](timecheck/).
+> The planner that briefly lived here is now its own extension, **Timecheck**, in [`timecheck/`](../timecheck/).
 
 **The guide is built in:** ⋯ → **Guide** (or the link at the bottom of the calculator's **?** panel) opens a page with every feature and buttons that open its examples in a new calculator note. The source is `guide.html`.
 
-**Chrome Web Store:** `node scripts/build-store.js` makes the upload zips for both extensions in `build/store/`; listing text, permission reasons and the upload order are in [`docs/STORE.md`](docs/STORE.md), the privacy policy in [`PRIVACY.md`](PRIVACY.md).
+**Chrome Web Store:** `node scripts/build-store.js` makes the upload zips for both extensions in `build/store/`; listing text, permission reasons and the upload order are in [`docs/extensions/STORE.md`](../docs/extensions/STORE.md), the privacy policy in [`PRIVACY-EXTENSIONS.md`](../PRIVACY-EXTENSIONS.md).
 
 ## Features
 
@@ -128,9 +128,9 @@ Inkwell is a Manifest V3 Chrome extension for notes, drawings, stickies and a De
 
 ## Install (developer mode)
 
-1. Clone this repo.
+1. Clone this repo (or download it as a zip and unzip it).
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the repo folder.
+3. Click **Load unpacked** and select this `inkwell/` folder (not the repo folder: it has no manifest of its own).
 4. Pin Inkwell from the puzzle-piece menu, then click its icon (or press **Alt+Shift+N**) to open the side panel.
 
 Requires Chrome 116 or later.
@@ -174,6 +174,8 @@ Nothing is sent over the network. All data stays in your browser profile.
 
 ## Project layout
 
+Paths inside `inkwell/`, then the repo folders the extensions share:
+
 ```
 manifest.json         MV3 manifest
 background.js         service worker: side panel, context menus, commands, screenshots
@@ -187,16 +189,17 @@ lib/crop.js           crop geometry (crop window and drawing images)
 lib/ptable.js         the floating periodic table; lib/elements.js is its generated data
 lib/graph.js          graph renderer with points of interest
 lib/palettes.js       color palettes (copy of shared/palettes.js)
-timecheck/            separate extension: Timecheck (planner)
-shared/               one source for icons, palettes, stepper, menu, date helpers and the guide styles (docs.css)
-scripts/sync-shared.sh  copies shared/ into lib/ and timecheck/lib/
-scripts/build-store.js  Chrome Web Store zips (Timecheck without Onitry); scripts/store-shots.js their screenshots
-tests/*.test.js       unit tests (math, crop, drawing ops, shared drift, planner)
-tests/e2e/            browser tests: both extensions loaded in Chromium via Playwright
 lib/store.js          chrome.storage wrapper
 lib/icons.js          inline SVG icon set (copy of shared/icons.js)
 content/annotate.js   on-page drawing overlay (injected on demand, isolated in a closed shadow root)
 icons/                extension icons (icon.svg is the source)
+
+../timecheck/         separate extension: Timecheck (planner)
+../shared/            one source for icons, palettes, stepper, menu, date helpers and the guide styles (docs.css)
+../scripts/sync-shared.sh  copies shared/ into inkwell/lib/ and timecheck/lib/
+../scripts/build-store.js  Chrome Web Store zips (Timecheck without Onitry); scripts/store-shots.js their screenshots
+../tests/*.test.js    unit tests (math, crop, drawing ops, shared drift, planner)
+../tests/e2e/         browser tests: both extensions loaded in Chromium via Playwright
 ```
 
 ## Tests

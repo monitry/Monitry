@@ -1,7 +1,7 @@
 // Run with: node --test tests/*.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const M = require('../lib/mathlib.js');
+const M = require('../inkwell/lib/mathlib.js');
 
 const one = (text, opts) => M.evaluate([{ text }], opts)[0];
 const value = (text, opts) => {
@@ -128,7 +128,7 @@ test('typeset: fractions, powers, roots, calculus', () => {
 
 // ---------- element and isotope data ----------
 globalThis.self = globalThis;
-require('../lib/elements.js');
+require('../inkwell/lib/elements.js');
 
 test('elements: mass, number, electronegativity and friends take a symbol or a name', () => {
   near(value('mass(Fe)'), 55.845);

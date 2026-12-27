@@ -42,7 +42,7 @@ function findChrome() {
 const ROOT = path.join(__dirname, '..', '..');
 // E2E_TIMECHECK runs the Timecheck tests against another copy, e.g. the store build (build/store/timecheck)
 const TC = process.env.E2E_TIMECHECK ? path.resolve(process.env.E2E_TIMECHECK) : path.join(ROOT, 'timecheck');
-const INK = ROOT;
+const INK = path.join(ROOT, 'inkwell');
 // Fixed by the manifest key. A copy without a key (the store build) gets the ID Chrome gives an unpacked folder: the
 // first 32 hex digits of sha256(absolute path), 0–f written as a–p.
 const TC_ID = process.env.E2E_TIMECHECK

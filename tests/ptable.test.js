@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 globalThis.self = globalThis;
-require('../lib/elements.js');
-const { util } = require('../lib/ptable.js');
+require('../inkwell/lib/elements.js');
+const { util } = require('../inkwell/lib/ptable.js');
 const E = globalThis.InkElements;
 
 test('118 elements in order, each with the basics', () => {

@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const shared = fs.readdirSync(path.join(root, 'shared'));
-const copies = ['lib', 'timecheck/lib'];
+const copies = ['inkwell/lib', 'timecheck/lib'];
 
 test('shared/ has the files both extensions rely on', () => {
   for (const f of ['icons.js', 'palettes.js', 'stepper.js', 'menu.js', 'controls.css', 'dates.js']) assert.ok(shared.includes(f), `${f} is in shared/`);

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build lib/elements.js (the periodic table data) from the `mendeleev` package's SQLite database.
+"""Build inkwell/lib/elements.js (the periodic table data) from the `mendeleev` package's SQLite database.
 
     pip install --target /tmp/m --no-deps mendeleev
-    python3 scripts/build-elements.py /tmp/m/mendeleev/elements.db > lib/elements.js
+    python3 scripts/build-elements.py /tmp/m/mendeleev/elements.db > inkwell/lib/elements.js
 
 mendeleev is MIT licensed (https://github.com/lmmentel/mendeleev); its data comes from NIST, IUPAC, CRC and others.
 """

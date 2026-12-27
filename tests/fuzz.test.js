@@ -2,7 +2,7 @@
 // InkMath.evaluate / toLatex / fromLatex (errors belong in the row's result) and must not take long.
 const test = require('node:test');
 const assert = require('node:assert');
-const M = require('../lib/mathlib.js');
+const M = require('../inkwell/lib/mathlib.js');
 
 let seed = 12345;
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;

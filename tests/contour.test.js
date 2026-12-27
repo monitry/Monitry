@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 globalThis.self = globalThis;
-const C = require('../lib/contour.js');
+const C = require('../inkwell/lib/contour.js');
 
 const B = { x0: -3, x1: 3, y0: -3, y1: 3 };
 const lengths = (segs) => {

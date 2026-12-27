@@ -1,7 +1,7 @@
 // Run with: node --test tests/*.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const C = require('../lib/crop.js');
+const C = require('../inkwell/lib/crop.js');
 
 const W = 400;
 const H = 300;

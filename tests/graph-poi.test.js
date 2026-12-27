@@ -8,7 +8,7 @@ globalThis.ResizeObserver = class {
 };
 globalThis.window = globalThis;
 globalThis.requestAnimationFrame = noop;
-globalThis.InkContour = require('../lib/contour.js') || globalThis.InkContour;
+globalThis.InkContour = require('../inkwell/lib/contour.js') || globalThis.InkContour;
 const makeCanvas = () => ({
   style: {},
   addEventListener: noop,
@@ -18,9 +18,9 @@ const makeCanvas = () => ({
   width: 800,
   height: 600,
 });
-require('../lib/poi.js'); // the search itself (1.42.0); GraphView calls InkPOI.compute
-require('../lib/graph.js');
-const M = require('../lib/mathlib.js');
+require('../inkwell/lib/poi.js'); // the search itself (1.42.0); GraphView calls InkPOI.compute
+require('../inkwell/lib/graph.js');
+const M = require('../inkwell/lib/mathlib.js');
 
 function pois(texts) {
   const g = new globalThis.GraphView(makeCanvas());

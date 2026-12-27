@@ -5,7 +5,7 @@
 // found the round-trip bugs fixed in 1.71.0; the full fuzzer lives only in a session scratchpad, this keeps a sample.
 const test = require('node:test');
 const assert = require('node:assert');
-const M = require('../lib/mathlib.js');
+const M = require('../inkwell/lib/mathlib.js');
 
 let seed = 2024;
 const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;

@@ -6,7 +6,7 @@
 // Writes build/store/inkwell/, build/store/timecheck/ and a zip of each (build/store/inkwell-<version>.zip,
 // build/store/timecheck-<version>.zip). The source is never changed. What differs from the source:
 //
-// Inkwell: only the files the extension loads (no tests, docs, scripts, timecheck/, shared/, "Test Real App").
+// Inkwell: only the files the extension loads from inkwell/ (no README).
 //   With --timecheck-id, Timecheck's ID in manifest.json (externally_connectable), app.js and background.js is the
 //   store ID instead of the development one (the store gives Timecheck a new ID; its "key" is not uploaded).
 //
@@ -88,7 +88,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // ---------- Inkwell ----------
 const ink = path.join(OUT, 'inkwell');
-for (const f of INKWELL_FILES) copy(path.join(ROOT, f), path.join(ink, f));
+for (const f of INKWELL_FILES) copy(path.join(ROOT, 'inkwell', f), path.join(ink, f));
 if (timecheckId) {
   for (const f of ['app.js', 'background.js']) replaceOnce(path.join(ink, f), `'${DEV_TIMECHECK_ID}'`, `'${timecheckId}'`);
   const m = readJson(path.join(ink, 'manifest.json'));

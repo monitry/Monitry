@@ -1,7 +1,7 @@
 // Run with: node --test tests/*.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-require('../lib/ink-canvas.js');
+require('../inkwell/lib/ink-canvas.js');
 const { stepLayer, alignShapes, distributeShapes, flipShape, shapeBounds, unionBounds } = globalThis.InkCanvas.ops;
 
 const box = (x, y, w, h, extra = {}) => ({ type: 'rect', color: 'ink', size: 2, x1: x, y1: y, x2: x + w, y2: y + h, ...extra });

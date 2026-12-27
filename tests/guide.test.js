@@ -6,11 +6,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 globalThis.window = globalThis;
-require('../lib/elements.js');
-require('../lib/mathlib.js');
+require('../inkwell/lib/elements.js');
+require('../inkwell/lib/mathlib.js');
 const M = globalThis.InkMath;
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'guide.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'inkwell', 'guide.html'), 'utf8');
 const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const sets = [...html.matchAll(/data-calc="([^"]+)" data-rows="([^"]+)"/g)].map((m) => [m[1], unescape(m[2]).split('\n').map((s) => s.trim()).filter(Boolean)]);
 

@@ -4,9 +4,9 @@
 # fails if a copy drifts.
 set -e
 cd "$(dirname "$0")/.."
-for dir in lib timecheck/lib; do
+for dir in inkwell/lib timecheck/lib; do
   for f in shared/*; do
     cp "$f" "$dir/$(basename "$f")"
   done
 done
-echo "Synced $(ls shared | wc -l | tr -d ' ') shared files into lib/ and timecheck/lib/"
+echo "Synced $(ls shared | wc -l | tr -d ' ') shared files into inkwell/lib/ and timecheck/lib/"

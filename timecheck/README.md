@@ -4,7 +4,7 @@ A Chrome extension for school days. It's a planner that pushes back: a queue of 
 
 **The full guide is built in:** press **?** in the planner's header (it also opens on first install). It has a self-checking tutorial, a feature overview, a deep dive into how everything works, and reference tables. The source is `docs.html`.
 
-It's a separate extension from Inkwell (the notes app in the parent folder). You can install either or both. They share code through the repository's `shared/` folder, and when both are installed they can talk to each other once you approve it.
+It's a separate extension from Inkwell (the notes app in `../inkwell/`). You can install either or both. They share code through the repository's `shared/` folder, and when both are installed they can talk to each other once you approve it.
 
 ## What it does
 
@@ -65,7 +65,7 @@ It's a separate extension from Inkwell (the notes app in the parent folder). You
 
 **The Chrome Web Store version of Timecheck doesn't include Onitry** (`node scripts/build-store.js` at the repo root builds it: no native messaging, no localhost access, Onitry controls and guide sections hidden, general starter subjects and tasks). Load this folder unpacked to get the Onitry link.
 
-Onitry (repo `monitry/Monitry`) runs a small server on `127.0.0.1:47323`. The extension talks to it with a pairing code. See `BRIDGE.md` in that repo.
+Onitry (the Mac app in `../onitry/`) runs a small server on `127.0.0.1:47323`. The extension talks to it with a pairing code. See [`onitry/BRIDGE.md`](../onitry/BRIDGE.md).
 
 1. In Onitry, open ⚙ Configure, then copy the **browser planner pairing code**.
 2. Here, open ⚙, then go to Onitry: tick **Connect**, paste the code and press **Test connection**.
@@ -78,10 +78,10 @@ What you get:
   - sends open distracting tabs to the gate,
   - locks the gate for 10 minutes with no passes, even if the gate is set to Off.
 - **Session stats:** each focus block records Onitry's on-task %.
-- **Launch Onitry:** if Onitry isn't running when a block starts, the extension can start it. Run this once in the Monitry repo:
+- **Launch Onitry:** if Onitry isn't running when a block starts, the extension can start it. Run this once from the repo folder:
 
   ```bash
-  python native_host/install.py
+  python onitry/native_host/install.py
   ```
 
   Run it with the Python you use for Onitry, then restart Chrome. The extension's ID is fixed by the `key` in `manifest.json` (`dadagbofodnllhcohbhmjkdolklihcgn`), so the installer already knows it.
