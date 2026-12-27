@@ -115,7 +115,10 @@ sold, not used for unrelated purposes, not used for creditworthiness). Privacy p
 **Category**: Productivity → Tools (or "Productivity"); "Education" also fits
 **Language**: English
 
-**Description**:
+**Description** (the dashboard's Description field, 16,000 max): paste all of
+`docs/extensions/store-description-inkwell.txt` (11,902 characters, written 2026-12-27; every feature in it was checked
+against `inkwell/README.md`, `inkwell/guide.html` and the code). The short version below was the first draft:
+
 
 ```
 Inkwell is a notebook in Chrome's side panel, next to whatever you're reading.

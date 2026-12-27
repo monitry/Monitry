@@ -5,6 +5,19 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: a long store description for Inkwell
+
+- The user asked for a roughly 12,000-character description in plain language ("make it not sound ai"), for the
+  dashboard's Description field (16,000 max; their screenshot showed the 126-character summary pasted there).
+- Written to `docs/extensions/store-description-inkwell.txt` (11,902 characters, plain text with no Markdown, since the
+  field shows text as typed). `docs/extensions/STORE.md` points to it.
+- Each claim was checked against the code or the guide before it went in. Shortcuts: `inkwell/manifest.json` commands
+  and `app.js` keydown (Ctrl+Alt+N/D/C, `/`). Paste cleaning: `ALLOWED_TAGS`/`DROP_TAGS` in `app.js`. The page toolbar
+  sits at the bottom: `content/annotate.js`. Chrome pages and the PDF viewer are blocked: `guide.html` Questions. Chrome
+  116: `minimum_chrome_version`. GitHub issues are enabled on monitry/Monitry. There are no prices or comparisons, and
+  Desmos and the TI-84 are named only to describe what it works like.
+- Not verified: how the store shows it (only the dashboard preview shows that).
+
 ## 2026-12-27: Inkwell's manifest description fits the store's 132 characters
 
 - The Chrome Web Store dashboard refused Inkwell's description (148 characters; the limit is 132) and the user shortened
