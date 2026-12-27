@@ -35,7 +35,11 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
   pass at the root; `node scripts/build-store.js` → Inkwell build byte-identical to the one from the old repo (`diff -r`),
   Timecheck identical plus `LICENSE`; site build OK, `website/tests` 8 pass, `a11y.mjs` clean on 10 routes, the link script
   14 internal links and 5 images on each extension page.
-- **Not verified:** the Mac build in the new layout (`build-mac.yml` runs on the push; check it), the GUI, the native host
+- **GitHub CI on 4e4fdef:** Linux tests (Python in both folders, ruff, website), extension Tests (unit and e2e), and Build
+  Mac app on Intel and Apple Silicon (build, `--selftest`, `--selftest-gui`, stays open 8 s) all passed. The Apple
+  Silicon job first ended "cancelled": GitHub found no arm64 runner ("not acquired by Runner … capacity constraints"),
+  no step ran; one re-run of that job passed.
+- **Not verified:** the GUI by a person, the native host
   on a real Mac (a launcher installed before the move points at the old `native_host/host.py`: rerun
   `python native_host/install.py` in `onitry/`).
 - **Left for the user:** merge `claude/bold-davinci-spz652` to `main` (pull request), then archive
