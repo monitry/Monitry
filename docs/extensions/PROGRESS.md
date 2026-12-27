@@ -5,6 +5,20 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: Inkwell's manifest description fits the store's 132 characters
+
+- The Chrome Web Store dashboard refused Inkwell's description (148 characters; the limit is 132) and the user shortened
+  it themselves. `inkwell/manifest.json` now has their text with "build in" fixed to "built-in": "Notes, sketches and
+  page annotations in a quick side panel. Also has a built-in Desmos-style calculator with tons of features." (126).
+  `docs/extensions/STORE.md` summary updated to match. Version stays 1.89.0 (nothing published yet).
+- Why it got through: `scripts/build-store.js` checked the 132 limit only for Timecheck's rewritten description. Now
+  `checkManifestLimits` checks name (75) and description (132) for both builds, and `tests/build-store.test.js` asserts
+  them for Inkwell too.
+- Verified: `node scripts/build-store.js` OK (the built manifest carries the new text); unit tests 241 pass; with a
+  140-character description written into the manifest for a moment, the build stops with "inkwell: description is 140
+  characters, the store allows 132" (the manifest was put back after).
+- Not verified: that the dashboard accepts the new zip (only an upload shows that).
+
 ## 2026-12-27: the extensions moved into monitry/Monitry (inkwell/, timecheck/)
 
 - **What and why:** the user asked for one repo with a folder per product, because Timecheck was a folder inside

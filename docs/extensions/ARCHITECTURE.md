@@ -1828,6 +1828,10 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
 - Inkwell: only `INKWELL_FILES` from `inkwell/` (manifest, app.*, calc.js, background.js, guide.*, LICENSE, content/, icons/, lib/). With
   `--timecheck-id`, the `'dadagbofodnllhcohbhmjkdolklihcgn'` literal in `app.js` and `background.js` and the manifest's
   `externally_connectable.ids` become that ID. Fails if the manifest has a `key`.
+- Both builds: `checkManifestLimits(dir)` fails the build if `name` is over 75 characters or `description` over 132 (the
+  store's limits; the description is the listing's summary). Added 2026-12-27 after the dashboard refused Inkwell's
+  148-character description; until then only Timecheck's rewritten description was checked. The source
+  `timecheck/manifest.json` description is 134 characters, which is fine because the store build replaces it.
 - Timecheck: everything in `timecheck/` except `tests/` and `README.md` (so since 2026-12-27 it includes `LICENSE`); `lib/edition.js` replaced (`{ onitry: false, store:
   true }`); manifest without `key`, without `nativeMessaging`, without `127.0.0.1`/`localhost` host permissions, and with a
   description without Onitry (checked ≤ 132 characters). Its ID on the store will differ from the development one.

@@ -64,6 +64,8 @@ test('Inkwell store build: only runtime files, and it trusts the Timecheck ID it
   const m = json('inkwell', 'manifest.json');
   assert.equal(m.key, undefined);
   assert.deepEqual(m.externally_connectable.ids, [ID]);
+  assert.ok(m.description.length <= 132, `description is ${m.description.length} characters, the store allows 132`);
+  assert.ok(m.name.length <= 75);
   for (const f of ['app.js', 'background.js']) {
     assert.match(read('inkwell', f), new RegExp(`'${ID}'`));
     assert.doesNotMatch(read('inkwell', f), /dadagbofodnllhcohbhmjkdolklihcgn/);

@@ -111,8 +111,7 @@ sold, not used for unrelated purposes, not used for creditworthiness). Privacy p
 ## Inkwell
 
 **Name**: Inkwell — Notes & Drawing
-**Summary**: Rich notes, sketches, a graphing calculator and page annotations in Chrome's side panel. Clip text from any
-site and draw right on top of web pages.
+**Summary** (manifest description, 132 max): Notes, sketches and page annotations in a quick side panel. Also has a built-in Desmos-style calculator with tons of features.
 **Category**: Productivity → Tools (or "Productivity"); "Education" also fits
 **Language**: English
 
