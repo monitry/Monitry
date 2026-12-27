@@ -160,7 +160,7 @@ export default function Inkwell() {
           <div className={styles.shotGrid}>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-4.webp"
+                src="shots/inkwell-5.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
@@ -170,7 +170,7 @@ export default function Inkwell() {
             </figure>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-3.webp"
+                src="shots/inkwell-4.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
@@ -217,6 +217,16 @@ export default function Inkwell() {
                 alt="A web article on the left and Inkwell's side panel on the right, with a text note about the article."
               />
               <figcaption>Taking notes in the side panel next to an article.</figcaption>
+            </figure>
+            <figure className={styles.shot}>
+              <img
+                src="shots/inkwell-3.webp"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="A history article with Inkwell's drawing tools over it: four words highlighted, a date circled, a sentence underlined, a word boxed, and handwritten-style notes in the margins with arrows. Inkwell's drawing toolbar is at the bottom."
+              />
+              <figcaption>Drawing right on a web page. It&rsquo;s still there the next time you open the page.</figcaption>
             </figure>
           </div>
         </div>

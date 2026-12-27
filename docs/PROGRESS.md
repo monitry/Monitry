@@ -5,6 +5,15 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: website screenshots follow the new store set
+
+- `website/public/shots/` now has `inkwell-1…5.webp` and `timecheck-1…5.webp`, converted from the extensions repo's new
+  store shots (commit 83d2fdd there). The Inkwell page shows the new page-drawing shot (`inkwell-3`) beside the side-panel
+  note; the drawing and statistics figures point at `-4` and `-5`. The Timecheck page's "Look back" section shows
+  `timecheck-5` (weekly review).
+- Verified: site build passes; `website/tests/a11y.mjs` clean on 10 routes; the Playwright link script: 14 internal links
+  resolve, 5 images load on each page.
+
 ## 2026-12-26: Inkwell and Timecheck pages on the website
 
 - New pages `#/inkwell` and `#/timecheck` (`website/src/pages/Inkwell.jsx`, `Timecheck.jsx`, shared `Product.module.css`

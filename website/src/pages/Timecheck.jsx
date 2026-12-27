@@ -195,6 +195,18 @@ export default function Timecheck() {
               &ldquo;Timecheck journal&rdquo; note there. Any Inkwell note can be added to the queue.
             </li>
           </ul>
+          <div className={styles.shotGrid}>
+            <figure className={styles.shot}>
+              <img
+                src="shots/timecheck-5.webp"
+                width="1280"
+                height="800"
+                loading="lazy"
+                alt="The Timecheck planner on a Sunday: the queue, the next seven days with a chemistry test on Wednesday, and the log with a six-day check-in streak and the weekly review: 18 done, 10 hours 30 minutes in 18 blocks, 2 gate passes, and tasks done per subject."
+              />
+              <figcaption>Sunday&rsquo;s weekly review, next to what&rsquo;s coming up.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

@@ -130,7 +130,7 @@ rules: `docs/WEBSITE_BRIEF.md`.
 `src/components/ExtensionInstall.jsx` (`StoreButton`: an "Add to Chrome" link when the store URL is set, else a
 "Coming to the Chrome Web Store" badge; `InstallSteps`: store link or load-unpacked steps from `EXTENSIONS_ZIP_URL`).
 Home has an "extensions" section with a card for each. Screenshots are `public/shots/{inkwell,timecheck}-N.webp`
-(1280×800, quality 82, 15–48 KB), converted with PIL from `node scripts/store-shots.js` in the extensions repo; `<img>`
+(1280×800, quality 82, 15–53 KB; numbered like the store shots, 1–5 each), converted with PIL from `node scripts/store-shots.js` in the extensions repo; `<img>`
 tags give `width`/`height` and `loading="lazy"` below the fold, and paths are relative (`shots/…`) because of `base: "./"`.
 **Cost estimator** (Docs, "What it costs"): `src/components/CostEstimator.jsx` over `src/costModel.js`, a seeded simulation of the real
 check interval (`core/interval.py`: base 10 s, +10 s per check, cap 120 s, wait = base x U(0.4, 1.6) floored at 10 s, off-task snaps to 10 s;
