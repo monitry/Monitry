@@ -3,8 +3,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from room import analyzer  # first: puts ../onitry on sys.path
+
+# isort: split
 import config
-from room import analyzer
 
 
 def _fake_message(input_tokens, output_tokens, payload):

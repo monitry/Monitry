@@ -1,6 +1,7 @@
 """Where Onitry keeps its files.
 
-Running from a checkout, files live in the repo's `data/` folder (as they always did). Inside the packaged macOS app
+Running from a checkout, files live in the repo's `data/` folder (as they always did: the repo root, shared by Onitry in
+`onitry/` and ClassWatch in `classwatch/`, so callers pass `REPO_ROOT`). Inside the packaged macOS app
 the code folder is read-only and gets replaced on every update, so files go in
 `~/Library/Application Support/Onitry` instead. `ONITRY_DATA_DIR` overrides both.
 """
@@ -8,6 +9,9 @@ import os
 import sys
 
 APP_NAME = "Onitry"
+
+# The repository folder: this file is onitry/core/paths.py. Only meaningful in a checkout (the packaged app ignores it).
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def frozen() -> bool:

@@ -19,7 +19,8 @@ import struct
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # onitry/
+DATA = os.path.join(os.path.dirname(ROOT), "data")  # the repo's data/ folder
 sys.path.insert(0, ROOT)
 
 import config  # noqa: E402 — needs ROOT on sys.path
@@ -71,8 +72,8 @@ def launch_gui() -> dict:
     if app:
         subprocess.Popen(["open", app], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return {"ok": True, "launched": True, "app": True}
-    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-    log = open(os.path.join(ROOT, "data", "native_launch.log"), "ab")
+    os.makedirs(DATA, exist_ok=True)
+    log = open(os.path.join(DATA, "native_launch.log"), "ab")
     # Never inherit stdout: it's Chrome's message pipe. New session so closing
     # the pipe (or Chrome) doesn't take Onitry down with it.
     subprocess.Popen(

@@ -21,7 +21,8 @@ HOST_NAME = "com.onitry.host"
 # Fixed by the "key" in timecheck/manifest.json, so it's the same on every machine.
 DEFAULT_EXTENSION_ID = "dadagbofodnllhcohbhmjkdolklihcgn"
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # onitry/
+DATA = os.path.join(os.path.dirname(ROOT), "data")  # the repo's data/ folder
 HOST_SCRIPT = os.path.join(ROOT, "native_host", "host.py")
 
 _MAC_BROWSERS = [
@@ -64,7 +65,7 @@ def browser_dirs() -> list[str]:
 
 
 def write_launcher() -> str:
-    data = os.path.join(ROOT, "data")
+    data = DATA
     os.makedirs(data, exist_ok=True)
     if sys.platform == "win32":
         path = os.path.join(data, "onitry-native-host.bat")
@@ -95,7 +96,7 @@ def install(extension_id: str) -> list[str]:
     if sys.platform == "win32":
         import winreg
 
-        path = os.path.join(ROOT, "data", f"{HOST_NAME}.json")
+        path = os.path.join(DATA, f"{HOST_NAME}.json")
         with open(path, "w") as f:
             f.write(manifest)
         for key in _WIN_KEYS:

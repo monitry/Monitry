@@ -5,10 +5,10 @@ Unlike gui.py/cli.py (which watch the user's OWN screen and nag them about
 it), this is a passive observer: no popups, no TTS, no interrupts — it just
 logs what's visible on each tracked screen and writes a report.
 
-Needs the room/ extra dependencies (ultralytics — pulls in torch):
-    pip install -r requirements-room.txt
+Needs Onitry's dependencies plus the room/ extras (ultralytics — pulls in torch). From the repo folder:
+    pip install -r classwatch/requirements-room.txt   (it includes onitry/requirements.txt)
 
-Usage:
+Usage (in classwatch/):
     python room_cli.py
     python room_cli.py --task "working on the lab assignment" --interval 20
     python room_cli.py --camera 1 --conf 0.3 --max-cycles 5
@@ -18,6 +18,9 @@ import os
 import sys
 import time
 
+import room  # noqa: F401  first: puts ../onitry on sys.path (config, core and ai are Onitry's)
+
+# isort: split
 import cv2
 
 import config

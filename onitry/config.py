@@ -4,7 +4,7 @@ from core import edition as _edition  # pure helper, does not import config
 from core import paths  # pure helper, does not import config
 
 # Where Onitry keeps its files: the repo's data/ folder, or ~/Library/Application Support/Onitry in the packaged app.
-DATA_DIR = paths.data_dir(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = paths.data_dir(paths.REPO_ROOT)
 
 # Set by the Keychain/env lookup in core/apikey.py (cli.py, room_cli.py) or the window's Set Key button.
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")

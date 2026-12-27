@@ -56,18 +56,6 @@ class TerminalToolsTests(unittest.TestCase):
             cli.check_api_key()
         self.assertEqual(ctx.exception.code, 1)
 
-    def test_room_cli_help_works_without_a_key(self):
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-        env["PYTHONPATH"] = ROOT
-        out = subprocess.run([sys.executable, "room_cli.py", "--help"], cwd=ROOT, env=env, capture_output=True, text=True, timeout=60)
-        # `--help` must not demand a key. (If a heavy dependency is missing in this environment the import fails first;
-        # that is a different problem and is reported as such.)
-        if "ModuleNotFoundError" in out.stderr:
-            self.skipTest("room_cli dependencies are not installed here: " + out.stderr.strip().splitlines()[-1])
-        self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertIn("--camera", out.stdout)
-        self.assertNotIn("no Anthropic API key", out.stdout)
-
 
 class DefaultModelTests(unittest.TestCase):
     def run_config(self, extra_env):

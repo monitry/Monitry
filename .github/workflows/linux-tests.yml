@@ -18,7 +18,9 @@ jobs:
       - name: Environment
         run: sh scripts/dev_env.sh --py
       - name: Tests
-        run: .venv/bin/python -m unittest discover -s tests
+        run: |
+          (cd onitry && ../.venv/bin/python -m unittest discover -s tests)
+          (cd classwatch && ../.venv/bin/python -m unittest discover -s tests)
       - name: Lint
         run: .venv/bin/ruff check .
 

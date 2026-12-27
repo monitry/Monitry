@@ -5,12 +5,14 @@
 #   sh scripts/dev_env.sh --py     # Python only
 #   sh scripts/dev_env.sh --site   # website only
 #
-# Then:  .venv/bin/python -m unittest discover -s tests && .venv/bin/ruff check .
+# Then:  (cd onitry && ../.venv/bin/python -m unittest discover -s tests)
+#        (cd classwatch && ../.venv/bin/python -m unittest discover -s tests)
+#        .venv/bin/ruff check .
 #        cd website && npx vite build --outDir /tmp/site-check --emptyOutDir
 #
 # Why this exists: containers and CI runners start empty, and the macOS-only packages in requirements.txt (rumps)
-# and the GUI libraries (tkinter) are not available on Linux, so a plain `pip install -r requirements.txt` fails there.
-# Nothing here is needed to RUN the app on a Mac (use `pip install -r requirements.txt` as the docs say).
+# and the GUI libraries (tkinter) are not available on Linux, so a plain `pip install -r onitry/requirements.txt` fails
+# there. Nothing here is needed to RUN the app on a Mac (use `pip install -r onitry/requirements.txt` as the docs say).
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -28,12 +30,12 @@ if [ "$want_py" = 1 ]; then
   python -m pip install --quiet --upgrade pip
   TMP="$(mktemp)"
   if [ "$(uname)" = "Darwin" ]; then
-    cat requirements.txt > "$TMP"
+    cat onitry/requirements.txt > "$TMP"
   else
     # rumps (menu bar) is macOS-only; the headless OpenCV build has no GUI dependencies
-    grep -v '^rumps' requirements.txt | sed 's/^opencv-python\b/opencv-python-headless/' > "$TMP"
+    grep -v '^rumps' onitry/requirements.txt | sed 's/^opencv-python\b/opencv-python-headless/' > "$TMP"
   fi
-  python -m pip install --quiet -r "$TMP" -r server/requirements.txt ruff pytest pillow pyinstaller
+  python -m pip install --quiet -r "$TMP" -r onitry/server/requirements.txt ruff pytest pillow pyinstaller
   rm -f "$TMP"
   echo "Python environment ready in .venv ($(python --version))"
 fi

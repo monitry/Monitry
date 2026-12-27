@@ -16,7 +16,7 @@ from room.detect import detect_screens
 from room.report import RoomReport
 from room.tracker import ScreenTracker
 
-ROOM_DATA_DIR = os.path.join(paths.data_dir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "room")
+ROOM_DATA_DIR = os.path.join(paths.data_dir(paths.REPO_ROOT), "room")
 MAX_WIDTH = 800    # per-screen image sent to Claude — cost control, matches capture/screen.py
 JPEG_QUALITY = 75
 

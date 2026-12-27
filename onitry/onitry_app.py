@@ -30,7 +30,7 @@ def selftest() -> int:
 
         from core import paths
 
-        folder = paths.data_dir(os.path.dirname(os.path.abspath(__file__)))
+        folder = paths.data_dir(paths.REPO_ROOT)
         os.makedirs(folder, exist_ok=True)
         probe = os.path.join(folder, ".selftest")
         with open(probe, "w") as f:
