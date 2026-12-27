@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timecheck</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="lib/controls.css">
+  <link rel="stylesheet" href="today.css">
+</head>
+<body class="today-body">
+  <div class="t-app">
+    <header class="t-head">
+      <h1 class="sr-only">Timecheck</h1>
+      <div class="t-clock">
+        <div class="t-date"><span id="dateLine"></span><span class="letter-chip" id="letterChip" hidden></span></div>
+        <div class="t-time" id="timeLine"></div>
+      </div>
+      <div class="t-head-actions">
+        <button class="onitry-chip" id="onitryChip" title="Onitry connection" data-onitry></button>
+        <button class="icon-btn" id="tabBtn" data-icon="external" title="Open in its own tab"></button>
+        <button class="icon-btn" id="helpBtn" data-icon="help" title="Guide &amp; docs"></button>
+        <button class="icon-btn" id="settingsBtn" data-icon="wrench" title="Planner settings"></button>
+      </div>
+    </header>
+
+
+    <section class="connect-bar" id="connectBar" aria-label="Connect to Inkwell" hidden></section>
+    <section class="now-bar" id="nowBar" aria-live="polite"></section>
+    <section class="reflect-bar" id="reflectBar" hidden></section>
+    <section class="reflect-bar" id="advBar" hidden></section>
+
+    <nav class="t-tabs" id="tabs" role="tablist">
+      <button data-tab="today" class="on">Queue</button>
+      <button data-tab="week">Week</button>
+      <button data-tab="someday">Free time</button>
+      <button data-tab="journal">Log</button>
+    </nav>
+
+    <main class="t-grid">
+      <section class="t-col card" data-col="today">
+        <div class="col-head">
+          <h2>Queue</h2>
+          <span class="col-meta" id="todayMeta"></span>
+        </div>
+        <div class="heads-up" id="headsUp"></div>
+        <ol class="queue" id="queue"></ol>
+        <div class="addrow" id="addRow">
+          <div class="ar-main">
+            <input id="arName" class="ar-name" placeholder="Add a block…" maxlength="200" spellcheck="false" autocomplete="off" aria-label="Block name">
+            <span id="arLen"></span>
+            <button type="button" class="btn primary ar-add" id="arAdd">Add</button>
+          </div>
+          <ul class="ar-sugg" id="arSugg" role="listbox" aria-label="Suggestions" hidden></ul>
+          <div class="ar-opts">
+            <span id="arType"></span>
+            <span id="arSubject"></span>
+            <button type="button" class="tc-drop" id="arMore" aria-haspopup="true" aria-expanded="false"><span class="tc-label">More</span><span class="tc-caret">▾</span></button>
+            <span class="ar-tags" id="arTags"></span>
+          </div>
+        </div>
+        <div class="list-foot" id="todayFoot"></div>
+        <button type="button" class="link-btn" id="schoolLink">School schedule ›</button>
+        <details class="done-today" id="doneToday">
+          <summary></summary>
+          <ol class="task-list" id="doneList"></ol>
+        </details>
+      </section>
+
+      <section class="t-col card" data-col="week">
+        <div class="col-head">
+          <h2 id="weekTitle">Next 7 days</h2>
+          <div class="week-nav">
+            <button class="icon-btn" id="weekPrev" data-icon="back" data-size="16" title="Previous week"></button>
+            <button class="chip" id="weekNow">Now</button>
+            <button class="icon-btn flip" id="weekNext" data-icon="back" data-size="16" title="Next week"></button>
+          </div>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+        <div class="col-head sub">
+          <h3>Coming up</h3>
+        </div>
+        <ol class="up-list" id="upList"></ol>
+      </section>
+
+      <section class="t-col card" data-col="someday">
+        <div class="col-head">
+          <h2>When there’s “nothing” to do</h2>
+        </div>
+        <p class="col-help">Free block? Homework done? Pick one of these instead of YouTube.</p>
+        <ol class="task-list" id="somedayList"></ol>
+        <input class="mini-add" id="somedayAdd" placeholder="+ Add a project or idea" spellcheck="false">
+      </section>
+
+      <section class="t-col card" data-col="journal">
+        <div class="col-head">
+          <h2>Log</h2>
+          <span class="col-meta" id="streak"></span>
+        </div>
+        <div class="stats" id="stats"></div>
+        <section class="review" id="reviewCard"></section>
+        <div class="eod" id="eodCard"></div>
+        <div class="log-about"><span>About</span><span id="logAbout"></span></div>
+        <textarea class="log-input" id="logInput" rows="2" placeholder="What’s going on? Enter to log it with the time."></textarea>
+        <ol class="journal-list" id="journalList"></ol>
+        <div class="history" id="history"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="taskDialog" class="t-dialog">
+    <form method="dialog" id="taskForm">
+      <h3>Edit task</h3>
+      <label>Title<input name="title" required maxlength="200"></label>
+      <div class="row2">
+        <label>Subject<select name="course"></select></label>
+        <label>Type
+          <select name="kind">
+            <option value="todo">To-do</option>
+            <option value="due">Due (homework)</option>
+            <option value="test">Test / quiz</option>
+          </select>
+        </label>
+      </div>
+      <div class="row2">
+        <label>Due<input type="date" name="due"></label>
+        <label>Estimate (min)<input type="number" name="estimate" min="0" max="600" step="5"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="today"> On today’s list</label>
+      <label class="check"><input type="checkbox" name="someday"> “Nothing to do” list (projects &amp; ideas)</label>
+      <div class="dialog-actions spread">
+        <button class="btn danger" value="delete" type="submit" data-icon="trash">Delete</button>
+        <span>
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn primary" value="save">Save</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="activityDialog" class="t-dialog wide">
+    <div class="act-head">
+      <h3 id="actName"></h3>
+      <span id="actCourse"></span>
+      <button class="icon-btn" id="actClose" title="Close" aria-label="Close">✕</button>
+    </div>
+    <div class="act-stats" id="actStats"></div>
+    <div class="act-ink" id="actInk" hidden><button class="btn" id="actInkBtn" type="button" title="All your reflections, by day, in one Inkwell note">Open the journal in Inkwell</button></div>
+    <div class="set-sec">Reflections</div>
+    <textarea class="log-input" id="actNote" rows="2" placeholder="How did it go? Enter to save it on this activity."></textarea>
+    <ol class="act-list" id="actNotes"></ol>
+    <div class="set-sec">Allowed pages</div>
+    <div class="act-allow" id="actAllow"></div>
+    <div class="set-sec">Recent sessions</div>
+    <ol class="act-list" id="actSessions"></ol>
+  </dialog>
+
+  <dialog id="settingsDialog" class="t-dialog wide">
+    <form method="dialog" id="settingsForm">
+      <h3>Planner settings</h3>
+
+      <div class="set-sec">Where it lives</div>
+      <div class="radio-row" role="radiogroup">
+        <label class="radio"><input type="radio" name="placement" value="panel"> <span><b>Side panel</b> next to what you’re doing</span></label>
+        <label class="radio"><input type="radio" name="placement" value="tab"> <span><b>Its own pinned tab</b> (the toolbar button jumps to it)</span></label>
+        <label class="radio"><input type="radio" name="placement" value="newtab"> <span><b>Every new tab</b> opens the planner</span></label>
+      </div>
+      <div class="row2">
+        <label>Theme
+          <select name="theme">
+            <option value="system">Match system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <label>Colors<select name="palette"></select></label>
+      </div>
+
+      <div class="set-sec">School schedule</div>
+      <label class="check"><input type="checkbox" name="blocksEnabled"> Show my A/B/C/D rotation and class blocks</label>
+      <div class="row3">
+        <label>Known date<input type="date" name="blocksAnchorDate"></label>
+        <label>was a…<select name="blocksAnchorLetter"></select></label>
+        <label>Letters<input name="blocksLetters" placeholder="ABCD" maxlength="8" spellcheck="false"></label>
+      </div>
+      <div class="set-label">Lettered weekdays (the rest of the school days get no letter)</div>
+      <div class="weekday-row" id="blocksDays"></div>
+      <div class="bd-summary">
+        <div id="blocksSummary" class="set-help"></div>
+        <button type="button" class="btn" id="editBlocksBtn" data-icon="today">Edit class blocks &amp; breaks</button>
+      </div>
+      <label class="check"><input type="checkbox" name="blocksFreeNudge"> Nudge me with a task when a free block starts (the gate also goes up if something’s due)</label>
+
+      <div class="set-sec">Distraction gate</div>
+      <label>When should distracting sites be gated?
+        <select name="guardMode">
+          <option value="smart">Smart: during focus blocks, and in work hours when something is due by tomorrow</option>
+          <option value="focus">Only during focus blocks</option>
+          <option value="always">Always</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <label>Gated sites (one per line)<textarea name="sites" rows="4" spellcheck="false"></textarea></label>
+      <label>Default pass length (minutes)<input type="number" name="passMinutes" min="1" max="60"></label>
+
+      <div class="set-sec">Breaks &amp; off switch</div>
+      <p class="set-help">A <b>Break</b> opens every gated site<span data-onitry> and pauses Onitry</span> for a few minutes. Past the daily budget a break needs your off-switch code.</p>
+      <label>Daily break budget (minutes)<input type="number" name="breakBudget" min="0" max="240" step="5"></label>
+      <div class="set-help" id="breakUsage"></div>
+      <div class="set-label">Off-switch code (4 to 6 digits)</div>
+      <div class="off-grid">
+        <label id="offOldWrap">Current code<input id="offOld" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+        <label>New code<input id="offNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+        <span class="off-btns">
+          <button type="button" class="btn" id="offSet">Set code</button>
+          <button type="button" class="btn" id="offRemove">Remove</button>
+        </span>
+      </div>
+      <p class="set-help">Only a salted hash of the code is stored, never the code itself. Changing or removing it needs the current one.</p>
+      <div class="set-label">Turn the gate<span data-onitry> and Onitry</span> off</div>
+      <div class="off-grid">
+        <label>Code<input id="offUse" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+        <span class="off-btns" id="offChoices"></span>
+      </div>
+      <div class="set-help" id="offStatus"></div>
+      <div class="onitry-result" id="offMsg" role="status"></div>
+
+      <div class="set-sec">Work hours &amp; nudges</div>
+      <div class="row2">
+        <label>Weekdays from<input type="time" name="workStart"></label>
+        <label>until<input type="time" name="workEnd"></label>
+      </div>
+      <div class="row2">
+        <label>Weekends from<input type="time" name="weekendStart"></label>
+        <label>until<input type="time" name="weekendEnd"></label>
+      </div>
+      <div class="row2">
+        <label>Check-in when idle every (min, 0 = off)<input type="number" name="checkinMinutes" min="0" max="240"></label>
+        <label>Default block length (min)<input type="number" name="focusMinutes" min="5" max="240" step="5"></label>
+      </div>
+      <label>Ask how a block went
+        <select name="reflect">
+          <option value="every">After every focus block</option>
+          <option value="done">Only after Done</option>
+          <option value="never">Never</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="autoAdvance"> Run my schedule back to back: when a block ends, start the next one</label>
+      <div class="check-row">
+        <label class="check"><input type="checkbox" name="alarmSound"> Ring an alarm when a block ends</label>
+        <button type="button" class="chip" id="alarmTest">▶ Test sound</button>
+      </div>
+      <div class="row2">
+        <label>“Plan your afternoon” reminder<input type="time" name="planTime"></label>
+        <label>End-of-day check-in<input type="time" name="eodTime"></label>
+      </div>
+
+      <div data-onitry>
+      <div class="set-sec">Onitry</div>
+      <p class="set-help">Open Onitry → ⚙ Configure and copy the <b>browser planner pairing code</b>. Starting a focus block here will then start Onitry monitoring on that task.</p>
+      <label class="check"><input type="checkbox" name="onitryEnabled"> Connect to Onitry</label>
+      <div class="row2">
+        <label>Pairing code<input name="onitryCode" placeholder="ABCD-EFGH" spellcheck="false" autocomplete="off"></label>
+        <label>&nbsp;<button type="button" class="btn" id="onitryTest">Test connection</button></label>
+      </div>
+      <div class="onitry-result" id="onitryResult"></div>
+      <label class="check"><input type="checkbox" name="onitryAutoStart"> Start Onitry monitoring when a focus block starts</label>
+      <label class="check"><input type="checkbox" name="onitryAutoStop"> Stop Onitry when the focus block ends</label>
+      <label class="check"><input type="checkbox" name="onitryLaunch"> Launch Onitry if it isn’t running when a focus block starts</label>
+      <label class="check"><input type="checkbox" name="onitryEscalate"> When Onitry sees me off task: revoke passes and lock the gate for 10 minutes</label>
+      </div>
+      <div class="set-sec" data-no-onitry>Weekly review</div>
+      <div class="row2">
+        <label>Weekly review reminder
+          <select name="weeklyReviewDay">
+            <option value="0">Sunday evening</option>
+            <option value="5">Friday evening</option>
+            <option value="6">Saturday evening</option>
+            <option value="-1">Off</option>
+          </select>
+        </label>
+        <label data-onitry>&nbsp;<button type="button" class="btn" id="onitryLaunchBtn">Launch Onitry</button></label>
+      </div>
+
+      <div class="set-sec">Inkwell</div>
+      <p class="set-help" id="inkHelp"></p>
+      <div class="off-btns" id="inkBtns"></div>
+
+      <div class="set-sec">Backup</div>
+      <p class="set-help">Everything (tasks, log, settings, reviews) in one file.<span data-onitry> The Onitry pairing code is left out.</span> Restoring replaces what’s here.</p>
+      <div class="backup-row">
+        <button type="button" class="btn" id="exportBtn" data-icon="download">Export backup</button>
+        <button type="button" class="btn" id="importBtn" data-icon="upload">Restore from file…</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="set-sec">Subjects</div>
+      <label>One per line: <code>Name: alias, alias</code><textarea name="courses" rows="6" spellcheck="false"></textarea></label>
+
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="blocksDialog" class="t-dialog wide">
+    <form method="dialog" id="blocksForm">
+      <h3>Class blocks</h3>
+      <p class="set-help">Pick a day, then add its classes in order. Call a block <b>Free</b> or <b>Study</b> and you’ll get a nudge with something to work on when it starts.</p>
+      <div class="bd-tabs" id="bdTabs" role="tablist"></div>
+      <div class="bd-tools">
+        <label class="bd-copy">Copy from <select id="bdCopy"></select></label>
+        <button type="button" class="chip" id="bdClear">Clear this day</button>
+      </div>
+      <div class="bd-head" aria-hidden="true"><span>Starts</span><span>Ends</span><span>Class</span></div>
+      <ol class="bd-rows" id="bdRows"></ol>
+      <div class="bd-empty" id="bdEmpty">No blocks yet for this day.</div>
+      <button type="button" class="btn" id="bdAdd" data-icon="plus">Add block</button>
+      <div class="bd-warn" id="bdWarn" role="alert"></div>
+
+      <div class="set-sec">Breaks &amp; no-school days</div>
+      <p class="set-help">The letter rotation pauses on these days and picks up where it left off.</p>
+      <div class="row3">
+        <label>From<input type="date" id="bdFrom"></label>
+        <label>To<input type="date" id="bdTo"></label>
+        <label>&nbsp;<button type="button" class="btn" id="bdAddBreak">Add break</button></label>
+      </div>
+      <div class="bd-breaks" id="bdBreaks"></div>
+
+      <details class="bd-text">
+        <summary>Paste or edit as text</summary>
+        <p class="set-help">One day per heading (<code>A</code>, <code>B</code>… or <code>Other</code>), then one <code>08:00-09:20 Calc</code> line per block.</p>
+        <textarea id="bdText" rows="8" spellcheck="false"></textarea>
+        <button type="button" class="btn" id="bdImport">Use this text</button>
+      </details>
+      <datalist id="bdLabels"></datalist>
+
+      <div class="dialog-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="save">Save blocks</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="lib/edition.js"></script>
+  <script src="lib/icons.js"></script>
+  <script src="lib/stepper.js"></script>
+  <script src="lib/menu.js"></script>
+  <script src="lib/palettes.js"></script>
+  <script src="lib/dates.js"></script>
+  <script src="lib/planner.js"></script>
+  <script src="lib/onitry.js"></script>
+  <script src="lib/inkwell.js"></script>
+  <script src="today.js"></script>
+</body>
+</html>
