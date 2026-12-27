@@ -3,7 +3,11 @@
 What is being worked on now, what is queued, and why. Update it when a task starts or finishes. History lives in
 `PROGRESS.md`; how things work lives in `ARCHITECTURE.md`. This file is the "what next".
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-27.
+
+**Done 2026-12-27:** the extensions moved into `monitry/Monitry` as `inkwell/` and `timecheck/` (user's request: one
+repo, one folder per product). Merging `claude/bold-davinci-spz652` to `main` there is now what makes the website's
+`main.zip` link and the `main` privacy-policy URL work. `Craig47313/ChromeExtensionTest` is left as it was.
 
 ## Now: launch before Christmas (user's direction, 2026-12-23)
 
@@ -15,8 +19,9 @@ dropped. Phase planes (planned 1.88) are cancelled.
    Timecheck 0.9.0.
 2. Done: launch checklist and marketing plan (Monitry repo, `docs/LAUNCH.md`). Done 2026-12-26: Inkwell and Timecheck
    pages on the Onitry website (`#/inkwell`, `#/timecheck` in the Monitry repo's `website/`), with screenshots from
-   `scripts/store-shots.js`. Their download link is this repo's `main.zip`, so merge this branch to `main` before that
-   site goes live.
+   `scripts/store-shots.js`. Their download link is `monitry/Monitry`'s `main.zip`, so merge this branch to `main` there
+   before that site goes live.
+   Next Inkwell version: point the guide's "Open an issue" link (`inkwell/guide.html`) at `monitry/Monitry/issues`.
 3. **First thing after launch (user, 2026-12-26): Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z in the calculator.** Today `calc.js`
    has no undo history. The only undo is the toast's Undo after a row is deleted or the sheet is cleared (`_undoable`,
    one step, only if nothing changed since). MathQuill has no undo inside a field either. Plan: an undo stack of row

@@ -130,7 +130,11 @@ function Install() {
       <h2>Or run it from source (terminal)</h2>
       <h3>1. Get the code</h3>
       <Code label="Clone the repository">{`git clone ${CLONE_URL}
-cd ${REPO_DIR}`}</Code>
+cd ${REPO_DIR}/onitry`}</Code>
+      <p>
+        The repository also holds ClassWatch and the browser extensions, each in its own folder. The app is in{" "}
+        <code>onitry</code>; the commands below run there.
+      </p>
 
       <h3>2. Create an environment and install the dependencies</h3>
       <p>Pick one. Both end with the same <code>pip install</code>.</p>
@@ -152,7 +156,7 @@ pip install -r requirements.txt`}</Code>
       <Code label="Start the app window">{`python gui.py`}</Code>
       <p>
         A window titled <strong>Full Focus</strong> opens. Next you need to give it an API key and
-        a permission. Every later session starts the same way: open a terminal, go to the folder,
+        a permission. Every later session starts the same way: open a terminal, go to the <code>onitry</code> folder,
         activate the environment (<code>source .venv/bin/activate</code> or{" "}
         <code>conda activate onitry</code>), run <code>python gui.py</code>.
       </p>
@@ -783,7 +787,8 @@ function ClassWatchDocs() {
 
       <h3>Install</h3>
       <p>Do sections 1 and 2 first, then add the heavier dependencies:</p>
-      <Code label="Install ClassWatch dependencies">{`pip install -r requirements-room.txt`}</Code>
+      <Code label="Install ClassWatch dependencies">{`cd ../classwatch
+pip install -r requirements-room.txt`}</Code>
       <p>
         This adds <code>ultralytics</code>, which pulls in PyTorch, so expect a large download. The
         detection model weights are downloaded automatically the first time you run it.
@@ -804,7 +809,7 @@ function ClassWatchDocs() {
       </ul>
 
       <h3>Run it</h3>
-      <Code label="Run ClassWatch">{`export ANTHROPIC_API_KEY=your_key_here
+      <Code label="Run ClassWatch (in the classwatch folder)">{`export ANTHROPIC_API_KEY=your_key_here
 python room_cli.py
 python room_cli.py --task "working on the lab assignment" --interval 20
 python room_cli.py --camera 1 --conf 0.3 --max-cycles 5`}</Code>
@@ -1069,7 +1074,7 @@ function Troubleshooting() {
           <li>
             From source: delete the project folder. This removes <code>data/</code> (your logs and settings) and a{" "}
             <code>.venv</code> inside it:
-            <Code label="Delete the folder">{`cd ..
+            <Code label="Delete the folder">{`cd ../..
 rm -rf ${REPO_DIR}`}</Code>
           </li>
           <li>

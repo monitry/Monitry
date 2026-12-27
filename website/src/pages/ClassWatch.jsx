@@ -150,18 +150,16 @@ export default function ClassWatch() {
               downloaded the first time you start it.
             </li>
             <li>
-              <strong>
-                Your key in the <code>ANTHROPIC_API_KEY</code> environment variable.
-              </strong>{" "}
-              ClassWatch does not read the key you saved in the Keychain for Full Focus, and it exits at
-              once if the variable is missing.
+              <strong>Your Anthropic API key.</strong> ClassWatch uses the key you saved in Full Focus (the
+              Keychain), or else the <code>ANTHROPIC_API_KEY</code> environment variable, and stops at once if
+              there is neither.
             </li>
           </ul>
 
           <h3 className={styles.subTitle}>Run it</h3>
           <pre className={styles.cmd} tabIndex={0} aria-label="Example ClassWatch command">
-{`pip install -r requirements-room.txt
-export ANTHROPIC_API_KEY=your_key_here
+{`cd Monitry/classwatch
+pip install -r requirements-room.txt
 python room_cli.py --task "working on the lab assignment" --interval 20`}
           </pre>
           <p className={styles.muted}>All options are optional:</p>

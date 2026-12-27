@@ -5,6 +5,33 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: the extensions moved into monitry/Monitry (inkwell/, timecheck/)
+
+- **What and why:** the user asked for one repo with a folder per product, because Timecheck was a folder inside
+  Inkwell's (two manifests in one tree). In a local clone of this repo, commit 09ca888 moved Inkwell's files
+  (`manifest.json`, `app.*`, `calc.js`, `background.js`, `guide.*`, `content/`, `icons/`, `lib/`, `README.md`, `LICENSE`) into
+  `inkwell/`, docs into `docs/extensions/`, `Test Real App/` into `archive/periodic-table/`, `PRIVACY.md` to
+  `PRIVACY-EXTENSIONS.md`, `.github/workflows/test.yml` to `extensions.yml`, copied `LICENSE` into `timecheck/`, and dropped
+  `CLAUDE.md` and `.gitignore` (merged into Monitry's). Then Monitry merged that history (`git merge
+  --allow-unrelated-histories`, no overlapping paths). The move commit was not pushed to `Craig47313/ChromeExtensionTest`.
+- **Path fixes:** `tests/*.test.js` require `../inkwell/lib/…`; `tests/guide.test.js` reads `inkwell/guide.html`;
+  `tests/shared.test.js` copies = `inkwell/lib`, `timecheck/lib`; `tests/e2e/lib.js` `INK = <root>/inkwell`;
+  `scripts/sync-shared.sh` syncs into `inkwell/lib` and `timecheck/lib`; `scripts/build-store.js` copies `INKWELL_FILES` from
+  `inkwell/`; `scripts/build-elements.py` docstring; `inkwell/README.md` (load the `inkwell/` folder, links to
+  `../timecheck/`, `../docs/extensions/STORE.md`, `../PRIVACY-EXTENSIONS.md`) and `timecheck/README.md` (Onitry is
+  `../onitry/`, `python onitry/native_host/install.py`). No extension code changed; versions stay 1.89.0 and 0.9.0.
+- **Verified:** in the prepared clone, `node --test tests/*.test.js timecheck/tests/planner.test.js` 241 pass and
+  `sh scripts/sync-shared.sh` changes nothing; full `node tests/e2e/run.js`: 111 of 112 passed, the one failure was `a11y.e2e.js` saying "axe-core not
+  found" (not installed in that clone); in the merged tree `AXE_PATH=… node tests/e2e/run.js a11y link` passes both, and
+  `node scripts/store-shots.js` writes all 12 images; in the merged Monitry tree the
+  unit tests pass again (241) and `node scripts/build-store.js` makes an Inkwell build byte-identical to the old one
+  (`diff -r`); the Timecheck build gains only `LICENSE`.
+- **For the user (not verifiable here):** Inkwell has no `key`, so loading `inkwell/` from a new folder gives it a new
+  extension ID and an empty note list: ⋯ → **Back up all notes (.json)** in the old one, load the new folder, ⋯ →
+  **Restore from backup…**, then remove the old one. Timecheck keeps its ID (the `key`); a backup first is still wise.
+- **Left:** Inkwell 1.89.0's guide links issues to `Craig47313/ChromeExtensionTest/issues`; point it at
+  `monitry/Monitry/issues` in the next version (not now: it would change the store zip being uploaded).
+
 ## 2026-12-27: five store screenshots each (drawing on a page, weekly review), fixed demo date
 
 - The user's store dashboard asks for up to 5 screenshots, 1280×800, JPEG or 24-bit PNG without alpha. `scripts/store-shots.js`

@@ -14,7 +14,7 @@ export function StoreButton({ url, name }) {
 }
 
 // How to install an extension today: from the store if it is listed, else from the GitHub source (developer mode).
-// `folder` is what to pick in Load unpacked: the repo's top folder for Inkwell, its timecheck folder for Timecheck.
+// `folder` is what to pick in Load unpacked: the extension's own folder in the unzipped repo (inkwell/ or timecheck/).
 export function InstallSteps({ name, storeUrl, folder, extra }) {
   return (
     <>

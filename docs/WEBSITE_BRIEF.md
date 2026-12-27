@@ -14,8 +14,9 @@ Two products share one site:
 - **ClassWatch**: points a camera at a room and logs each screen it sees. **Experimental.** Say so.
 
 Two free Chrome extensions from the same author have their own pages (added 2026-12-26, at the user's request: "please
-add those as different sections of the onitry website not just in the extension"). They live in a separate repo
-(`EXTENSIONS_REPO_URL` in `site.js`, github.com/Craig47313/ChromeExtensionTest), need no Onitry and no API key, and keep
+add those as different sections of the onitry website not just in the extension"). They live in this repo since 2026-12-27
+(`inkwell/`, `timecheck/`; `EXTENSIONS_REPO_URL` in `site.js` = github.com/monitry/Monitry; before that
+github.com/Craig47313/ChromeExtensionTest), need no Onitry and no API key, and keep
 everything in the browser:
 - **Inkwell** (`#/inkwell`): notes, drawings and a graphing calculator in Chrome's side panel.
 - **Timecheck** (`#/timecheck`): a school-day planner with focus blocks and a distraction gate. The copy loaded from source
@@ -95,8 +96,8 @@ Markdown report on Ctrl+C. Roughly $0.25 to $0.40 per screen-hour (estimate). Un
 accuracy on real classroom footage. It observes other people: say plainly that consent and local rules apply. Do not call
 it production-ready.
 
-**Inkwell and Timecheck** (repo `Craig47313/ChromeExtensionTest`; verify there, not here). Sources for the pages:
-Inkwell's built-in guide `guide.html` (its calculator examples are checked by `tests/guide.test.js` in that repo), the
+**Inkwell and Timecheck** (`inkwell/`, `timecheck/`, docs in `docs/extensions/`). Sources for the pages:
+Inkwell's built-in guide `inkwell/guide.html` (its calculator examples are checked by `tests/guide.test.js`), the
 store manifests made by `scripts/build-store.js`, `timecheck/README.md`, `timecheck/docs.html` and `timecheck/lib/planner.js`
 (`DEFAULT_SITES`, `DEFAULT_SETTINGS.breakBudget` = 45). Facts the pages rely on:
 - Neither makes network requests or has analytics (store builds). Inkwell data is `chrome.storage.local`, not synced,

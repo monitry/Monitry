@@ -319,7 +319,7 @@ export default function Inkwell() {
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Install</p>
           <h2 className={styles.sectionTitle}>Get Inkwell</h2>
-          <InstallSteps name="Inkwell" storeUrl={INKWELL_STORE_URL} folder="the unzipped folder itself (the one with manifest.json at the top)" />
+          <InstallSteps name="Inkwell" storeUrl={INKWELL_STORE_URL} folder={<>the <code>inkwell</code> folder inside it</>} />
           <p className={styles.muted}>
             Found a problem or missing something? Open an issue on{" "}
             <a href={EXTENSIONS_ISSUES_URL} target="_blank" rel="noreferrer">

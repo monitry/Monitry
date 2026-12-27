@@ -4,17 +4,21 @@ What is being worked on now, what is queued, and why. Update it when a task star
 `PROGRESS.md`, how things work is in `ARCHITECTURE.md`, and the launch checklist (decisions only a person can make) is in
 `LAUNCH.md`. This file is the "what next" for agents.
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-27.
+
+**Done 2026-12-27:** one repo for the suite (`inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`; see
+`ARCHITECTURE.md` "Repository layout"). Next: watch `build-mac.yml` on the pushed branch (first run in the new layout);
+the user merges `claude/bold-davinci-spz652` to `main`.
 
 ## Now: the extensions launch first (2026-12-23)
 
 The user wants the suite out before Christmas: Inkwell and Timecheck (without Onitry) go to the Chrome Web Store first;
 Onitry follows after a Mac test. The ordered to-do list for the user and the marketing plan are at the top of
-`LAUNCH.md` ("Suite launch, December 2026"). Store packages and listing text live in the extensions repo
-(`docs/STORE.md`). Nothing in this repo blocks the extensions launch.
+`LAUNCH.md` ("Suite launch, December 2026"). Store packages and listing text are in
+`docs/extensions/STORE.md` (the extensions joined this repo on 2026-12-27). Nothing in the Onitry app blocks the extensions launch.
 
 Website pages for the extensions (`#/inkwell`, `#/timecheck`) were added 2026-12-26 at the user's request. Left: paste the
-store URLs into `website/src/site.js` once approved, merge the extensions repo's branch to `main` (the ZIP link), then
+store URLs into `website/src/site.js` once approved, merge `claude/bold-davinci-spz652` to `main` here (the ZIP link and the privacy-policy link), then
 deploy (LAUNCH.md step 9). Retake `public/shots/*.webp` after any visible UI change.
 
 ## Needs a person (blocking the Onitry launch, see LAUNCH.md "Still open")

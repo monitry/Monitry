@@ -168,23 +168,25 @@ Works with Timecheck (planner and focus timer, also free).
 
 **Screenshots** (same rules, this order): `build/store/shots/inkwell-1.png` (calculator), `inkwell-2.png` (side panel note
 next to a page), `inkwell-3.png` (drawing on a web page), `inkwell-4.png` (a drawing), `inkwell-5.png` (statistics). **Promo tile**: `build/store/shots/promo-inkwell.png`.
-**Store icon**: `icons/icon-128.png`.
+**Store icon**: `inkwell/icons/icon-128.png`.
 
 ## Privacy policy
 
 Both items need a privacy policy URL in the dashboard (the store asks for one when an item handles user content, and
-notes are user content even when they never leave the computer). The text is `PRIVACY.md` at the repo root. Public URL
-options, simplest first:
+notes are user content even when they never leave the computer). The text is `PRIVACY-EXTENSIONS.md` at the repo root (it was
+`PRIVACY.md` in the old extensions repo). Public URL options, simplest first:
 
-1. `https://github.com/Craig47313/ChromeExtensionTest/blob/main/PRIVACY.md` once this branch is merged to `main` (the
-   repository is public), or the same path on this branch until then.
-2. A page on the suite's website once that is deployed (`/privacy` on the Onitry site in the Monitry repo, which would
-   then need a section for the extensions).
+1. `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` once `claude/bold-davinci-spz652` is merged to
+   `main` (the repository is public), or
+   `https://github.com/monitry/Monitry/blob/claude/bold-davinci-spz652/PRIVACY-EXTENSIONS.md` until then.
+2. The old URL, `https://github.com/Craig47313/ChromeExtensionTest/blob/claude/bold-davinci-spz652/PRIVACY.md`, keeps
+   working as long as that repo and branch exist (the move to Monitry was not pushed there), and shows the same text.
+3. A page on the suite's website once that is deployed (`#/privacy`, which would then need a section for the extensions).
 
 ## Not verified
 
 - That the store accepts both zips as built (it can only be checked by uploading). Both load unpacked in Chromium 1xx
-  without errors and pass the e2e suite (see `docs/PROGRESS.md`, 2026-12-23).
+  without errors and pass the e2e suite (see `docs/extensions/PROGRESS.md`, 2026-12-23).
 - Exact dashboard wording and current review times.
 - Whether the store's automated review flags Timecheck's `externally_connectable: {ids: ["*"]}`. It only lets other
   extensions send messages; everything but an `inkwell:hello` from an unknown ID is ignored (`planner-bg.js`

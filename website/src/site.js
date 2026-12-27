@@ -12,11 +12,12 @@ export const ANTHROPIC_CONSOLE_URL = "https://console.anthropic.com/";
 export const PRODUCT = "Onitry";
 export const LAST_UPDATED = "2026-11-26"; // shown on the privacy and terms pages; update when they change
 
-// The Chrome extensions (Inkwell and Timecheck) live in their own repo. Like REPO_URL, this assumes it is public.
-export const EXTENSIONS_REPO_URL = "https://github.com/Craig47313/ChromeExtensionTest";
+// The Chrome extensions (Inkwell and Timecheck) are in the same repo as the app since 2026-12-27, in its inkwell/ and
+// timecheck/ folders (before that: Craig47313/ChromeExtensionTest).
+export const EXTENSIONS_REPO_URL = "https://github.com/monitry/Monitry";
 export const EXTENSIONS_ISSUES_URL = `${EXTENSIONS_REPO_URL}/issues`;
-// Works once the extension code is merged to that repo's main branch (on 2026-12-26 main still held an old page; the code was on
-// claude/bold-davinci-spz652). Merge before deploying the site.
+// Holds the extensions once branch claude/bold-davinci-spz652 is merged to main (on 2026-12-27 main didn't have them yet).
+// Merge before deploying the site.
 export const EXTENSIONS_ZIP_URL = `${EXTENSIONS_REPO_URL}/archive/refs/heads/main.zip`;
 // Chrome Web Store pages. Empty until the store approves each item; the pages then show a "coming soon" note instead of
 // a button. Paste the listing URL (https://chromewebstore.google.com/detail/...) here once it exists.

@@ -1,74 +1,44 @@
-# Onitry
+# Onitry suite
 
-Two AI-powered focus-monitoring products, one codebase, one site
-(`website/`), built on shared `core/` logic:
+Everything for Onitry and its two browser extensions, one folder each:
 
-- **Full Focus** — watches your own screen (`gui.py`/`menubar.py`/`cli.py`).
-  Interrupts you with popups when you drift off task.
-- **ClassWatch** — points a camera at a room instead (`room_cli.py`). A
-  passive observer with no popups — finds every laptop/monitor in view and
-  builds a per-screen activity log.
+| Folder | What it is | Start here |
+| --- | --- | --- |
+| [`inkwell/`](inkwell/) | **Inkwell**, a Chrome extension: notes, drawing and a graphing calculator in the side panel | [`inkwell/README.md`](inkwell/README.md) |
+| [`timecheck/`](timecheck/) | **Timecheck**, a Chrome extension: a day planner with focus blocks and a distraction gate | [`timecheck/README.md`](timecheck/README.md) |
+| [`onitry/`](onitry/) | **Onitry** (Full Focus), the Mac app that watches your screen and nudges you back on task. Free, with your own Anthropic API key | [`onitry/README.md`](onitry/README.md) |
+| [`classwatch/`](classwatch/) | **ClassWatch**, Onitry's camera-based room monitor (experimental) | [`classwatch/README.md`](classwatch/README.md) |
+| [`website/`](website/) | The Onitry website (Vite + React) | `cd website && npm ci && npm run dev` |
 
-This README mostly covers **Full Focus**, the app with most of the setup steps. ClassWatch's setup/usage is documented
-on the ClassWatch section of `website/` and in `room_cli.py`'s own `--help`.
+Shared and supporting folders:
 
-## Free, bring your own key
+- `shared/`: the single source for files both extensions use. Edit here, then `sh scripts/sync-shared.sh` copies them
+  into `inkwell/lib/` and `timecheck/lib/` (Chrome can't load files from outside an extension's folder).
+- `tests/`: the extensions' tests (`tests/*.test.js`, and `tests/e2e/` in real Chromium). The Python tests are in
+  `onitry/tests/` and `classwatch/tests/`.
+- `scripts/`: `build-store.js` (Chrome Web Store zips), `store-shots.js` (store screenshots), `sync-shared.sh`,
+  `dev_env.sh` (a Python venv and the website's packages), `build-elements.py` (Inkwell's periodic-table data).
+- `docs/`: notes for developers and agents: `docs/` for Onitry, the website and the launch, `docs/extensions/` for
+  Inkwell and Timecheck.
+- `archive/periodic-table/`: an old periodic-table page from before Inkwell. Not used.
+- [`PRIVACY-EXTENSIONS.md`](PRIVACY-EXTENSIONS.md): the privacy policy for Inkwell and Timecheck.
 
-Onitry is free. You bring your own Anthropic API key (saved in the macOS Keychain, or set `ANTHROPIC_API_KEY`).
-There is no license, subscription or account, and Onitry never contacts an Onitry server: only Anthropic is called,
-using your key. Set a monthly spending limit in the Anthropic console.
+## Install the extensions (developer mode)
 
-`config.EDITION` (env var `ONITRY_EDITION`) picks the mode:
+1. Download this repo (Code → Download ZIP, then unzip) or clone it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. **Load unpacked** → pick the `inkwell` folder. Do it again for the `timecheck` folder if you want Timecheck.
 
-| Edition | Model | Key | Status |
-| --- | --- | --- | --- |
-| `free` (default) | Haiku 4.5 | your own | the product |
-| `dev` | any | your own | everything unlocked, for development and testing |
-| `byok`, `managed` | n/a | n/a | legacy paid designs, not offered; ignored unless `ONITRY_ENABLE_LEGACY_EDITIONS=1` (see `server/README.md`) |
+Pick the extension's own folder, not the repo folder: the repo folder has no manifest.
 
-```bash
-python gui.py
-```
-
-## Entry points
-
-```bash
-conda run -n opencv-env python menubar.py     # menu bar app (spawns gui.py)
-conda run -n opencv-env python gui.py         # tkinter GUI standalone
-conda run -n opencv-env python cli.py "task"  # terminal only, no GUI
-```
-
-ClassWatch's entry point (`room_cli.py`) needs the heavier
-`requirements-room.txt` (pulls in `ultralytics`/torch for screen detection).
-
-## Project layout
-
-- `gui.py` / `menubar.py` / `cli.py` — **Full Focus**, the personal desktop
-  app (watches your own screen via `mss`), in its three flavors
-- `room_cli.py` + `room/` — **ClassWatch**, the camera-based room monitor:
-  finds every laptop/monitor in a camera's view, tracks each one's identity
-  across photos, and builds a per-screen activity log. Passive observer — no
-  popups/TTS, unlike Full Focus.
-- `core/` — logic shared across entry points: adaptive check interval,
-  session-log I/O, persisted settings; `auth.py`/`license.py` are legacy and unused by the free edition
-- `ai/client.py` — talks to Claude directly with your key
-- `capture/screen.py` — `mss`-based screenshot capture for Full Focus
-- `alerts/notifier.py` — macOS notification/TTS
-- `server/` — LEGACY, not used by the free edition: the FastAPI backend of the old paid `managed`/`byok` designs
-  (Stripe, Google sign-in, usage caps). Never deployed; see `server/README.md`.
-- `website/` — Vite + React marketing site for Onitry, covering both products
-- `tests/` — stdlib `unittest`, no real network/API calls (everything mocked)
-
-## Development
+## Check your work
 
 ```bash
-pip install -r requirements.txt          # base app (Full Focus)
-pip install -r requirements-room.txt     # + ClassWatch (adds ultralytics/torch)
-pip install -r requirements-dev.txt      # + ruff/pytest for local dev
-
-python -m unittest discover -s tests
-ruff check .
+node --test tests/*.test.js timecheck/tests/planner.test.js   # extension unit tests
+node tests/e2e/run.js                                         # both extensions in Chromium (needs Playwright)
+sh scripts/dev_env.sh                                         # once: .venv with the Python deps, website packages
+(cd onitry && ../.venv/bin/python -m unittest discover -s tests)
+(cd classwatch && ../.venv/bin/python -m unittest discover -s tests)
+.venv/bin/ruff check .
+cd website && npx vite build --outDir /tmp/site-check --emptyOutDir
 ```
-
-macOS only (relies on `osascript`/`say` for alerts, and `mss` for
-screen capture in the personal-app editions).

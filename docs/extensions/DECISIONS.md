@@ -2,6 +2,36 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## One repo for the suite, one folder per product (2026-12-27)
+
+- **Decision:** everything lives in `monitry/Monitry`: `inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`,
+  plus `shared/`, `tests/` (extension JS tests), `scripts/`, `docs/` (Onitry, website, launch) and `docs/extensions/`.
+  The user asked for it: "restructure the gh so that all is under one gh with onitry, calsswatch, timecheck, inkwell, etc
+  are in there own folders since I am having issues with timecheck just being a folder inside of inkwell as there are
+  multiple manifests".
+- **Why Monitry and not the extensions repo:** it is named for the suite, already holds the website, the app and
+  ClassWatch, and both repos are public. The extensions repo's name ("ChromeExtensionTest") was a test name.
+- **How:** in a local clone of the extensions repo, one commit moved Inkwell into `inkwell/`, docs into
+  `docs/extensions/`, `Test Real App/` into `archive/periodic-table/`, `PRIVACY.md` to `PRIVACY-EXTENSIONS.md` (commit
+  09ca888); in Monitry one commit moved the Python into `onitry/` and `classwatch/` (9eeb28a); then `git merge
+  --allow-unrelated-histories` (f9e06ee) with no overlapping paths, so both histories are kept and `git log --follow` works.
+  The move commit was **not** pushed to `Craig47313/ChromeExtensionTest`: its branch still has the old layout, so links to
+  it (the privacy policy on the branch) keep working until the user archives it.
+- **ClassWatch in its own folder although it shares Onitry's code:** it imports `config`, `core`, `ai`. Its `room`
+  package puts `../onitry` on `sys.path` (`classwatch/room/__init__.py`). Rejected: making Onitry an installable package
+  (`pip install -e onitry`): more setup for every user and CI, for two folders; keeping ClassWatch inside `onitry/`: the
+  user listed it as its own folder.
+- **The data folder stays at the repo root** (`core/paths.REPO_ROOT`), so a developer's existing `data/` (settings, logs,
+  pairing code) is still found and Onitry and ClassWatch keep sharing it. Rejected: `onitry/data/`, which would have
+  silently started everyone with empty settings.
+- **Extension tests stay at `tests/`** (root), Python tests went into `onitry/tests/` and `classwatch/tests/`, so the
+  extension commands (`node --test tests/*.test.js timecheck/tests/planner.test.js`, `node tests/e2e/run.js`) are unchanged.
+- **Licence:** the old repo's MIT `LICENSE` was copied into `inkwell/` and `timecheck/` rather than put at the root,
+  where GitHub would show the whole repo (Onitry, ClassWatch with AGPL `ultralytics`) as MIT. Choosing a licence for
+  the rest is the user's call.
+- **Not changed:** Inkwell 1.89.0's guide still links issues to `Craig47313/ChromeExtensionTest/issues`; changing shipped
+  text would change the store zip the user is uploading now. Change it in the next Inkwell version.
+
 ## Timecheck without Onitry: one source and an edition flag, switched by the store build (2026-12-23)
 
 - Chosen: `timecheck/lib/edition.js` sets `TC_EDITION`; the source says `{ onitry: true }` and `scripts/build-store.js`

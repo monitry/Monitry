@@ -1,25 +1,37 @@
 # Architecture (current truth)
 
-Keep this file in step with the code. See `CLAUDE.md` for the rule. Last full review: 2026-11-26.
+Keep this file in step with the code. See the repo's `CLAUDE.md` for the rule. Last full review: 2026-11-26.
 
 ## What is in the repo
 
-Two separate Chrome MV3 extensions plus shared code:
+Since 2026-12-27 the extensions live in `monitry/Monitry` (one repo for the suite), merged in with their history from
+`Craig47313/ChromeExtensionTest`. Two separate Chrome MV3 extensions plus shared code:
 
 | Path | What it is |
 | --- | --- |
-| repo root (`manifest.json`, version 1.89.0) | **Inkwell**: notes, drawing, stickies, graphing calculator, periodic table |
+| `inkwell/` (`manifest.json`, version 1.89.0) | **Inkwell**: notes, drawing, stickies, graphing calculator, periodic table |
 | `timecheck/` (`manifest.json`, version 0.9.0) | **Timecheck**: planner with a queue of focus blocks, distraction gate, breaks, activities, journal |
-| `shared/` | Source of files both extensions use. Copied into `lib/` and `timecheck/lib/` by `scripts/sync-shared.sh` |
+| `shared/` | Source of files both extensions use. Copied into `inkwell/lib/` and `timecheck/lib/` by `scripts/sync-shared.sh` |
 | `scripts/build-store.js`, `scripts/store-shots.js` | Chrome Web Store packages and images, into `build/store/` (git-ignored). See "Store builds" |
-| `PRIVACY.md` | The privacy policy both store listings link to (end-user text). `docs/STORE.md` has the listing text |
-| `tests/`, `timecheck/tests/` | Unit tests (`node --test`) and, in `tests/e2e/`, Playwright browser tests |
-| `Test Real App/` | Old standalone periodic-table page from before Inkwell. Not loaded by either extension. Leave alone |
+| `PRIVACY-EXTENSIONS.md` | The privacy policy both store listings link to (end-user text). `docs/extensions/STORE.md` has the listing text |
+| `tests/`, `timecheck/tests/` | Unit tests (`node --test`) and, in `tests/e2e/`, Playwright browser tests. Run from the repo root |
+| `archive/periodic-table/` | Old standalone periodic-table page from before Inkwell (was `Test Real App/`). Not loaded by either extension |
+| `inkwell/LICENSE`, `timecheck/LICENSE` | MIT (the old repo's root `LICENSE`, copied into each extension so it covers what it covered before; the repo root has no licence, as Onitry has none yet) |
 
-The Onitry desktop app (separate repo `monitry/Monitry`) talks to Timecheck over a local HTTP bridge. Timecheck never
+**Paths in this file:** a bare path (`app.js`, `calc.js`, `lib/…`, `content/…`, `guide.html`, `manifest.json`) is
+Inkwell's, in `inkwell/`; `timecheck/…`, `shared/…`, `scripts/…`, `tests/…` are from the repo root. `PROGRESS.md` entries
+before 2026-12-27 use the old layout (Inkwell at the repo root).
+
+**One manifest per extension folder** (the reason for the move, at the user's request: Timecheck "just being a folder
+inside of inkwell" meant two manifests in one tree). Load unpacked picks `inkwell/` or `timecheck/`; the repo root has
+no manifest. Inkwell has no `key`, so Chrome derives its unpacked ID from the folder's absolute path: loading
+`inkwell/` from a new place gives a new, empty Inkwell (back up notes with ⋯ → Back up all notes, restore in the new
+one). Timecheck's ID is fixed by its `key` wherever it is loaded from.
+
+The Onitry desktop app (`onitry/` in the same repo) talks to Timecheck over a local HTTP bridge. Timecheck never
 holds an API key.
 
-## Inkwell (root)
+## Inkwell (`inkwell/`)
 
 - `background.js`: service worker. Side panel, context menus, commands, screenshots, and the handlers for messages from
   Timecheck (see "Link between the extensions"). Loads `lib/store.js` via `importScripts`.
@@ -1799,11 +1811,11 @@ pages come from `parseAllow` (YouTube video/playlist URLs normalised; other page
   (whitespace-squashed substring) and answers `{ok, skipped: true}`. Idempotent, but a multi-line reflection edited in Inkwell may no longer match and
   would be added again. The text of old per-activity Inkwell notes is not copied (their reflections are the same ones stored on the activity).
 - Timecheck ↔ Onitry desktop app: `lib/onitry.js` (`OnitryBridge`) calls `http://127.0.0.1:47323` with header
-  `X-Onitry-Token` (pairing code). See the `monitry/Monitry` repo's `BRIDGE.md`.
+  `X-Onitry-Token` (pairing code). See `onitry/BRIDGE.md`.
 
 ## Shared code
 
-`shared/` → `lib/` and `timecheck/lib/` (`icons.js`, `palettes.js`, `stepper.js`, `menu.js`, `controls.css`, `dates.js`,
+`shared/` → `inkwell/lib/` and `timecheck/lib/` (`icons.js`, `palettes.js`, `stepper.js`, `menu.js`, `controls.css`, `dates.js`,
 `docs.css`). `docs.css` (moved from `timecheck/docs.css` 2026-12-23) styles both guide pages on top of the page's own tokens and
 buttons; `body.docs-body` is `height: auto` so the sticky header stays for the whole page (with `height: 100%` the body's
 overflow went to the viewport and the header scrolled away after one screen, in both guides).
@@ -1813,10 +1825,10 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
 
 `node scripts/build-store.js [--timecheck-id <id>] [--out <dir>]` writes `build/store/{inkwell,timecheck}/` and
 `inkwell-<version>.zip`, `timecheck-<version>.zip` (`zip -qrX`). The source is never changed.
-- Inkwell: only `INKWELL_FILES` (manifest, app.*, calc.js, background.js, guide.*, LICENSE, content/, icons/, lib/). With
+- Inkwell: only `INKWELL_FILES` from `inkwell/` (manifest, app.*, calc.js, background.js, guide.*, LICENSE, content/, icons/, lib/). With
   `--timecheck-id`, the `'dadagbofodnllhcohbhmjkdolklihcgn'` literal in `app.js` and `background.js` and the manifest's
   `externally_connectable.ids` become that ID. Fails if the manifest has a `key`.
-- Timecheck: everything in `timecheck/` except `tests/` and `README.md`; `lib/edition.js` replaced (`{ onitry: false, store:
+- Timecheck: everything in `timecheck/` except `tests/` and `README.md` (so since 2026-12-27 it includes `LICENSE`); `lib/edition.js` replaced (`{ onitry: false, store:
   true }`); manifest without `key`, without `nativeMessaging`, without `127.0.0.1`/`localhost` host permissions, and with a
   description without Onitry (checked ≤ 132 characters). Its ID on the store will differ from the development one.
 - `checkRefs` fails the build if a page's `src`/`href`, an `importScripts`, or a manifest path names a missing file.
@@ -1842,7 +1854,7 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
 ## Testing
 
 - Unit: `node --test tests/*.test.js timecheck/tests/planner.test.js` (math engine, contour, crop, drawing ops, shared drift, periodic
-  table data, planner logic, palette contrast, a seeded fuzz of the calculator in `tests/fuzz.test.js` and of the Timecheck parsers in `tests/fuzz-planner.test.js`). 241 tests at last run (2026-12-23), including `tests/build-store.test.js` and `tests/guide.test.js`.
+  table data, planner logic, palette contrast, a seeded fuzz of the calculator in `tests/fuzz.test.js` and of the Timecheck parsers in `tests/fuzz-planner.test.js`). 241 tests at last run (2026-12-27, after the move into `inkwell/`), including `tests/build-store.test.js` and `tests/guide.test.js`.
 - E2E: `node tests/e2e/run.js [filter ...]` (any number of name filters; the summary lists the files it ran. Until 2026-12-06 only the first
   filter was read, so a multi-filter run silently ran just one file). `tests/e2e/lib.js` finds Playwright (`PLAYWRIGHT_PATH`, `playwright`, or
   `/opt/node22/lib/node_modules/playwright`) and Chromium (`CHROME` or `/opt/pw-browsers`), launches with both extensions

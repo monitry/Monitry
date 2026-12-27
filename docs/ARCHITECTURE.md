@@ -6,6 +6,29 @@ Product: **Onitry**, a macOS app that watches your screen with Claude and interr
 brings an Anthropic API key. Two products share the code: **Full Focus** (screen) and **ClassWatch** (camera, experimental).
 GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (contains `main` merged in; no PR opened).
 
+## Repository layout (since 2026-12-27: one repo for the suite)
+
+| Folder | What | Agent docs |
+| --- | --- | --- |
+| `onitry/` | The Python app (Full Focus): `gui.py`, `cli.py`, `menubar.py`, `onitry_app.py`, `config.py`, `core/`, `ai/`, `capture/`, `alerts/`, `native_host/`, `packaging/`, `server/` (legacy), `tests/`, `requirements*.txt`, `BRIDGE.md`, `README.md` | this folder |
+| `classwatch/` | ClassWatch: `room_cli.py`, `room/`, `tests/`, `requirements-room.txt` (includes `../onitry/requirements.txt`) | this folder |
+| `website/` | the site | this folder |
+| `inkwell/`, `timecheck/`, `shared/`, `tests/` (JS), `scripts/*.js`, `scripts/sync-shared.sh`, `archive/` | the Chrome extensions, merged in with their history from `Craig47313/ChromeExtensionTest` | `docs/extensions/` |
+| root | `README.md` (suite index), `CLAUDE.md`, `pyproject.toml` (ruff for both Python folders: `src = ["onitry", "classwatch"]`), `PRIVACY-EXTENSIONS.md`, `scripts/dev_env.sh`, `.github/workflows/`, `data/` (git-ignored) | |
+
+**Paths in this file:** a bare path (`gui.py`, `core/…`, `ai/…`, `packaging/…`, `native_host/…`, `server/…`, `tests/…`) is in
+`onitry/`; `room/…` and `room_cli.py` are in `classwatch/`. Entries in `PROGRESS.md` before 2026-12-27 use the old layout
+(everything Python at the repo root).
+
+- **Imports:** both Python folders keep top-level imports (`import config`, `from core import …`). Run Onitry from `onitry/`
+  (cwd on `sys.path`). ClassWatch imports Onitry's `config`, `core`, `ai`: `classwatch/room/__init__.py` inserts `../onitry`
+  into `sys.path`, so anything that needs `config` imports `room` first (`room_cli.py` and `tests/test_room_analyzer.py`,
+  `test_room_thinking.py` do, with `# isort: split` so ruff doesn't reorder them).
+- **Data folder:** from a checkout both write to the repo root's `data/` (`core/paths.REPO_ROOT`, three levels up from
+  `onitry/core/paths.py`), as before the move, so existing settings and the pairing code stay put. The native host
+  (`native_host/host.py`, `install.py`) uses `DATA = <repo>/data` for its log and launcher; a launcher installed before the
+  move points at the old `native_host/host.py` path, so run `python native_host/install.py` again (in `onitry/`).
+
 ## Entry points
 
 | File | What |
@@ -14,7 +37,7 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 | `gui.py` | Full Focus window (tkinter). `FullFocusApp`, `main()`. Also the bridge controller (`_BrowserBridgeController`) |
 | `menubar.py` | Optional menu bar app (rumps). Spawns `gui.py` with `subprocess` using `sys.executable`. Not in the packaged app |
 | `cli.py` | Terminal version. Key from the Keychain, else `ANTHROPIC_API_KEY` (`core/apikey.py`). Uses `config.MODEL` (Haiku by default). Each check goes through `core/check.perform_check` like the window (same cost and limit decision); it stops at the same `session_cost_cap` (read from `settings.json`; failed checks count). A failing notification or log write prints `Error after the check` and the session goes on; `DailyLimitReached` (legacy) stops it |
-| `room_cli.py` + `room/` | ClassWatch. Needs `requirements-room.txt` (ultralytics, torch) and a camera |
+| `classwatch/room_cli.py` + `classwatch/room/` | ClassWatch. Needs `classwatch/requirements-room.txt` (ultralytics, torch) and a camera |
 
 ## Configuration and files
 
@@ -37,7 +60,8 @@ GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (conta
 - `core/apikey.py`: `resolve()` = Keychain item (service `onitry`, account `anthropic_api_key`) else `ANTHROPIC_API_KEY`; used by the
   terminal tools (the window has its own row but the same Keychain item).
 - `core/paths.py`: **data folder rule.** `ONITRY_DATA_DIR` if set; else `~/Library/Application Support/Onitry` when
-  `sys.frozen` (packaged app); else `<repo>/data`. `room/session.py` uses `<data>/room`.
+  `sys.frozen` (packaged app); else `<repo>/data` (callers pass `paths.REPO_ROOT`, the repo root, not `onitry/`).
+  `room/session.py` uses `<data>/room`.
 - Files in the data folder (plain text, unencrypted): `context.txt` (activity lines, overwritten per session), `status.json`,
   `settings.json` (settings and last 8 task titles), `bridge_token`, `native_launch.log`, `room/*`. API key: macOS Keychain,
   service `onitry`, account `anthropic_api_key` (via `keyring`). **No screenshot is ever written to disk.**
@@ -81,7 +105,7 @@ is the start check and makes no network call. `import config` must not import `c
 Stdlib HTTP server on `127.0.0.1:47323`, started whenever the GUI opens (`gui.py _start_bridge`). Header `X-Onitry-Token` carries a
 pairing code (`data/bridge_token`, shown in Configure). Only `chrome-extension://` origins get CORS preflights; other
 `Origin`/`Host` values are rejected. Endpoints: `/v1/ping`, `status`, `task`, `stop`, `pause` (0-240 min), `resume`,
-`review` (weekly review via `ai/review.py`, uses the user's key). The Timecheck extension (repo `Craig47313/ChromeExtensionTest`)
+`review` (weekly review via `ai/review.py`, uses the user's key). The Timecheck extension (`timecheck/` in this repo)
 is the client. `native_host/` (`host.py`, `install.py`): Chrome native-messaging host `com.onitry.host` so the extension can
 launch Onitry; `launch_gui` opens `/Applications/Onitry.app` (or `~/Applications`) with `open` if installed, else runs
 `gui.py`. Locked to Timecheck's fixed extension ID `dadagbofodnllhcohbhmjkdolklihcgn`.
@@ -105,13 +129,14 @@ PyInstaller (`packaging/onitry.spec`), windowed, `Onitry.app`, bundle id `app.on
 `packaging/build_mac.sh`: icon, build, ad-hoc `codesign --sign -`, `Onitry --selftest`, `.dmg` with an Applications link. The workflow then runs
 `Onitry --selftest-gui` (builds the real window and the permission dialog in a screen session, prints the permission state, exits) with a 40 s
 hang guard, and opens the app for 8 s.
-Workflow: matrix `macos-latest` (Apple Silicon) and `macos-15-intel`; runs on pushes to `claude/**`/`main` that touch
-packaging, `onitry_app.py`, `requirements.txt`, or the workflow; tags `v*` also create a GitHub Release with the `.dmg`s;
+Workflow: matrix `macos-latest` (Apple Silicon) and `macos-15-intel`; every `run` step has `working-directory: onitry`
+(so `dist/` is `onitry/dist/`; the upload step names `onitry/dist/…` because actions paths are workspace-relative); runs on
+pushes to `claude/**`/`main` that touch `onitry/packaging/**`, `onitry/onitry_app.py`, `onitry/requirements.txt`, or the workflow; tags `v*` also create a GitHub Release with the `.dmg`s;
 always uploads an artifact. **Not notarized**: macOS asks for approval on first open (Control-click, Open; macOS 15+: Settings,
 Privacy & Security, Open Anyway). Notarization needs an Apple Developer account (not set up).
 `ci.yml` (tests on macOS) runs on pushes to `main` and pull requests.
 `linux-tests.yml` (new 2026-12-06): on every push to `claude/**`/`main` and on pull requests, on `ubuntu-latest`: `scripts/dev_env.sh --py` then
-`unittest` and `ruff`; `scripts/dev_env.sh --site` then `node --test website/tests/*.test.js`, a site build and `website/tests/a11y.mjs` (axe-core on every route at 360 and 1280 px, plus the open phone menu;
+`unittest` in `onitry/` and in `classwatch/`, and `ruff check .` at the root; `scripts/dev_env.sh --site` then `node --test website/tests/*.test.js`, a site build and `website/tests/a11y.mjs` (axe-core on every route at 360 and 1280 px, plus the open phone menu;
 needs `npm i --no-save playwright axe-core`). Cheap and fast; the Mac jobs stay for what
 only a Mac can check.
 
@@ -130,7 +155,7 @@ rules: `docs/WEBSITE_BRIEF.md`.
 `src/components/ExtensionInstall.jsx` (`StoreButton`: an "Add to Chrome" link when the store URL is set, else a
 "Coming to the Chrome Web Store" badge; `InstallSteps`: store link or load-unpacked steps from `EXTENSIONS_ZIP_URL`).
 Home has an "extensions" section with a card for each. Screenshots are `public/shots/{inkwell,timecheck}-N.webp`
-(1280×800, quality 82, 15–53 KB; numbered like the store shots, 1–5 each), converted with PIL from `node scripts/store-shots.js` in the extensions repo; `<img>`
+(1280×800, quality 82, 15–53 KB; numbered like the store shots, 1–5 each), converted with PIL from `node scripts/store-shots.js` (output `build/store/shots/`); `<img>`
 tags give `width`/`height` and `loading="lazy"` below the fold, and paths are relative (`shots/…`) because of `base: "./"`.
 **Cost estimator** (Docs, "What it costs"): `src/components/CostEstimator.jsx` over `src/costModel.js`, a seeded simulation of the real
 check interval (`core/interval.py`: base 10 s, +10 s per check, cap 120 s, wait = base x U(0.4, 1.6) floored at 10 s, off-task snaps to 10 s;
@@ -153,8 +178,11 @@ macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignor
 - **Set up first:** `sh scripts/dev_env.sh` (about 15 s) creates `.venv` (without macOS-only `rumps`, with
   `opencv-python-headless`) and runs `npm ci` in `website/`. Containers start empty every time, so expect to run it.
   `--py` / `--site` do half. Verified on Python 3.13 on Linux.
-- `.venv/bin/python -m unittest discover -s tests` (243 at last run). Bare system Python lacks the dependencies.
-- `ruff check .` must pass (CI lints).
+- `(cd onitry && ../.venv/bin/python -m unittest discover -s tests)` (252 at last run, 2026-12-27) and
+  `(cd classwatch && ../.venv/bin/python -m unittest discover -s tests)` (52). Bare system Python lacks the dependencies.
+  The `.venv` is at the repo root.
+- `.venv/bin/ruff check .` at the repo root must pass (CI lints); it covers `onitry/`, `classwatch/` and `scripts/*.py`.
+- The extension tests (`node --test tests/*.test.js …`, `tests/e2e/`) are described in `docs/extensions/ARCHITECTURE.md`.
 - Cannot be tested on Linux: the GUI (no tkinter), macOS permissions, the packaged app's behaviour (CI covers build, selftest
   and "stays running for 8 s"), a real monitoring session (needs a real key and screen).
 

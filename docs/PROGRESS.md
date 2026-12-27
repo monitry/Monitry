@@ -5,6 +5,43 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: one repo for the suite: inkwell/, timecheck/, onitry/, classwatch/
+
+- **What and why:** the user asked to put everything in one GitHub repo with a folder per product, because Timecheck sat
+  inside Inkwell's folder (two manifests in one tree). Now: `onitry/` (the Python app: `gui.py`, `cli.py`, `menubar.py`,
+  `onitry_app.py`, `config.py`, `core/`, `ai/`, `capture/`, `alerts/`, `native_host/`, `packaging/`, `server/`, `tests/`,
+  `requirements*.txt`, `BRIDGE.md`, the old root `README.md`), `classwatch/` (`room_cli.py`, `room/`, `tests/test_room_*.py`,
+  `requirements-room.txt`, a new `README.md`), and the extensions merged in with their history from
+  `Craig47313/ChromeExtensionTest` (see `docs/extensions/PROGRESS.md`). Root: new suite `README.md`, merged `CLAUDE.md`,
+  `pyproject.toml` (ruff `src = ["onitry", "classwatch"]`, pytest `testpaths`), `PRIVACY-EXTENSIONS.md`. Commits: 9eeb28a (Python
+  move), f9e06ee (merge), then the fix-up commit with docs. `homepage/home.html` (an empty "Document" template) removed.
+- **Code changes needed by the move:** `core/paths.REPO_ROOT`; `config.DATA_DIR`, `onitry_app.py` selftest and
+  `room/session.ROOM_DATA_DIR` pass it, so `data/` stays at the repo root. `native_host/host.py`/`install.py` use
+  `DATA = <repo>/data`. `classwatch/room/__init__.py` puts `../onitry` on `sys.path`; `room_cli.py` imports `room` first
+  (`# isort: split`). `classwatch/requirements-room.txt` now says `-r ../onitry/requirements.txt`. Tests split: the room
+  half of `test_client_thinking.py` is `classwatch/tests/test_room_thinking.py`, the `room_cli --help` test is
+  `classwatch/tests/test_room_cli.py`.
+- **CI:** `build-mac.yml` runs every step in `onitry/` (paths filter `onitry/packaging/**` etc., artifact
+  `onitry/dist/…`); `ci.yml` and `linux-tests.yml` run unittest in both folders; `scripts/dev_env.sh` reads
+  `onitry/requirements.txt` and `onitry/server/requirements.txt`. New `.github/workflows/extensions.yml` (the old repo's
+  `test.yml`: extension unit tests and the e2e suite).
+- **Website:** `EXTENSIONS_REPO_URL` = `REPO_URL` (`monitry/Monitry`); install steps say "the `inkwell` folder inside it";
+  the source setup in `#/docs` clones then `cd Monitry/onitry`, ClassWatch runs from `classwatch/`, uninstall does `cd ../..`.
+  Fixed an old false claim on `#/classwatch`: it said ClassWatch ignores the Keychain key; `room_cli.check_api_key` uses
+  `apikey.resolve()` (Keychain, then `ANTHROPIC_API_KEY`), as `WEBSITE_BRIEF.md` already said.
+- **Verified (Linux container):** `(cd onitry && ../.venv/bin/python -m unittest discover -s tests)` 252 OK and
+  `(cd classwatch && …)` 52 OK: 304, the same count as before the move; `test_room_cli` runs (not skipped); `config.DATA_DIR`
+  and `ROOM_DATA_DIR` print `<repo>/data` and `<repo>/data/room`; `.venv/bin/ruff check .` clean; extension unit tests 241
+  pass at the root; `node scripts/build-store.js` → Inkwell build byte-identical to the one from the old repo (`diff -r`),
+  Timecheck identical plus `LICENSE`; site build OK, `website/tests` 8 pass, `a11y.mjs` clean on 10 routes, the link script
+  14 internal links and 5 images on each extension page.
+- **Not verified:** the Mac build in the new layout (`build-mac.yml` runs on the push; check it), the GUI, the native host
+  on a real Mac (a launcher installed before the move points at the old `native_host/host.py`: rerun
+  `python native_host/install.py` in `onitry/`).
+- **Left for the user:** merge `claude/bold-davinci-spz652` to `main` (pull request), then archive
+  `Craig47313/ChromeExtensionTest` if wanted (only after Inkwell's next version: 1.89.0's guide links issues there).
+  Reload the extensions from `inkwell/` and `timecheck/`; Inkwell gets a new ID from the new folder, so back up notes first.
+
 ## 2026-12-27: website screenshots follow the new store set
 
 - `website/public/shots/` now has `inkwell-1…5.webp` and `timecheck-1…5.webp`, converted from the extensions repo's new

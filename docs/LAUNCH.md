@@ -4,8 +4,9 @@
 
 The user's direction (2026-12-23): launch before Christmas; Inkwell and Timecheck go to the Chrome Web Store now, Timecheck
 **without** Onitry; Onitry (this repo) follows once the user has tested it on a Mac. Everything stays free. Store packages,
-listing text, permission reasons and the privacy policy are ready in the extensions repo (`craig47313/ChromeExtensionTest`,
-branch `claude/bold-davinci-spz652`): `docs/STORE.md`, `PRIVACY.md`, `scripts/build-store.js`, `scripts/store-shots.js`.
+listing text, permission reasons and the privacy policy are ready on branch `claude/bold-davinci-spz652`, in this repo since
+2026-12-27 (before that in `craig47313/ChromeExtensionTest`): `docs/extensions/STORE.md`, `PRIVACY-EXTENSIONS.md`,
+`scripts/build-store.js`, `scripts/store-shots.js`.
 
 ### What the user has to do, in order
 
@@ -14,14 +15,14 @@ Money: **US$5 once** for the extensions. Everything else on the list is optional
 | # | Step | Cost | Time | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | Chrome Web Store developer account (chrome.google.com/webstore/devconsole) | $5 once | 15 min | Google account with 2-step verification; verify a contact email; pick a publisher name (e.g. "Onitry"). Answer **non-trader** if this is a free hobby/student project (a trader's address and phone are shown publicly). The developer agreement requires legal age: if under 18, a parent or guardian may need to own the account. Check before paying. |
-| 2 | Privacy policy URL | free | 5 min | Merge the extensions branch to `main` (needs a pull request) and use the GitHub link to `PRIVACY.md`, or link `PRIVACY.md` on the branch for now. |
+| 2 | Privacy policy URL | free | 5 min | Since 2026-12-27 the policy is `PRIVACY-EXTENSIONS.md` in this repo: `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` after `claude/bold-davinci-spz652` is merged to `main` (needs a pull request), or the same file on the branch for now. An old link to `PRIVACY.md` in `Craig47313/ChromeExtensionTest` still works. |
 | 3 | Upload **Timecheck** first | — | 30 min | `node scripts/build-store.js`; new item; upload `build/store/timecheck-0.9.0.zip`; paste the listing from `docs/STORE.md`; screenshots from `build/store/shots/`; Privacy tab: single purpose, one reason per permission, no remote code, no data collected; submit. Copy the item ID the dashboard shows. |
 | 4 | Upload **Inkwell** | — | 30 min | `node scripts/build-store.js --timecheck-id <Timecheck's ID>`; new item; upload `build/store/inkwell-1.89.0.zip`; listing from `docs/STORE.md`; submit. |
 | 5 | Wait for review | — | usually 1–3 days, can be longer | Not guaranteed before 25 December: submitting on the 23rd is the best that can be done. A rejection email names the reason (usually a permission justification): fix the text and resubmit. Choose Unlisted at first if you want to try the store versions yourself before telling anyone. |
 | 6 | Install both from the store on your own Chrome, connect them (Timecheck asks), run one focus block, make one calculator note | — | 15 min | The only test on real Chrome with the store IDs. |
 | 7 | Domain (optional now) | about $10–15/year for a .com | 15 min | Porkbun is already the plan for hosting. A domain gives a real privacy-policy URL, a support page and an email address. Not needed for the store listing. |
 | 8 | Role email (optional) | usually free forwarding with the domain | 10 min | e.g. hello@<domain>, forwarded to your inbox, so the store's contact email isn't your personal one. |
-| 9 | Website (later) | Porkbun static hosting or GitHub Pages (free) | 10 min | Since 2026-12-26 the site has `#/inkwell` and `#/timecheck` pages. Before deploying: paste the two store listing URLs into `INKWELL_STORE_URL` / `TIMECHECK_STORE_URL` in `website/src/site.js` (empty shows "Coming to the Chrome Web Store"), and merge the extensions branch to that repo's `main`, because the pages' download link is `main.zip`. Then the store listings can point at the pages. |
+| 9 | Website (later) | Porkbun static hosting or GitHub Pages (free) | 10 min | Since 2026-12-26 the site has `#/inkwell` and `#/timecheck` pages. Before deploying: paste the two store listing URLs into `INKWELL_STORE_URL` / `TIMECHECK_STORE_URL` in `website/src/site.js` (empty shows "Coming to the Chrome Web Store"), and merge `claude/bold-davinci-spz652` to `main` here, because the pages' download link is this repo's `main.zip` (users then load its `inkwell/` and `timecheck/` folders). Then the store listings can point at the pages. |
 | 10 | Onitry (later) | Apple Developer $99/year only if you want the app notarized | | Test on a Mac first (section 4 below); then a Timecheck build with Onitry on. |
 
 **Payments:** none needed. Nothing is sold, and the hard constraint is no prices, plans or accounts. If you ever want
