@@ -12,7 +12,7 @@ Since 2026-12-27 the extensions live in `monitry/Monitry` (one repo for the suit
 | `inkwell/` (`manifest.json`, version 1.89.0) | **Inkwell**: notes, drawing, stickies, graphing calculator, periodic table |
 | `timecheck/` (`manifest.json`, version 0.9.0) | **Timecheck**: planner with a queue of focus blocks, distraction gate, breaks, activities, journal |
 | `shared/` | Source of files both extensions use. Copied into `inkwell/lib/` and `timecheck/lib/` by `scripts/sync-shared.sh` |
-| `scripts/build-store.js`, `scripts/store-shots.js` | Chrome Web Store packages and images, into `build/store/` (git-ignored). See "Store builds" |
+| `scripts/build-store.js`, `scripts/store-shots.js`, `scripts/store-shots-panel.js` | Chrome Web Store packages and images, into `build/store/` (git-ignored). See "Store builds" |
 | `PRIVACY-EXTENSIONS.md` | The privacy policy both store listings link to (end-user text). `docs/extensions/STORE.md` has the listing text |
 | `tests/`, `timecheck/tests/` | Unit tests (`node --test`) and, in `tests/e2e/`, Playwright browser tests. Run from the repo root |
 | `archive/periodic-table/` | Old standalone periodic-table page from before Inkwell (was `Test Real App/`). Not loaded by either extension |
@@ -1849,11 +1849,40 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
   journal lines, two gate passes, six check-ins, and a test/essay/quiz coming up, in the shapes `planner-bg.js` and
   `today.js` write; blocks that ran out are marked done two days later so nothing is overdue), four queued tasks and a
   running block. `timecheck-5` is taken before `timecheck-1` with the review open, then the review is folded.
-  Side-panel pictures are a made-up article page and the panel page side by side (headless Chromium can't capture the
-  real side panel). `inkwell-3` (`pageDrawingShot`) is the real on-page drawing layer (`content/annotate.js`) over a
-  made-up history article served from memory on 127.0.0.1: it loads a temporary copy of the store build with
-  `host_permissions: ["http://127.0.0.1/*"]` (headless Chromium can't give activeTab), seeds `annot:<url>` with shapes
-  placed from the words' `getClientRects()`, and injects the `ANNOTATOR_FILES` from the service worker.
+  `timecheck-2` is a made-up article page and the panel page side by side.
+- **Inkwell's five (since 2026-12-27, `scripts/store-shots-panel.js` `inkwellPanelShots`)** are whole-window captures of a
+  headful Chromium with Inkwell open in Chrome's real side panel next to a made-up page: 1 calculus homework (f, f′ = 0 on
+  [0, 2π] solved, midpoint sum), 2 pendulum lab (table, `y_1 ~ a x_1^b`, g), 3 statistics practice (t-test, shaded normal
+  curve), 4 biology article (selection with the right-click menu open on Inkwell's submenu; a note with a clip), 5 history
+  article drawn on (the real `content/annotate.js` layer and toolbar; an essay note in the panel). How, and the gotchas:
+  - Needs Linux, `xvfb-run` and ImageMagick (`import`, `convert`); xdotool optional (only the menu in 4). `store-shots.js`
+    re-runs itself under `xvfb-run -a -s "-screen 0 1280x800x24"` with `INK_SHOTS_XVFB=1` (so it never grabs a real
+    desktop); without xvfb-run the Inkwell five are skipped with a warning and Timecheck's are still made.
+  - Capture: `import -window root` (the window is `--window-size=1280,800 --window-position=0,0` on a screen of the same
+    size, no window manager), then `convert -alpha off -depth 8 PNG24:` (`import` itself rejects `-alpha`).
+  - Panel width: written before launch into the profile's `Default/Preferences` as `side_panel.id_to_width.kExtension`
+    = `PANEL_W` (520), the key Chrome saves when the panel's edge is dragged (found by dragging it with xdotool and reading
+    Preferences). Graph height in the stacked layout: `settings.calcSplit.graph` = 280, then the panel reloads.
+  - Opening the panel: `chrome.sidePanel.open({windowId})` from a Playwright click on a full-window button injected into
+    `guide.html` in a second tab (a user gesture; the service worker can't). The panel page is not in `ctx.pages()`, so it
+    is driven over DevTools: `--remote-debugging-port=0`, port from `<profile>/DevToolsActivePort`, `/json/list`, the
+    target whose url is `chrome-extension://<id>/app.html`, `Runtime.evaluate` over Node 22's global `WebSocket`
+    (`cdpEval`). Each shot: `Store.createNote` + `Store.put` + `Store.requestOpen` in the panel, then `page.goto`.
+  - Pages: `PAGES` in the module, served from memory on 127.0.0.1 port 80 (any port if 80 is taken, then the address bar
+    shows it). `--host-resolver-rules=MAP *.test 127.0.0.1` gives made-up `*.test` hosts (a reserved name);
+    `--unsafely-treat-insecure-origin-as-secure=<each origin>` removes "Not secure" from the address bar.
+  - Bars: `ignoreDefaultArgs: ['--enable-automation']` (no "controlled by automated test software"), `--test-type` (no
+    "unsupported command-line flag" bar for `--no-sandbox`).
+  - The extension is a temporary copy of the store build with `host_permissions: ["http://*.test/*"]` (Playwright can't
+    give activeTab), used for all five; nothing else differs. Shot 5 seeds `annot:<url>` with shapes placed from the
+    words' `getClientRects()` (`historyShapes`) and injects `ANNOTATOR_FILES` from the service worker, then waits 4.2 s for
+    the "Draw on the page" toast (3.2 s).
+  - Shot 4's menu: `xdotool mousemove X Y click 3` at the selection, where X = 8 + page x and Y = (outerHeight −
+    innerHeight − 8) + page y (Chrome's content frame has an 8 px margin), then a move 216 px down onto Inkwell's submenu
+    entry (Chrome groups an extension's two items for a selection under the extension's name). The hover highlight on
+    "Save selection to Inkwell" doesn't show; the submenu does.
+  - Chromium shows the submenu as "Inkwell — Notes  Drawing": the `&` in the manifest name is read as a menu mnemonic
+    on Linux (and, by the same code, Windows and ChromeOS). Real Chrome does the same for users. See PLAN.
 
 ## Testing
 

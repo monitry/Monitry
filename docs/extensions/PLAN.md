@@ -22,6 +22,15 @@ dropped. Phase planes (planned 1.88) are cancelled.
    `scripts/store-shots.js`. Their download link is `monitry/Monitry`'s `main.zip`, so merge this branch to `main` there
    before that site goes live.
    Next Inkwell version: point the guide's "Open an issue" link (`inkwell/guide.html`) at `monitry/Monitry/issues`.
+   Found 2026-12-27 while making the side-panel screenshots, not fixed (each is a small code change and a version bump;
+   the user decides):
+   - Chrome's right-click menu shows Inkwell's submenu as "Inkwell — Notes  Drawing" (the `&` in the manifest `name` is
+     a menu mnemonic on Linux/Windows/ChromeOS). Fix: a parent item of our own titled "Inkwell"
+     (`contextMenus.create({ id: 'inkwell', title: 'Inkwell', contexts: [...] })`, children with `parentId`), or no `&`
+     in the name (the name is also the store listing's title).
+   - Calculator: `f'(x) > 0 {0 <= x <= 2π}` with `f(x) = sin(x) + x/2` lists the solution set as
+     "−1.000000001 × 10⁻⁹ < x < 2.094395102 or …": the restriction's lower end 0 comes out as −1e-9 (the solver's edge
+     tolerance). The end should be shown as 0 (and as `≤` when the restriction includes it).
 3. **First thing after launch (user, 2026-12-26): Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z in the calculator.** Today `calc.js`
    has no undo history. The only undo is the toast's Undo after a row is deleted or the sheet is cleared (`_undoable`,
    one step, only if nothing changed since). MathQuill has no undo inside a field either. Plan: an undo stack of row

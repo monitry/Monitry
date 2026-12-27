@@ -112,4 +112,4 @@ async function until(fn, { timeout = 10000, every = 120, what = 'condition' } = 
   }
 }
 
-module.exports = { launchMany, openTimecheck, openInkwell, until, watch, TC, INK, TC_ID };
+module.exports = { launchMany, openTimecheck, openInkwell, until, watch, TC, INK, TC_ID, loadPlaywright, findChrome };

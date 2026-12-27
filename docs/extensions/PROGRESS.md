@@ -5,6 +5,29 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: Inkwell's store screenshots in the real side panel; permission justifications checked
+
+- User: the screenshots "show all the things mainly in the fullscreen version when this is a chrome extension. show its
+  use in the splitscreen thing. the whole purpose is desmos but not in another tab".
+- New `scripts/store-shots-panel.js` (`inkwellPanelShots`): five whole-window captures of headful Chromium under Xvfb,
+  with Inkwell in Chrome's real side panel (520 px) next to a made-up page on a `*.test` host: calculus homework,
+  pendulum lab with a fit, statistics practice, a biology article with the right-click menu on Inkwell's submenu, and a
+  history article drawn on. Details and gotchas in ARCHITECTURE ("Store builds"), the choice in DECISIONS.
+  `scripts/store-shots.js` now re-runs itself under `xvfb-run`, makes only Timecheck's pictures itself, then calls the
+  module; the old full-tab Inkwell code (`inkPage`, `NOTES`, `pageDrawingShot`, `HISTORY`) is gone.
+- Permission justifications: paste-ready text per dashboard field in `docs/extensions/STORE.md` (storage,
+  unlimitedStorage, sidePanel, contextMenus, activeTab, scripting, tabs, optional host access), each 224–466 characters.
+  Corrected the old table: `scripting` doesn't read the selection (`saveClip` uses the menu's `info.selectionText`); it
+  only injects `ANNOTATOR_FILES`. activeTab now also names `captureVisibleTab` (the drawing toolbar's camera button).
+- Verified: `node scripts/build-store.js && node scripts/store-shots.js` (from a clean `build/store/shots`) writes all 12
+  files; `identify` shows every PNG as 8-bit sRGB with no alpha, 1280×800 (promo tiles 440×280). I looked at all five
+  Inkwell pictures. The rows were checked in Node first (`InkMath.evaluate`: f′ = 0 on [0, 2π] gives 2π/3 and 4π/3;
+  the fit gives a = 2.0088 ± 0.0019, b = 0.5003 ± 0.0019; g = 9.783). Unit tests 241 pass.
+- Found, not fixed (in PLAN): the "Inkwell — Notes  Drawing" menu label (`&` read as a mnemonic), and a −1e-9 bound in a
+  restricted inequality's solution set.
+- Not verified: the run on a Mac (it needs Linux + Xvfb); whether the hover highlight in the submenu can be made to
+  show (it doesn't with xdotool moves).
+
 ## 2026-12-27: a long store description for Inkwell
 
 - The user asked for a roughly 12,000-character description in plain language ("make it not sound ai"), for the

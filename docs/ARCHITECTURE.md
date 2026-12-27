@@ -156,7 +156,10 @@ rules: `docs/WEBSITE_BRIEF.md`.
 "Coming to the Chrome Web Store" badge; `InstallSteps`: store link or load-unpacked steps from `EXTENSIONS_ZIP_URL`).
 Home has an "extensions" section with a card for each. Screenshots are `public/shots/{inkwell,timecheck}-N.webp`
 (1280×800, quality 82, 15–53 KB; numbered like the store shots, 1–5 each), converted with PIL from `node scripts/store-shots.js` (output `build/store/shots/`); `<img>`
-tags give `width`/`height` and `loading="lazy"` below the fold, and paths are relative (`shots/…`) because of `base: "./"`.
+tags give `width`/`height` and `loading="lazy"` below the fold. Since 2026-12-27 the Inkwell ones are whole Chrome
+windows with Inkwell in the side panel (1 calculus homework, 2 pendulum lab fit, 3 statistics, 4 right-click clip, 5
+drawing on a page); `Inkwell.jsx` uses 1 as the hero, 3 and 2 in the calculator section, 4 and 5 under "Clip it, or draw
+on it". Image paths are relative (`shots/…`) because of `base: "./"`.
 **Cost estimator** (Docs, "What it costs"): `src/components/CostEstimator.jsx` over `src/costModel.js`, a seeded simulation of the real
 check interval (`core/interval.py`: base 10 s, +10 s per check, cap 120 s, wait = base x U(0.4, 1.6) floored at 10 s, off-task snaps to 10 s;
 first check 5 s; a check takes ~3 s) times the price of a check (Haiku $1/$5 per M tokens; image tokens = w x 0.625w / 750; ~560 text

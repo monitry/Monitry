@@ -5,6 +5,18 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: website Inkwell screenshots replaced with side-panel ones
+
+- `website/public/shots/inkwell-1..5.webp` re-made with PIL (quality 82, 41–71 KB) from the new store screenshots, which
+  show Inkwell in Chrome's real side panel next to a page (see `docs/extensions/PROGRESS.md`, same date).
+- `website/src/pages/Inkwell.jsx`: the numbers changed meaning, so the figures were re-pointed and their alt text and
+  captions rewritten to match what each picture shows: hero inkwell-1 (calculator next to calculus homework); the
+  calculator section now shows inkwell-3 (statistics) and inkwell-2 (pendulum lab fit) instead of a statistics note and
+  a plant-cell drawing; the clipping section shows inkwell-4 (right-click clip) and inkwell-5 (drawing on a page).
+- Verified: `npx vite build` OK; `node --test website/tests/*.test.js` 8 pass; axe: no violations on 10 routes at 2 widths;
+  link script: 14 internal links resolve, 5 images load on each extension page.
+- Not done: pushing the new build to `website-deploy` (not asked this time).
+
 ## 2026-12-27: website-deploy branch rebuilt from the work branch
 
 - At the user's request ("repush the website to the website deploy branch"): `npx vite build` in `website/` (source
