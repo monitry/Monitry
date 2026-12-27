@@ -5,6 +5,19 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: five store screenshots each (drawing on a page, weekly review), fixed demo date
+
+- The user's store dashboard asks for up to 5 screenshots, 1280×800, JPEG or 24-bit PNG without alpha. `scripts/store-shots.js`
+  now makes 5 per extension, numbered in upload order. New: `inkwell-3.png` (Inkwell's real drawing layer over a history
+  article, with highlights, an ellipse, arrows and margin notes; see ARCHITECTURE "Store builds" for how it gets access to the
+  page), `timecheck-5.png` (Sunday's weekly review, the week strip with a test coming up, and the log). Renumbered: Inkwell's
+  drawing is now `-4`, statistics `-5`. The clock is fixed at Sun 24 Jan 2027 4:05 PM, and `seedWeek()` gives Timecheck a
+  week of history, so the planner shot shows real stats and "Coming up" instead of zeros and "Nothing due".
+- Verified: `node scripts/build-store.js && node scripts/store-shots.js` exit 0 (twice, the second after moving arrows off
+  the text); all 12 files are RGB with no alpha, 1280×800 (promo tiles 440×280), checked with PIL; I looked at
+  inkwell-3, timecheck-1, -2, -3 and -5. Sent to the user.
+- Not verified: how the store dashboard crops or orders them.
+
 ## 2026-12-26: store screenshots retaken for 1.89.0; website pages made from them (no code change here)
 
 - `node scripts/build-store.js` then `node scripts/store-shots.js` re-made `build/store/shots/*.png` (git-ignored) with

@@ -103,8 +103,9 @@ Works with Inkwell (notes and graphing calculator, also free): send a block from
 **Data usage**: tick nothing; the extension does not collect or transmit user data. Certify the three statements (not
 sold, not used for unrelated purposes, not used for creditworthiness). Privacy policy URL: see below.
 
-**Screenshots** (1280×800): `build/store/shots/timecheck-1.png` (planner in a tab with a block running),
-`timecheck-2.png` (side panel next to a page), `timecheck-3.png` (the gate page), `timecheck-4.png` (class blocks).
+**Screenshots** (1280×800 RGB PNG, no alpha; the store takes at most 5, upload in this order):
+`build/store/shots/timecheck-1.png` (planner in a tab with a block running), `timecheck-2.png` (side panel next to a page),
+`timecheck-3.png` (the gate page), `timecheck-4.png` (class blocks), `timecheck-5.png` (Sunday's weekly review and log).
 **Small promo tile** (440×280): `build/store/shots/promo-timecheck.png`. **Store icon**: `timecheck/icons/icon-128.png`.
 
 ## Inkwell
@@ -165,8 +166,8 @@ Works with Timecheck (planner and focus timer, also free).
 
 **Data usage**: nothing collected or transmitted; certify the three statements.
 
-**Screenshots**: `build/store/shots/inkwell-1.png` (calculator), `inkwell-2.png` (side panel note next to a page),
-`inkwell-3.png` (drawing), `inkwell-4.png` (statistics). **Promo tile**: `build/store/shots/promo-inkwell.png`.
+**Screenshots** (same rules, this order): `build/store/shots/inkwell-1.png` (calculator), `inkwell-2.png` (side panel note
+next to a page), `inkwell-3.png` (drawing on a web page), `inkwell-4.png` (a drawing), `inkwell-5.png` (statistics). **Promo tile**: `build/store/shots/promo-inkwell.png`.
 **Store icon**: `icons/icon-128.png`.
 
 ## Privacy policy

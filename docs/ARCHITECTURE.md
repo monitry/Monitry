@@ -1826,10 +1826,18 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
   the store seeds. `E2E_TIMECHECK=build/store/timecheck node tests/e2e/run.js …` runs the Timecheck e2e files against the
   build (`tests/e2e/lib.js` then derives the unpacked ID: first 32 hex digits of sha256(absolute path), 0–f → a–p).
   `activities.e2e.js` expects the journal's seeded courses and `link.e2e.js` the development Inkwell, so leave those two out.
-- `scripts/store-shots.js` (after a build): 1280×800 screenshots `build/store/shots/{inkwell,timecheck}-1..4.png` and
-  440×280 `promo-*.png`. It sets a 4:05 PM clock with `ctx.clock.install` in pages and by replacing `Date` in Timecheck's
-  service worker (offset), fills a class schedule, adds four tasks and starts a block. Side-panel pictures are a made-up
-  article page and the panel page side by side (headless Chromium can't capture the real side panel).
+- `scripts/store-shots.js` (after a build): 1280×800 RGB screenshots `build/store/shots/{inkwell,timecheck}-1..5.png`
+  (numbered in upload order; the store takes 5) and 440×280 `promo-*.png`. It fixes the clock at **Sun 24 Jan 2027,
+  4:05 PM** (`ctx.clock.install` in pages, and an offset `Date` in Timecheck's service worker), so every run gives the same
+  pictures and Sunday's weekly review is open. Timecheck: a class schedule, `seedWeek()` (a week of sessions, done tasks,
+  journal lines, two gate passes, six check-ins, and a test/essay/quiz coming up, in the shapes `planner-bg.js` and
+  `today.js` write; blocks that ran out are marked done two days later so nothing is overdue), four queued tasks and a
+  running block. `timecheck-5` is taken before `timecheck-1` with the review open, then the review is folded.
+  Side-panel pictures are a made-up article page and the panel page side by side (headless Chromium can't capture the
+  real side panel). `inkwell-3` (`pageDrawingShot`) is the real on-page drawing layer (`content/annotate.js`) over a
+  made-up history article served from memory on 127.0.0.1: it loads a temporary copy of the store build with
+  `host_permissions: ["http://127.0.0.1/*"]` (headless Chromium can't give activeTab), seeds `annot:<url>` with shapes
+  placed from the words' `getClientRects()`, and injects the `ANNOTATOR_FILES` from the service worker.
 
 ## Testing
 
