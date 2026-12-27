@@ -5,6 +5,17 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-27: website-deploy branch rebuilt from the work branch
+
+- At the user's request ("repush the website to the website deploy branch"): `npx vite build` in `website/` (source
+  `claude/bold-davinci-spz652` at 6240d92), output copied over the `website-deploy` branch's files (an orphan branch of
+  static output for Porkbun; its only earlier commit was 85f52f2, 2026-08-05) and committed on top as 44730c2, so no
+  force-push. New in it: the Inkwell and Timecheck pages, `shots/*.webp`, `robots.txt`.
+- Verified: the link script on the deploy folder: 14 internal links resolve, 5 images load on each extension page.
+- Not done by me: uploading it to Porkbun. Known gaps in what it links to until `main` is merged: the extensions'
+  `main.zip` download has no `inkwell/`/`timecheck/` folders yet; the Inkwell/Timecheck store buttons say "coming soon"
+  (no store URLs in `site.js` yet).
+
 ## 2026-12-27: one repo for the suite: inkwell/, timecheck/, onitry/, classwatch/
 
 - **What and why:** the user asked to put everything in one GitHub repo with a folder per product, because Timecheck sat
