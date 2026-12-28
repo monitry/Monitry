@@ -3,7 +3,72 @@
 Rule: see `CLAUDE.md`. Add an entry for every change. Don't edit old entries except to add a correction note beneath.
 Each entry: what, why, files, how verified, not verified, known issues, what's left.
 
+
+## 2026-12-28: a privacy policy page for each product on the website; build pushed to `website-deploy`
+
+- **Why:** the user asked: "add a privacy policy tab to the website and push to main so link like
+  onitry.com/#/inkwell/privacy and have separate for all products". The Chrome Web Store needs a privacy-policy URL for
+  each extension; until now the only public text was `PRIVACY-EXTENSIONS.md` on GitHub, and `#/inkwell/privacy` only
+  scrolled to a short section of the Inkwell page.
+- **What:** `#/fullfocus/privacy`, `#/classwatch/privacy`, `#/inkwell/privacy`, `#/timecheck/privacy` (also
+  `#/privacy/<product>`) are now full policy pages; `#/privacy` is an overview (one card per product, plus "This
+  website", `id="website"`). Every privacy page has a tab row (Overview, Full Focus, ClassWatch, Inkwell, Timecheck).
+  Files: `website/src/routes.js` (new: `parseRoute`, `POLICY_IDS`, `POLICY_NAMES`, `policyHref`), `src/App.jsx` (uses it,
+  passes `policy`, sets the title), `src/pages/Privacy.jsx` (now the tabbed layout), `src/pages/privacy/` (new:
+  `Overview`, `FullFocusPolicy`, `ClassWatchPolicy`, `InkwellPolicy`, `TimecheckPolicy`), `Legal.module.css` (`.tabs`,
+  `.policyList`), `site.js` (`PRIVACY_UPDATED = "2026-12-28"`). Links re-pointed: Home's privacy summary and Docs →
+  `#/fullfocus/privacy`, ClassWatch page (2) → `#/classwatch/privacy`, FullFocus cost card gained a "Privacy policy" link,
+  Inkwell/Timecheck pages' data sections (renamed `id="your-data"`) link their policy. `tests/routes.test.js` (new),
+  `tests/a11y.mjs` (4 more routes).
+- **Content:** the Full Focus and ClassWatch pages are the old `#/privacy` text split in two (unchanged facts, plus
+  "the spending limit" in `settings.json`, checked: `core/budget.py` `session_cost_cap`). The Inkwell and Timecheck pages
+  were written from the code and match `PRIVACY-EXTENSIONS.md` (now pointing at the website and at
+  `monitry/Monitry/issues`). Checked for them: manifests (Inkwell `permissions`, optional `tabs` and `<all_urls>`,
+  `externally_connectable` = Timecheck's ID; Timecheck's store build has no `nativeMessaging` / `127.0.0.1`), the only
+  `fetch` in Inkwell is of a `data:` URL (`background.js` 268), `annot:<url without #>` keys, `updateBadge`,
+  `captureToNote`, `chrome.idle.queryState(120)`, the new-tab check, `grantPass` logging the reason, the salted SHA-256
+  off-switch hash, Inkwell↔Timecheck messages (`handleInkwell`, `lib/inkwell.js`).
+- **Verified:** `node --test website/tests/*.test.js` 12 pass (8 cost model + 4 routes); `npx vite build` OK;
+  `node website/tests/a11y.mjs` "no accessibility violations on 14 routes at 2 widths, and the phone menu"; a Playwright
+  run on the build: each of the 6 policy hashes renders the right `h1`, title and current tab, at scroll 0; the Inkwell
+  page's link and a tab click navigate; 14 distinct internal links on the privacy pages all render; no console errors.
+  Screenshots at 1280 and 390 px looked right.
+- **Pushed:** the work branch (51bad8a), and the static build of 51bad8a to `website-deploy` as efdfd6f (on top of
+  44730c2, no force-push; tracked files replaced by the fresh build). That build also carries the side-panel Inkwell
+  screenshots (9d71067) and fixes the deployed favicon letter ("M" → "O", as in `website/public/favicon.svg`). The same
+  Playwright check passed on the deploy folder itself (6/6 policy routes, 14 internal links, no console errors). **Not** to
+  `main`: the user first asked for that, then, before any push, said "not to main, push the website only to the
+  website branch". So `main` still lacks the restructure, `EXTENSIONS_ZIP_URL` (`main.zip`) still has no
+  `inkwell/`/`timecheck/`, and the `main` GitHub URL of `PRIVACY-EXTENSIONS.md` is still a 404.
+- **Not verified:** that the site is served at onitry.com (the sandbox can't reach the host); that Porkbun picks up
+  `website-deploy` by itself. A lawyer has not read any of it.
+- **Known gap stated in the Inkwell policy:** Inkwell has no switch to turn "Notes for the site you're on" off again
+  (it never calls `chrome.permissions.remove`). Logged in `docs/extensions/PLAN.md`.
+
 ---
+
+## 2026-12-27: website Inkwell screenshots replaced with side-panel ones
+
+- `website/public/shots/inkwell-1..5.webp` re-made with PIL (quality 82, 41–71 KB) from the new store screenshots, which
+  show Inkwell in Chrome's real side panel next to a page (see `docs/extensions/PROGRESS.md`, same date).
+- `website/src/pages/Inkwell.jsx`: the numbers changed meaning, so the figures were re-pointed and their alt text and
+  captions rewritten to match what each picture shows: hero inkwell-1 (calculator next to calculus homework); the
+  calculator section now shows inkwell-3 (statistics) and inkwell-2 (pendulum lab fit) instead of a statistics note and
+  a plant-cell drawing; the clipping section shows inkwell-4 (right-click clip) and inkwell-5 (drawing on a page).
+- Verified: `npx vite build` OK; `node --test website/tests/*.test.js` 8 pass; axe: no violations on 10 routes at 2 widths;
+  link script: 14 internal links resolve, 5 images load on each extension page.
+- Not done: pushing the new build to `website-deploy` (not asked this time).
+
+## 2026-12-27: website-deploy branch rebuilt from the work branch
+
+- At the user's request ("repush the website to the website deploy branch"): `npx vite build` in `website/` (source
+  `claude/bold-davinci-spz652` at 6240d92), output copied over the `website-deploy` branch's files (an orphan branch of
+  static output for Porkbun; its only earlier commit was 85f52f2, 2026-08-05) and committed on top as 44730c2, so no
+  force-push. New in it: the Inkwell and Timecheck pages, `shots/*.webp`, `robots.txt`.
+- Verified: the link script on the deploy folder: 14 internal links resolve, 5 images load on each extension page.
+- Not done by me: uploading it to Porkbun. Known gaps in what it links to until `main` is merged: the extensions'
+  `main.zip` download has no `inkwell/`/`timecheck/` folders yet; the Inkwell/Timecheck store buttons say "coming soon"
+  (no store URLs in `site.js` yet).
 
 ## 2026-12-27: one repo for the suite: inkwell/, timecheck/, onitry/, classwatch/
 

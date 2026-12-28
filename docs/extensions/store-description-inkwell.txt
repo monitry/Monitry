@@ -1,0 +1,182 @@
+Inkwell is a notebook that lives in Chrome's side panel. Open it next to a lecture video, an article, a problem set or whatever else is on your screen, and take notes without switching tabs. It does three things: text notes, drawings, and a graphing calculator. Everything is saved in your own browser. There's no account to make and nothing is sent anywhere.
+
+Press Alt+Shift+N to open it, or pin it to the toolbar and click the icon. You can change the shortcut at chrome://extensions/shortcuts.
+
+
+WHAT PEOPLE USE IT FOR
+
+- Taking notes on a lecture video while it plays in the same window.
+- Working through a math or physics problem set with the graph right beside the question.
+- Marking up an article for a class discussion, then coming back to the page later and finding the highlights still there.
+- Collecting quotes for an essay, each one saved with a link to where it came from.
+- Checking stats homework with the same function names your teacher uses on the TI-84.
+- Sketching a quick diagram for a note without opening another app.
+
+
+TEXT NOTES
+
+The usual rich text: bold, italic, underline, strikethrough, headings, bullet and numbered lists, checklists, quotes, code blocks, links and dividers.
+
+If you're used to Markdown, the shortcuts work as you type. Start a line with # and a space for a heading, - for a bullet, 1. for a numbered list, [] for a checkbox, > for a quote, or three backticks for a code block.
+
+Paste or drop images in and they sit on their own line, with the text carrying on below. Pasting from a website keeps the formatting but strips out scripts and page styles, so you don't drag half the site in with it. Right-click an image to resize it (small, medium, large or full width) or crop it. Cropping keeps the original, so you can change your mind later. Any note can be exported or copied as Markdown when you need it somewhere else.
+
+You can also put a small sketch in the middle of a note, for a quick diagram between two paragraphs. Double-click it later to change it.
+
+
+DRAWING
+
+Drawing notes give you an infinite canvas with a pen, highlighter, eraser, line, arrow, rectangle, ellipse and text tool. Strokes are smoothed and stored as vectors, so they stay sharp when you zoom in. If your stylus has an eraser end, flip it over and it erases.
+
+With the select tool you can move, resize, recolor, duplicate and delete shapes. Right-click for the rest: layers (front, back, one step at a time), opacity, flip, lock, and align or spread out several shapes at once. Undo and redo work like you'd expect, and each tool remembers its own color and size.
+
+Pick plain, dotted, grid or lined paper. Paste or drop in an image to draw over it, and crop it if you only need part. The original is kept, so you can undo the crop later. When you're done, export the drawing as a PNG or copy it as an image to paste into a doc.
+
+Stickies are small fixed-size drawings on colored paper (wide, square, tall or banner shapes). They're for the quick sketch you want to drop into a note later.
+
+
+DRAW ON ANY WEB PAGE
+
+Press Alt+Shift+D, or right-click a page and pick "Draw on this page", and a toolbar shows up at the bottom of the page. Highlight a sentence, circle a date, draw an arrow to the paragraph that matters, write a note in the margin.
+
+Your marks stay attached to the page as you scroll, and they come back the next time you open the same address. Click-through mode lets you use the page normally without hiding your drawings. The camera button saves the page with your annotations as a new drawing note.
+
+One limit: Chrome doesn't let extensions draw on its own pages (chrome:// pages and the Web Store) or inside its built-in PDF viewer, so it won't work there.
+
+
+CLIPPING AND PAGE NOTES
+
+Select some text, right-click, and choose "Save selection to Inkwell". It's saved as a quote with a link back to where it came from. You can also save a link, or the address of the page you're on.
+
+If you switch on "Notes for the site you're on", the side panel shows what you've saved from the current site, with notes from that exact page marked, and the toolbar icon shows how many there are. One click makes a new note linked to the page. This one asks for Chrome's "tabs" permission when you turn it on, because it needs to know which page you're looking at. It stays off until you turn it on.
+
+
+THE CALCULATOR
+
+This is the biggest part of Inkwell. A calculator note is a list of rows next to a live graph. If you've used Desmos, it works much the same way. Math is formatted as you type it, so fractions, exponents, roots, integrals and sums look like they do on paper, and anything with an x in it gets graphed.
+
+The basics
+- Plain arithmetic shows the answer right away. Click the answer to copy it.
+- y = sin(x), f(x) = x^2/4, x = 2 for a vertical line, (1, 2) for a point.
+- a = 3 gets a slider. Press play and everything that uses a moves with it. You can set its range, step and speed.
+- Define your own functions and use them in other rows.
+- Textbook notation works: sin 2x, cos 60°, log_2(8), 5!, |x|, 2pi.
+- Radians or degrees, your choice.
+- Gray dots mark zeros, intersections, maximums, minimums and y-intercepts. Hover over one for its coordinates, click to pin the label.
+- Delete a row by accident? An Undo button shows up for a few seconds.
+- Drag the graph to move around and scroll to zoom. Hover over a curve to read its coordinates.
+- Click a row's color dot to hide its curve, or right-click the dot to pick a different color.
+- If a point's coordinates are sliders, you can drag the point and the sliders follow.
+
+Graphs
+- Equations like x^2 + y^2 = 9 or sin(x) = cos(y).
+- Inequalities like y > x^2 are shaded, with a dashed edge for < and a solid one for <=.
+- Polar curves (r = 1 + cos θ) and parametric ones ((cos t, sin t)).
+- Piecewise functions, with open and filled dots where they jump.
+- Draw a curve on just part of the graph: y = x^2 {0 < x < 2}.
+- Set the exact view, the grid, axis labels, or a square grid from the settings.
+- Download the graph as a PNG, or copy it as an image.
+
+Data
+- Tables: type values, or paste a block straight from a spreadsheet. The points are plotted, and each column works as a list in other rows. Tables download as CSV.
+- Lists: [1, 2, 3], ranges like [1...10], filters, and math on a whole list at once.
+- Fit any model to a table. y1 ~ m x1 + b gives you m, b and r², draws the line, and shows the ± error on each value. It works the same for exponentials, quadratics or whatever you type.
+- Histograms and box plots, with the quartiles under the row.
+- Random numbers and dice rolls, with a button to roll again.
+
+Calculus
+- Derivatives worked out exactly, shown under the row and graphed (d/dx x^3 shows 3x²).
+- Definite integrals, including ones that run to infinity.
+- Limits from either side. When there's no limit, the row says why.
+- Taylor polynomials, written out and graphed.
+- Sums and products with the big Σ and Π.
+- Riemann sums (left, right, midpoint, trapezoid, upper and lower), with the rectangles drawn.
+- Slope fields for dy/dx = f(x, y), with solution curves through the starting points you pick, Euler's method, and second-order equations like y'' = -y.
+
+Solving
+- Type an equation in x and its solutions appear under it, with exact forms where there is one: √2, π/6, (3 − √5)/2.
+- An inequality in one variable gives you its solution set.
+- solve() handles systems of up to six equations.
+- Exact values show next to decimals, so sin(60°) also shows √3/2, and 2/7 + 1/3 shows 13/21.
+
+Complex numbers, matrices and vectors
+- i works as √−1. Answers show as a + bi and in polar form, and they're drawn as points on the complex plane.
+- Matrices: products, inverse, determinant, rref, transpose, eigenvalues and eigenvectors.
+- Vectors: dot and cross products, length, and the angle between two.
+- Prime factors, divisors, gcd and lcm.
+
+Statistics
+The functions use the same names as a TI-84, so what you learned in class works here.
+- normalcdf, invNorm, binompdf, binomcdf, poissoncdf, tcdf, invT, and the χ² and F distributions.
+- t-tests, z-tests, proportion tests, χ² goodness of fit and χ² tests on a table, ANOVA, and a t-test for a regression slope.
+- Confidence intervals for means and proportions.
+- Each test shows the statistic, the degrees of freedom and the p-value.
+
+Chemistry
+- A periodic table that stays open in a corner while you work. Search by name, symbol or number, and copy a value straight into a calculator row.
+- Molar masses and element data in calculator rows: molar(H2SO4), molar(CuSO4.5H2O), mass(Fe), EN(O), plus isotope data like halflife(C-14).
+
+Quick calc
+Need one answer without making a note? Ctrl+Alt+C opens a scratch calculator that isn't saved unless you want it. Or type the math in the search box and press Enter to copy the result.
+
+From the keyboard
+The graph works without a mouse. Tab to it, use the arrow keys to trace a curve, and Page Up and Page Down jump between its points of interest. Screen readers announce where you are. Press T for tones that go up and down with the curve.
+
+There's a guide built in (⋯ → Guide). It covers every feature, and each example has a button that opens it in a new calculator note, so you can try it right away.
+
+
+ORGANIZING
+
+- Search across all your notes.
+- Hide the notes list (Ctrl+\) when you want the whole panel for writing. Inkwell remembers whether you left it open.
+- Pin the ones you use most.
+- Duplicate a note, or delete one (with undo).
+- Light, dark or system theme, and a few color palettes to pick from.
+- Open Inkwell in a full tab when the side panel feels cramped. The panel and any open tabs stay in sync.
+
+
+KEYBOARD SHORTCUTS
+
+Alt+Shift+N: open the side panel
+Alt+Shift+D: draw on the current page
+Ctrl+Alt+N: new note
+Ctrl+Alt+D: new drawing
+Ctrl+Alt+C: Quick calc
+/: search
+Ctrl+Z and Ctrl+Shift+Z: undo and redo in drawings
+
+
+WHAT IT DOESN'T DO
+
+Better to know up front:
+- It doesn't sync between computers. Notes stay on the computer you wrote them on. To move them, make a backup file and restore it on the other one.
+- There's no sharing or collaborating. To send someone a note, export it as Markdown, or copy a drawing or graph as an image.
+- It isn't a test calculator. Whether you can use it on a test is up to your teacher. It's a browser extension, so it only goes where a browser is allowed.
+- It can't draw on Chrome's own pages or in the PDF viewer (see above).
+
+
+PRIVACY
+
+Inkwell has no server. Your notes, drawings and calculator rows are kept in Chrome's storage on your own computer. No account, no sign-in, no analytics, no ads, and nothing is sent over the internet.
+
+Because everything is local, removing Inkwell also removes your notes. Back them up first: ⋯ → "Back up all notes" saves everything to one file, and "Restore from backup" brings it all back, on this computer or another one.
+
+
+PERMISSIONS, AND WHY THEY'RE THERE
+
+- Storage: to save your notes on your computer. Images can be big, so it asks for unlimited storage.
+- Side panel: that's where Inkwell opens.
+- Context menus: the right-click "Save to Inkwell" and "Draw on this page" items.
+- activeTab and scripting: to read the text you selected, or to put the drawing layer on a page. Only on the tab you acted on, and only when you ask.
+- Tabs (optional): only if you turn on notes for the site you're on.
+- Site access (optional): only if you start drawing from the side panel on a page you haven't clicked on yet.
+
+
+WORKS WITH TIMECHECK
+
+Timecheck is a free planner and focus timer from the same developer. If you have both installed, they can connect once you approve it. Your Timecheck reflections then go into one Inkwell note, and you can send any note to Timecheck's queue as a task. You don't need Timecheck for anything above.
+
+
+Needs Chrome 116 or newer. Inkwell is free.
+
+If something's broken or missing, leave a review or open an issue at github.com/monitry/Monitry.

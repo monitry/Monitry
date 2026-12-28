@@ -112,9 +112,9 @@ export default function Inkwell() {
               src="shots/inkwell-1.webp"
               width="1280"
               height="800"
-              alt="An Inkwell calculator note: rows for sin(x) + x/2, its derivative, a slider n = 8, a midpoint sum, an integral and a limit, next to a graph with the curves and the sum's rectangles."
+              alt="A Chrome window with a calculus homework page on the left and Inkwell in the side panel on the right: a graph of f(x) = sin(x) + x/2 with midpoint-sum rectangles, and rows that solve f′(x) = 0 on [0, 2π] (x = 2π/3 and 4π/3) and work out the midpoint sum."
             />
-            <figcaption>A calculator note: a function, its derivative, a midpoint sum with a slider, an integral and a limit.</figcaption>
+            <figcaption>The graphing calculator in Chrome&rsquo;s side panel, next to the homework. No second tab.</figcaption>
           </figure>
         </div>
       </section>
@@ -160,23 +160,23 @@ export default function Inkwell() {
           <div className={styles.shotGrid}>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-5.webp"
+                src="shots/inkwell-3.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
-                alt="A statistics note: the normal curve with the area between −1.96 and 1.96 shaded, normalcdf, invNorm and a t-test with its statistic, degrees of freedom and p-values."
+                alt="A statistics practice page next to Inkwell in the side panel: the normal curve with the area between −1.96 and 1.96 shaded, a list of seven weights and a t-test showing t, degrees of freedom and p-values."
               />
-              <figcaption>Statistics: a shaded normal curve, normalcdf, invNorm and a t-test.</figcaption>
+              <figcaption>Statistics beside the problem set: a t-test and a shaded normal curve.</figcaption>
             </figure>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-4.webp"
+                src="shots/inkwell-2.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
-                alt="An Inkwell drawing of a labelled plant cell, drawn with shapes, text and a highlighter."
+                alt="A pendulum lab page next to Inkwell in the side panel: a table of lengths and periods plotted as points, a fitted curve y₁ ~ a x₁^b with a ≈ 2.009 and b ≈ 0.500, and g = 4π²/a² ≈ 9.78."
               />
-              <figcaption>A drawing: shapes, text and highlighter on an infinite canvas.</figcaption>
+              <figcaption>Lab data in a table, a curve fitted to it, and g worked out from the fit.</figcaption>
             </figure>
           </div>
         </div>
@@ -210,21 +210,21 @@ export default function Inkwell() {
           <div className={styles.shotGrid}>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-2.webp"
+                src="shots/inkwell-4.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
-                alt="A web article on the left and Inkwell's side panel on the right, with a text note about the article."
+                alt="A biology article with a sentence selected and Chrome's right-click menu open on Inkwell's submenu (Save selection to Inkwell, Draw on this page). The side panel shows a note on photosynthesis with an earlier clip and a link back to the article."
               />
-              <figcaption>Taking notes in the side panel next to an article.</figcaption>
+              <figcaption>Notes next to an article. Right-click a sentence to save it as a quote with its link.</figcaption>
             </figure>
             <figure className={styles.shot}>
               <img
-                src="shots/inkwell-3.webp"
+                src="shots/inkwell-5.webp"
                 width="1280"
                 height="800"
                 loading="lazy"
-                alt="A history article with Inkwell's drawing tools over it: four words highlighted, a date circled, a sentence underlined, a word boxed, and handwritten-style notes in the margins with arrows. Inkwell's drawing toolbar is at the bottom."
+                alt="A history article with Inkwell's drawing tools over it: four words highlighted, a date circled, a sentence underlined, a word boxed, and notes in the margin with arrows. Inkwell's drawing toolbar is at the bottom and an essay note is open in the side panel."
               />
               <figcaption>Drawing right on a web page. It&rsquo;s still there the next time you open the page.</figcaption>
             </figure>
@@ -282,7 +282,7 @@ export default function Inkwell() {
       </section>
 
       {/* Privacy */}
-      <section className={styles.section} id="privacy">
+      <section className={styles.section} id="your-data">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Your data</p>
           <h2 className={styles.sectionTitle}>Everything stays in your browser</h2>
@@ -311,6 +311,9 @@ export default function Inkwell() {
               on, and access to sites for drawing from the side panel.
             </li>
           </ul>
+          <p className={styles.muted}>
+            The details are in <a href="#/inkwell/privacy">Inkwell&rsquo;s privacy policy</a>.
+          </p>
         </div>
       </section>
 

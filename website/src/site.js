@@ -10,7 +10,8 @@ export const CLONE_URL = `${REPO_URL}.git`;
 export const ANTHROPIC_PRIVACY_URL = "https://www.anthropic.com/legal/privacy";
 export const ANTHROPIC_CONSOLE_URL = "https://console.anthropic.com/";
 export const PRODUCT = "Onitry";
-export const LAST_UPDATED = "2026-11-26"; // shown on the privacy and terms pages; update when they change
+export const LAST_UPDATED = "2026-11-26"; // shown on the terms page; update when it changes
+export const PRIVACY_UPDATED = "2026-12-28"; // shown on the privacy pages (#/privacy, #/<product>/privacy); update when one changes
 
 // The Chrome extensions (Inkwell and Timecheck) are in the same repo as the app since 2026-12-27, in its inkwell/ and
 // timecheck/ folders (before that: Craig47313/ChromeExtensionTest).

@@ -4,6 +4,7 @@
   "short_name": "Inkwell",
   "version": "1.89.0",
   "description": "Notes, sketches and page annotations in a quick side panel. Also has a build in Desmos style calculator with tons of features.",
+  "description": "Notes, sketches and page annotations in a quick side panel. Also has a built-in Desmos-style calculator with tons of features.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",

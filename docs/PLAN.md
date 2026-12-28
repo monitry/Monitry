@@ -4,7 +4,12 @@ What is being worked on now, what is queued, and why. Update it when a task star
 `PROGRESS.md`, how things work is in `ARCHITECTURE.md`, and the launch checklist (decisions only a person can make) is in
 `LAUNCH.md`. This file is the "what next" for agents.
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
+
+**Done 2026-12-28:** a privacy policy page per product (`#/fullfocus/privacy`, `#/classwatch/privacy`,
+`#/inkwell/privacy`, `#/timecheck/privacy`, overview `#/privacy`); the build pushed to `website-deploy`. Not pushed to
+`main`: the user first asked for it, then said "not to main, push the website only to the website branch". Left for the user: check the pages on the real domain, then paste the
+two extension URLs into the store dashboard.
 
 **Done 2026-12-27:** one repo for the suite (`inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`; see
 `ARCHITECTURE.md` "Repository layout"). Next: watch `build-mac.yml` on the pushed branch (first run in the new layout);

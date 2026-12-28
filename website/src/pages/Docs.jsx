@@ -689,7 +689,7 @@ function PrivacyInPractice() {
         (or, for <code>cli.py</code>, your environment).
       </p>
       <p>
-        More on the legal side is on the <a href="#/privacy">Privacy page</a>.
+        More on the legal side is in the <a href="#/fullfocus/privacy">Full Focus privacy policy</a>.
       </p>
     </>
   );

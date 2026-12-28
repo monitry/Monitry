@@ -78,7 +78,7 @@ export default function ClassWatch() {
               Only use it where the people in the room know and agree, and where your school, workplace and
               local rules allow cameras and this kind of monitoring. You are responsible for that. It keeps
               notes and a report about each screen in <code>data/room</code> on your Mac. See the{" "}
-              <a href="#/privacy">Privacy</a> and <a href="#/terms">Terms</a> pages.
+              <a href="#/classwatch/privacy">privacy policy</a> and the <a href="#/terms">Terms</a>.
             </p>
           </div>
         </div>
@@ -224,8 +224,8 @@ python room_cli.py --task "working on the lab assignment" --interval 20`}
               between runs. Delete that folder to start clean.
             </li>
             <li>
-              What Anthropic does with the images is covered by Anthropic&rsquo;s policy. Details are on the{" "}
-              <a href="#/privacy">Privacy</a> page.
+              What Anthropic does with the images is covered by Anthropic&rsquo;s policy. Details are in{" "}
+              <a href="#/classwatch/privacy">ClassWatch&rsquo;s privacy policy</a>.
             </li>
           </ul>
           <p className={styles.muted}>

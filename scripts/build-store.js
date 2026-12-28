@@ -55,6 +55,15 @@ function replaceOnce(file, from, to) {
   fs.writeFileSync(file, s.split(from).join(to));
 }
 
+// The store's limits for the manifest (the dashboard rejects the upload otherwise): name 75 characters, description
+// 132 (shown as the listing's summary). Found 2026-12-27 when Inkwell's 148-character description was refused.
+function checkManifestLimits(dir) {
+  const m = readJson(path.join(dir, 'manifest.json'));
+  const who = path.basename(dir);
+  if ((m.name || '').length > 75) throw new Error(`${who}: name is ${m.name.length} characters, the store allows 75`);
+  if ((m.description || '').length > 132) throw new Error(`${who}: description is ${m.description.length} characters, the store allows 132`);
+}
+
 // Every file a page, the manifest or a script names must exist in the package (a missing one is a broken store item).
 function checkRefs(dir) {
   const missing = [];
@@ -97,6 +106,7 @@ if (timecheckId) {
 }
 if (readJson(path.join(ink, 'manifest.json')).key) throw new Error('Inkwell must not have a "key"');
 checkRefs(ink);
+checkManifestLimits(ink);
 const inkVersion = readJson(path.join(ink, 'manifest.json')).version;
 
 // ---------- Timecheck, without Onitry ----------
@@ -121,10 +131,10 @@ fs.writeFileSync(
   m.permissions = m.permissions.filter((x) => x !== 'nativeMessaging');
   m.host_permissions = m.host_permissions.filter((x) => !/127\.0\.0\.1|localhost/.test(x));
   m.description = 'Plan your school day, run focus blocks and gate distracting sites. A/B/C/D block days, nudges and a weekly review.';
-  if (m.description.length > 132) throw new Error('description is over the store’s 132 characters');
   writeJson(p, m);
 }
 checkRefs(tc);
+checkManifestLimits(tc);
 const tcVersion = readJson(path.join(tc, 'manifest.json')).version;
 
 const inkZip = path.join(OUT, `inkwell-${inkVersion}.zip`);

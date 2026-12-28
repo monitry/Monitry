@@ -2,6 +2,21 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## Privacy: one page per product at #/<product>/privacy (2026-12-28)
+
+- **Decision:** each product (Full Focus, ClassWatch, Inkwell, Timecheck) has its own policy page at
+  `#/<product>/privacy`; `#/privacy` became an overview with the website's own section; the same tab row on all of them.
+  The user asked for "a privacy policy tab ... separate for all products" with links like `onitry.com/#/inkwell/privacy`.
+- **Why a route and not the old scroll target:** `#/inkwell/privacy` used to scroll to a short section on the Inkwell
+  page. A store reviewer or a parent opening the store's privacy link should land on a page that is the policy, with
+  its own title and date. `parseRoute` intercepts `<product>/privacy` before the scroll rule; nothing else used those
+  ids (the sections are `id="your-data"` now).
+- **Why split the Onitry text:** ClassWatch films other people and Full Focus doesn't; one page mixing them made each
+  harder to read. The facts were kept word for word where they were already checked.
+- **Rejected:** separate HTML files per policy (Vite multi-page; more build config, and the hash links the user asked
+  for wouldn't work); query strings (`#/privacy?p=inkwell`); a single long page with anchors (no separate link per
+  product, which the user asked for).
+
 ## One repo for the suite, one folder per product (2026-12-27)
 
 - **Decision:** everything lives in `monitry/Monitry`: `inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`,

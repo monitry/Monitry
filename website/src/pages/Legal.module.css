@@ -136,6 +136,59 @@
   border-radius: 2px;
 }
 
+/* The row of policy tabs on the privacy pages (Overview, Full Focus, ClassWatch, Inkwell, Timecheck). */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+}
+
+.page .tabs a {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg2);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page .tabs a:hover {
+  border-color: var(--green-h);
+  color: var(--fg);
+}
+
+.page .tabs a[aria-current="page"] {
+  background: var(--green-h);
+  border-color: var(--green-h);
+  color: #0c0c0c;
+}
+
+/* The overview's list of policies: the link, then one line about the product. */
+.section .policyList {
+  list-style: none;
+  padding-left: 0;
+}
+
+.section .policyList li {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+}
+
+.section .policyList a {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
 .footerNav {
   border-top: 1px solid var(--border);
   padding-top: 24px;

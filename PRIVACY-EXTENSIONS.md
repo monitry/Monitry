@@ -1,6 +1,9 @@
 # Privacy policy: Inkwell and Timecheck
 
-_Last updated: 23 December 2026_
+_Last updated: 28 December 2026_
+
+The same policies, one page per extension, are on the website: `#/inkwell/privacy` and `#/timecheck/privacy`
+(`website/src/pages/privacy/`). Change both together.
 
 Inkwell (notes, drawing and a graphing calculator) and Timecheck (a planner and focus timer) are free Chrome extensions.
 This policy covers both.
@@ -50,4 +53,4 @@ either.
 ## Changes and contact
 
 If this policy changes, the new version will be posted here with a new date. Questions: open an issue at
-https://github.com/Craig47313/ChromeExtensionTest/issues.
+https://github.com/monitry/Monitry/issues.

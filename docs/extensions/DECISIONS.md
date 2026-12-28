@@ -2,6 +2,19 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## Inkwell's store screenshots are real captures of the side panel (2026-12-27)
+
+- **Decision:** inkwell-1…5 are screenshots of a whole headful Chromium window under Xvfb, with Inkwell in Chrome's own
+  side panel next to a made-up page, made by `scripts/store-shots-panel.js`.
+- **Why:** the user: "they show all the things mainly in the fullscreen version when this is a chrome extension. show its
+  use in the splitscreen thing. the whole purpose is desmos but not in another tab". A real capture shows the browser's
+  tab strip, address bar and panel header, so it reads as Chrome at a glance, and it can't drift from what users see.
+- **Rejected:** (1) the old approach of two page screenshots put side by side (kept only for Timecheck's timecheck-2): no
+  browser frame, so it reads as a web page. (2) Drawing a fake browser frame in HTML: imitates Chrome's UI by hand and
+  goes stale. (3) Dragging the panel edge with xdotool to set its width: works, but the Preferences key does the same
+  without depending on pixel positions. (4) Real-looking domains for the pages: they would name real sites; `*.test` is
+  reserved for exactly this.
+
 ## One repo for the suite, one folder per product (2026-12-27)
 
 - **Decision:** everything lives in `monitry/Monitry`: `inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`,

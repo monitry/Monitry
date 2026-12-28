@@ -233,7 +233,7 @@ export default function Home() {
             </Fact>
           </div>
           <div className={styles.linkRow}>
-            <a className={styles.textLink} href="#/privacy">Read the full privacy page</a>
+            <a className={styles.textLink} href="#/fullfocus/privacy">Read the full privacy policy</a>
           </div>
         </div>
       </section>

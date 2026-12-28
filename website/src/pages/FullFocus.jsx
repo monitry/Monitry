@@ -261,6 +261,7 @@ export default function FullFocus() {
             <div className={styles.cardActions}>
               <a className={styles.btnPrimary} href="#/docs/install">Install guide</a>
               <a className={styles.textLink} href="#/docs/costs">See the cost arithmetic</a>
+              <a className={styles.textLink} href="#/fullfocus/privacy">Privacy policy</a>
             </div>
           </article>
         </div>

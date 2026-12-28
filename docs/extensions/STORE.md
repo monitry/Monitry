@@ -8,7 +8,7 @@ memory of the dashboard and may be worded a little differently; the facts to ent
 
 ```bash
 node scripts/build-store.js                      # build/store/timecheck-<v>.zip and inkwell-<v>.zip
-node scripts/store-shots.js                      # build/store/shots/: 1280×800 screenshots and 440×280 promo tiles
+node scripts/store-shots.js                      # build/store/shots/: 1280×800 screenshots and 440×280 promo tiles (Linux: needs xvfb-run + ImageMagick)
 node scripts/build-store.js --timecheck-id <id>  # after Timecheck has its store ID: Inkwell that trusts it
 ```
 
@@ -111,12 +111,14 @@ sold, not used for unrelated purposes, not used for creditworthiness). Privacy p
 ## Inkwell
 
 **Name**: Inkwell — Notes & Drawing
-**Summary**: Rich notes, sketches, a graphing calculator and page annotations in Chrome's side panel. Clip text from any
-site and draw right on top of web pages.
+**Summary** (manifest description, 132 max): Notes, sketches and page annotations in a quick side panel. Also has a built-in Desmos-style calculator with tons of features.
 **Category**: Productivity → Tools (or "Productivity"); "Education" also fits
 **Language**: English
 
-**Description**:
+**Description** (the dashboard's Description field, 16,000 max): paste all of
+`docs/extensions/store-description-inkwell.txt` (11,902 characters, written 2026-12-27; every feature in it was checked
+against `inkwell/README.md`, `inkwell/guide.html` and the code). The short version below was the first draft:
+
 
 ```
 Inkwell is a notebook in Chrome's side panel, next to whatever you're reading.
@@ -150,38 +152,51 @@ Works with Timecheck (planner and focus timer, also free).
 > Inkwell is a note-taking tool in the side panel: text notes, drawings and calculator notes, with clipping from and
 > drawing on the page the user is reading.
 
-**Permission justifications**:
+**Permission justifications** (paste-ready, one per dashboard field; checked against the code on 2026-12-27):
 
-| Permission | Why |
-| --- | --- |
-| `storage`, `unlimitedStorage` | Notes, drawings and images are kept in `chrome.storage.local` on the user's computer; pasted images can be large. |
-| `sidePanel` | Inkwell opens in Chrome's side panel. |
-| `contextMenus` | Right-click "Save selection / link / page to Inkwell" and "Draw on this page". |
-| `activeTab` | When the user picks a menu item or the shortcut, read the selection or the page title and address of that tab, or start drawing on it. Only the tab the user acted on, only then. |
-| `scripting` | Injects the drawing layer (`content/annotate.js`) into the tab the user chose to draw on, and reads the selected text for clipping. |
-| Optional `tabs` | Asked for only if the user turns on "Notes for the site you're on" in the side panel (clips and drawings from the current page), which needs the current tab's address. |
-| Optional host permissions (`<all_urls>`) | Asked for only when the user starts drawing on a page from the side panel and `activeTab` doesn't cover it (no click on the page or menu first): Chrome then needs site access to inject the drawing layer. |
+- **storage**: Inkwell saves everything the user makes (text notes, drawings, stickies, calculator notes, drawings on web pages and settings) with chrome.storage.local, on the user's own computer. Inkwell has no server and no account, so this is where the notes live. Nothing stored is sent anywhere.
+- **unlimitedStorage**: Notes can hold pasted or dropped images, and drawings can include images and page screenshots. That quickly goes past the normal 10 MB limit of chrome.storage.local, and at the limit new notes can't be saved. unlimitedStorage lets a student keep a whole school year of notes without losing work. The data stays on the user's computer.
+- **sidePanel**: Inkwell's main interface is Chrome's side panel, so notes and the graphing calculator sit next to the page the user is reading instead of in another tab. Clicking the toolbar icon or pressing Alt+Shift+N opens Inkwell there.
+- **contextMenus**: Adds right-click items: "Save selection to Inkwell" (saves the selected text as a quote with a link to its page), "Save link to Inkwell", "Save this page to Inkwell" and "Draw on this page". They do nothing until the user picks one.
+- **activeTab**: When the user picks one of Inkwell's right-click items or presses the drawing shortcut (Alt+Shift+D), Inkwell uses that one tab: it reads the page's title and address to label a saved clip, puts the drawing layer on the page, and, if the user presses the camera button while drawing, captures the visible tab to save the page with their drawing as a note. Access is limited to the tab the user acted on, at that moment. Inkwell does not read pages in the background.
+- **scripting**: Used for one thing: when the user asks to draw on a page (right-click "Draw on this page", Alt+Shift+D, or the button in the side panel), Inkwell injects its drawing layer (content/annotate.js and the files it uses, all bundled in the extension) into that tab with chrome.scripting.executeScript. No remote code. The layer shows the drawing toolbar and the user's drawings, and saves them for that page's address in local storage.
+- **tabs** (optional): Off until the user turns on "Notes for the site you're on" in the side panel, and Chrome asks them first. With it, Inkwell can see the address of the active tab, so the panel can list the notes and drawings the user saved from that site, mark the ones from that exact page, and show a count on the toolbar icon. The address is only compared with the user's own saved notes, on their computer, and is never sent anywhere.
+- **Host permission** (optional `<all_urls>`, if the dashboard asks): Requested only when the user starts drawing on a page from the side panel's button, where Chrome's activeTab doesn't apply because the user didn't click the page or Inkwell's menu first. Chrome then needs site access to put the drawing layer on that page. It is never requested at install, and Inkwell doesn't read or change pages unless the user starts drawing on them.
+
+(Correction to the earlier table: `scripting` does not read selected text. The clip's text comes from the context menu's
+`info.selectionText`, see `saveClip` in `inkwell/background.js`. `scripting` only injects `ANNOTATOR_FILES`.)
 
 **Remote code**: No. MathQuill 0.10.1 and jQuery 3.7.1 are bundled in `lib/vendor/` (licenses in `lib/vendor/LICENSES.md`).
 
 **Data usage**: nothing collected or transmitted; certify the three statements.
 
-**Screenshots** (same rules, this order): `build/store/shots/inkwell-1.png` (calculator), `inkwell-2.png` (side panel note
-next to a page), `inkwell-3.png` (drawing on a web page), `inkwell-4.png` (a drawing), `inkwell-5.png` (statistics). **Promo tile**: `build/store/shots/promo-inkwell.png`.
+**Screenshots** (same rules, this order; since 2026-12-27 every one is the whole Chromium window with Inkwell in the real
+side panel next to a made-up page): `build/store/shots/inkwell-1.png` (calculator next to calculus homework: f, f′ = 0
+solved, midpoint sum), `inkwell-2.png` (pendulum lab: table, power fit, g), `inkwell-3.png` (statistics practice: t-test,
+shaded normal curve), `inkwell-4.png` (biology article: a selection with the right-click menu open on Inkwell's submenu, a
+note with a clip in the panel), `inkwell-5.png` (history article drawn on, essay note in the panel). **Promo tile**: `build/store/shots/promo-inkwell.png`.
 **Store icon**: `inkwell/icons/icon-128.png`.
 
 ## Privacy policy
 
 Both items need a privacy policy URL in the dashboard (the store asks for one when an item handles user content, and
-notes are user content even when they never leave the computer). The text is `PRIVACY-EXTENSIONS.md` at the repo root (it was
-`PRIVACY.md` in the old extensions repo). Public URL options, simplest first:
+notes are user content even when they never leave the computer).
+
+**Use the website's page for each item (since 2026-12-28, user's request):** `https://<site>/#/inkwell/privacy` for
+Inkwell and `https://<site>/#/timecheck/privacy` for Timecheck, where `<site>` is the domain `website-deploy` is served
+at (the user named `onitry.com`; not checked from here, the sandbox can't reach it). Source:
+`website/src/pages/privacy/InkwellPolicy.jsx` and `TimecheckPolicy.jsx`. They only work once the build with them is on the
+host (pushed to `website-deploy` on 2026-12-28; uploading to Porkbun is the user's step if it doesn't pull the branch).
+
+The short text is `PRIVACY-EXTENSIONS.md` at the repo root (it was `PRIVACY.md` in the old extensions repo); keep it
+and the website pages saying the same. Its URLs, as fallbacks:
 
 1. `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` once `claude/bold-davinci-spz652` is merged to
-   `main` (the repository is public), or
+   `main` (not yet: on 2026-12-28 the user said not to push to `main`), or
    `https://github.com/monitry/Monitry/blob/claude/bold-davinci-spz652/PRIVACY-EXTENSIONS.md` until then.
 2. The old URL, `https://github.com/Craig47313/ChromeExtensionTest/blob/claude/bold-davinci-spz652/PRIVACY.md`, keeps
    working as long as that repo and branch exist (the move to Monitry was not pushed there), and shows the same text.
-3. A page on the suite's website once that is deployed (`#/privacy`, which would then need a section for the extensions).
+3. (Done 2026-12-28: the website pages above.)
 
 ## Not verified
 

@@ -5,6 +5,68 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-28: store privacy-policy URLs are now website pages
+
+- The website has a policy page per product (details in `docs/PROGRESS.md`, same date): use
+  `https://<site>/#/inkwell/privacy` and `https://<site>/#/timecheck/privacy` in the dashboard (`STORE.md`, "Privacy
+  policy"). `PRIVACY-EXTENSIONS.md` (repo root) says the same in short; its date is 28 December 2026, it points at the
+  website pages, and its contact is `https://github.com/monitry/Monitry/issues` (was the old repo's issues).
+- No extension code changed; the extension tests were not re-run for this.
+- Found while checking: Inkwell can't turn "Notes for the site you're on" off once on (no `chrome.permissions.remove`);
+  `inkwell/guide.html` still links the old repo's issues (already in `PLAN.md`).
+
+---
+
+## 2026-12-27: Inkwell's store screenshots in the real side panel; permission justifications checked
+
+- User: the screenshots "show all the things mainly in the fullscreen version when this is a chrome extension. show its
+  use in the splitscreen thing. the whole purpose is desmos but not in another tab".
+- New `scripts/store-shots-panel.js` (`inkwellPanelShots`): five whole-window captures of headful Chromium under Xvfb,
+  with Inkwell in Chrome's real side panel (520 px) next to a made-up page on a `*.test` host: calculus homework,
+  pendulum lab with a fit, statistics practice, a biology article with the right-click menu on Inkwell's submenu, and a
+  history article drawn on. Details and gotchas in ARCHITECTURE ("Store builds"), the choice in DECISIONS.
+  `scripts/store-shots.js` now re-runs itself under `xvfb-run`, makes only Timecheck's pictures itself, then calls the
+  module; the old full-tab Inkwell code (`inkPage`, `NOTES`, `pageDrawingShot`, `HISTORY`) is gone.
+- Permission justifications: paste-ready text per dashboard field in `docs/extensions/STORE.md` (storage,
+  unlimitedStorage, sidePanel, contextMenus, activeTab, scripting, tabs, optional host access), each 224–466 characters.
+  Corrected the old table: `scripting` doesn't read the selection (`saveClip` uses the menu's `info.selectionText`); it
+  only injects `ANNOTATOR_FILES`. activeTab now also names `captureVisibleTab` (the drawing toolbar's camera button).
+- Verified: `node scripts/build-store.js && node scripts/store-shots.js` (from a clean `build/store/shots`) writes all 12
+  files; `identify` shows every PNG as 8-bit sRGB with no alpha, 1280×800 (promo tiles 440×280). I looked at all five
+  Inkwell pictures. The rows were checked in Node first (`InkMath.evaluate`: f′ = 0 on [0, 2π] gives 2π/3 and 4π/3;
+  the fit gives a = 2.0088 ± 0.0019, b = 0.5003 ± 0.0019; g = 9.783). Unit tests 241 pass.
+- Found, not fixed (in PLAN): the "Inkwell — Notes  Drawing" menu label (`&` read as a mnemonic), and a −1e-9 bound in a
+  restricted inequality's solution set.
+- Not verified: the run on a Mac (it needs Linux + Xvfb); whether the hover highlight in the submenu can be made to
+  show (it doesn't with xdotool moves).
+
+## 2026-12-27: a long store description for Inkwell
+
+- The user asked for a roughly 12,000-character description in plain language ("make it not sound ai"), for the
+  dashboard's Description field (16,000 max; their screenshot showed the 126-character summary pasted there).
+- Written to `docs/extensions/store-description-inkwell.txt` (11,902 characters, plain text with no Markdown, since the
+  field shows text as typed). `docs/extensions/STORE.md` points to it.
+- Each claim was checked against the code or the guide before it went in. Shortcuts: `inkwell/manifest.json` commands
+  and `app.js` keydown (Ctrl+Alt+N/D/C, `/`). Paste cleaning: `ALLOWED_TAGS`/`DROP_TAGS` in `app.js`. The page toolbar
+  sits at the bottom: `content/annotate.js`. Chrome pages and the PDF viewer are blocked: `guide.html` Questions. Chrome
+  116: `minimum_chrome_version`. GitHub issues are enabled on monitry/Monitry. There are no prices or comparisons, and
+  Desmos and the TI-84 are named only to describe what it works like.
+- Not verified: how the store shows it (only the dashboard preview shows that).
+
+## 2026-12-27: Inkwell's manifest description fits the store's 132 characters
+
+- The Chrome Web Store dashboard refused Inkwell's description (148 characters; the limit is 132) and the user shortened
+  it themselves. `inkwell/manifest.json` now has their text with "build in" fixed to "built-in": "Notes, sketches and
+  page annotations in a quick side panel. Also has a built-in Desmos-style calculator with tons of features." (126).
+  `docs/extensions/STORE.md` summary updated to match. Version stays 1.89.0 (nothing published yet).
+- Why it got through: `scripts/build-store.js` checked the 132 limit only for Timecheck's rewritten description. Now
+  `checkManifestLimits` checks name (75) and description (132) for both builds, and `tests/build-store.test.js` asserts
+  them for Inkwell too.
+- Verified: `node scripts/build-store.js` OK (the built manifest carries the new text); unit tests 241 pass; with a
+  140-character description written into the manifest for a moment, the build stops with "inkwell: description is 140
+  characters, the store allows 132" (the manifest was put back after).
+- Not verified: that the dashboard accepts the new zip (only an upload shows that).
+
 ## 2026-12-27: the extensions moved into monitry/Monitry (inkwell/, timecheck/)
 
 - **What and why:** the user asked for one repo with a folder per product, because Timecheck was a folder inside
