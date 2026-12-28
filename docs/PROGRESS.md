@@ -33,7 +33,10 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
   run on the build: each of the 6 policy hashes renders the right `h1`, title and current tab, at scroll 0; the Inkwell
   page's link and a tab click navigate; 14 distinct internal links on the privacy pages all render; no console errors.
   Screenshots at 1280 and 390 px looked right.
-- **Pushed:** the work branch, and the static build to `website-deploy` (on top of 44730c2, no force-push). **Not** to
+- **Pushed:** the work branch (51bad8a), and the static build of 51bad8a to `website-deploy` as efdfd6f (on top of
+  44730c2, no force-push; tracked files replaced by the fresh build). That build also carries the side-panel Inkwell
+  screenshots (9d71067) and fixes the deployed favicon letter ("M" → "O", as in `website/public/favicon.svg`). The same
+  Playwright check passed on the deploy folder itself (6/6 policy routes, 14 internal links, no console errors). **Not** to
   `main`: the user first asked for that, then, before any push, said "not to main, push the website only to the
   website branch". So `main` still lacks the restructure, `EXTENSIONS_ZIP_URL` (`main.zip`) still has no
   `inkwell/`/`timecheck/`, and the `main` GitHub URL of `PRIVACY-EXTENSIONS.md` is still a 404.
