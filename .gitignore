@@ -28,3 +28,4 @@ onitry/packaging/Onitry-preview.png
 
 # local dev environment (scripts/dev_env.sh)
 .venv/
+*.zip
