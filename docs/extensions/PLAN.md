@@ -3,7 +3,11 @@
 What is being worked on now, what is queued, and why. Update it when a task starts or finishes. History lives in
 `PROGRESS.md`; how things work lives in `ARCHITECTURE.md`. This file is the "what next".
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
+
+**Done 2026-12-28:** store privacy-policy URLs are website pages (`#/inkwell/privacy`, `#/timecheck/privacy`; see
+`STORE.md`). Queued, small: an "off" button for Inkwell's "Notes for the site you're on" (`chrome.permissions.remove({
+permissions: ['tabs'] })`, then update the Inkwell privacy page, which says there's no switch yet).
 
 **Done 2026-12-27:** the extensions moved into `monitry/Monitry` as `inkwell/` and `timecheck/` (user's request: one
 repo, one folder per product). Merging `claude/bold-davinci-spz652` to `main` there is now what makes the website's

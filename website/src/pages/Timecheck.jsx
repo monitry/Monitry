@@ -247,7 +247,7 @@ export default function Timecheck() {
       </section>
 
       {/* Privacy */}
-      <section className={`${styles.section} ${styles.alt}`} id="privacy">
+      <section className={`${styles.section} ${styles.alt}`} id="your-data">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Your data</p>
           <h2 className={styles.sectionTitle}>Everything stays in your browser</h2>
@@ -276,6 +276,9 @@ export default function Timecheck() {
               you add your own sites to the gate.
             </li>
           </ul>
+          <p className={styles.muted}>
+            The details are in <a href="#/timecheck/privacy">Timecheck&rsquo;s privacy policy</a>.
+          </p>
         </div>
       </section>
 

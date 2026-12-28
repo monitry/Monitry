@@ -180,15 +180,23 @@ note with a clip in the panel), `inkwell-5.png` (history article drawn on, essay
 ## Privacy policy
 
 Both items need a privacy policy URL in the dashboard (the store asks for one when an item handles user content, and
-notes are user content even when they never leave the computer). The text is `PRIVACY-EXTENSIONS.md` at the repo root (it was
-`PRIVACY.md` in the old extensions repo). Public URL options, simplest first:
+notes are user content even when they never leave the computer).
+
+**Use the website's page for each item (since 2026-12-28, user's request):** `https://<site>/#/inkwell/privacy` for
+Inkwell and `https://<site>/#/timecheck/privacy` for Timecheck, where `<site>` is the domain `website-deploy` is served
+at (the user named `onitry.com`; not checked from here, the sandbox can't reach it). Source:
+`website/src/pages/privacy/InkwellPolicy.jsx` and `TimecheckPolicy.jsx`. They only work once the build with them is on the
+host (pushed to `website-deploy` on 2026-12-28; uploading to Porkbun is the user's step if it doesn't pull the branch).
+
+The short text is `PRIVACY-EXTENSIONS.md` at the repo root (it was `PRIVACY.md` in the old extensions repo); keep it
+and the website pages saying the same. Its URLs, as fallbacks:
 
 1. `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` once `claude/bold-davinci-spz652` is merged to
-   `main` (the repository is public), or
+   `main` (not yet: on 2026-12-28 the user said not to push to `main`), or
    `https://github.com/monitry/Monitry/blob/claude/bold-davinci-spz652/PRIVACY-EXTENSIONS.md` until then.
 2. The old URL, `https://github.com/Craig47313/ChromeExtensionTest/blob/claude/bold-davinci-spz652/PRIVACY.md`, keeps
    working as long as that repo and branch exist (the move to Monitry was not pushed there), and shows the same text.
-3. A page on the suite's website once that is deployed (`#/privacy`, which would then need a section for the extensions).
+3. (Done 2026-12-28: the website pages above.)
 
 ## Not verified
 

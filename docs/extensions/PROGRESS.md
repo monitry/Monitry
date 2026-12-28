@@ -5,6 +5,18 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-28: store privacy-policy URLs are now website pages
+
+- The website has a policy page per product (details in `docs/PROGRESS.md`, same date): use
+  `https://<site>/#/inkwell/privacy` and `https://<site>/#/timecheck/privacy` in the dashboard (`STORE.md`, "Privacy
+  policy"). `PRIVACY-EXTENSIONS.md` (repo root) says the same in short; its date is 28 December 2026, it points at the
+  website pages, and its contact is `https://github.com/monitry/Monitry/issues` (was the old repo's issues).
+- No extension code changed; the extension tests were not re-run for this.
+- Found while checking: Inkwell can't turn "Notes for the site you're on" off once on (no `chrome.permissions.remove`);
+  `inkwell/guide.html` still links the old repo's issues (already in `PLAN.md`).
+
+---
+
 ## 2026-12-27: Inkwell's store screenshots in the real side panel; permission justifications checked
 
 - User: the screenshots "show all the things mainly in the fullscreen version when this is a chrome extension. show its

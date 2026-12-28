@@ -9,6 +9,7 @@ import Docs from "./pages/Docs.jsx";
 import About from "./pages/About.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
+import { parseRoute, POLICY_NAMES } from "./routes.js";
 
 // Pages live at #/docs, #/about, … so every page has a shareable link and the browser's back button works.
 // (A hash router needs no server rewrites, so it also works on GitHub Pages and any static host.)
@@ -28,12 +29,9 @@ const TITLES = {
 
 export const hrefFor = (id) => (id === "home" ? "#/" : `#/${id}`);
 
-// "#/docs/install" is the docs page, scrolled to its Install section.
-function routeFromHash() {
-  const [id = "", section = ""] = window.location.hash.replace(/^#\/?/, "").split(/[?#]/)[0].split("/");
-  const page = PAGES[id] ? id : "home";
-  return { page, section: PAGES[id] ? section : "" };
-}
+// "#/docs/install" is the docs page, scrolled to its Install section; "#/inkwell/privacy" is Inkwell's privacy policy
+// (routes.js, tested in website/tests/routes.test.js).
+const routeFromHash = () => parseRoute(window.location.hash, Object.keys(PAGES));
 
 // Pages call onNav("docs") to move around; it just changes the URL.
 const onNav = (id) => {
@@ -42,7 +40,7 @@ const onNav = (id) => {
 
 export default function App() {
   const [route, setRoute] = useState(routeFromHash);
-  const { page, section } = route;
+  const { page, section, policy } = route;
 
   useEffect(() => {
     const onHash = () => setRoute(routeFromHash());
@@ -51,22 +49,23 @@ export default function App() {
   }, []);
 
   // After every route change: top of the page, or the requested section. #/docs/<s> scrolls to id="sec-<s>"; on the other
-  // pages #/<page>/<s> scrolls to id="<s>" (e.g. #/timecheck/privacy).
+  // pages #/<page>/<s> scrolls to id="<s>" (e.g. #/inkwell/install). #/<product>/privacy is a page of its own.
   useEffect(() => {
     const target = section && document.getElementById(page === "docs" ? `sec-${section}` : section);
     if (target) target.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [page, section]);
+  }, [page, section, policy]);
 
   useEffect(() => {
-    document.title = page === "home" ? `Onitry — ${TITLES.home}` : `${TITLES[page]} — Onitry`;
-  }, [page]);
+    if (policy) document.title = `${POLICY_NAMES[policy]} privacy policy — Onitry`;
+    else document.title = page === "home" ? `Onitry — ${TITLES.home}` : `${TITLES[page]} — Onitry`;
+  }, [page, policy]);
 
   const Page = PAGES[page];
   return (
     <>
       <Nav current={page} />
-      <Page onNav={onNav} />
+      <Page onNav={onNav} policy={policy} />
       <SiteFooter />
     </>
   );

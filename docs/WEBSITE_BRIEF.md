@@ -39,7 +39,10 @@ everything in the browser:
 7. Use `site.js` constants for any URL. Don't hardcode `github.com/...` or an email.
 8. Hash routes: pages are `#/`, `#/fullfocus`, `#/classwatch`, `#/inkwell`, `#/timecheck`, `#/docs`, `#/about`,
    `#/privacy`, `#/terms`. Link with `href="#/docs"` (or call the `onNav("docs")` prop pages already receive).
-   `#/docs/<s>` scrolls to `id="sec-<s>"`; `#/<page>/<s>` on any other page scrolls to `id="<s>"` (e.g. `#/timecheck/privacy`).
+   `#/docs/<s>` scrolls to `id="sec-<s>"`; `#/<page>/<s>` on any other page scrolls to `id="<s>"` (e.g. `#/inkwell/install`),
+   except `#/<product>/privacy` (`fullfocus`, `classwatch`, `inkwell`, `timecheck`), which is that product's privacy
+   policy (`src/routes.js`, `src/pages/privacy/`). The store listings link `#/inkwell/privacy` and `#/timecheck/privacy`:
+   never break those. A privacy claim goes in the product's policy page, checked against its code like any other claim.
 9. Keep the existing visual language (dark theme, CSS variables in `src/index.css`, CSS modules). Don't add
    dependencies. Responsive down to 360px. Real headings in order, alt text, visible focus, sufficient contrast.
 10. Only edit the files your task owns. `npm run build` in `website/` must pass when you finish.

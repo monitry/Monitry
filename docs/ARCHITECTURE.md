@@ -144,10 +144,19 @@ only a Mac can check.
 
 Vite + React, CSS modules, no router library. **Hash routes**: `#/`, `#/fullfocus`, `#/classwatch`, `#/inkwell`,
 `#/timecheck`, `#/docs[/<section>]`, `#/about`, `#/privacy`, `#/terms` (`PAGES` and `TITLES` in `src/App.jsx`; nav tabs are
-`TABS` in `src/components/Nav.jsx`). `routeFromHash` keeps a second segment for every page: `#/docs/<s>` scrolls to
-`id="sec-<s>"`, `#/<page>/<s>` elsewhere scrolls to `id="<s>"` (e.g. `#/timecheck/privacy`); an unknown id goes to the top.
+`TABS` in `src/components/Nav.jsx`). Parsing is `parseRoute(hash, pageIds)` in `src/routes.js` (plain JS, tested by
+`website/tests/routes.test.js`); it returns `{ page, section, policy }`. A second segment scrolls: `#/docs/<s>` to
+`id="sec-<s>"`, `#/<page>/<s>` elsewhere to `id="<s>"` (e.g. `#/inkwell/install`); an unknown id goes to the top.
+**Privacy policies** (2026-12-28): `#/<product>/privacy` and `#/privacy/<product>` for `POLICY_IDS` = `fullfocus`,
+`classwatch`, `inkwell`, `timecheck` give `{ page: "privacy", policy: <product> }`; `src/pages/Privacy.jsx` renders a tab row
+(`nav[aria-label="Privacy policies"]`, `aria-current="page"` on the open one; Overview + the four, names in `POLICY_NAMES`)
+and the body from `src/pages/privacy/{FullFocus,ClassWatch,Inkwell,Timecheck}Policy.jsx`, or `Overview.jsx` (one card per
+product + "This website", `id="website"`) for plain `#/privacy`. Document title "`<Name>` privacy policy — Onitry".
+The date shown is `PRIVACY_UPDATED` in `site.js` (`LAST_UPDATED` is now only the Terms page's). The product pages'
+own data sections are `id="your-data"` (were `id="privacy"`) and link their policy. `PRIVACY-EXTENSIONS.md` at the repo
+root is the short form of the two extension policies; keep them saying the same.
 Pages call `onNav("docs")`, which sets the hash. `src/site.js` holds URLs and constants (`REPO_URL`, `ISSUES_URL`,
-`DOWNLOAD_URL`, `CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`, and for the extensions `EXTENSIONS_REPO_URL`,
+`DOWNLOAD_URL`, `CLONE_URL`, `APP_DATA_FOLDER`, `LAST_UPDATED`, `PRIVACY_UPDATED`, and for the extensions `EXTENSIONS_REPO_URL`,
 `EXTENSIONS_ISSUES_URL`, `EXTENSIONS_ZIP_URL`, `INKWELL_STORE_URL`, `TIMECHECK_STORE_URL`); change URLs only there. Copy
 rules: `docs/WEBSITE_BRIEF.md`.
 **Extension pages** (2026-12-26): `src/pages/Inkwell.jsx` and `src/pages/Timecheck.jsx` share `src/pages/Product.module.css`

@@ -282,7 +282,7 @@ export default function Inkwell() {
       </section>
 
       {/* Privacy */}
-      <section className={styles.section} id="privacy">
+      <section className={styles.section} id="your-data">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>Your data</p>
           <h2 className={styles.sectionTitle}>Everything stays in your browser</h2>
@@ -311,6 +311,9 @@ export default function Inkwell() {
               on, and access to sites for drawing from the side panel.
             </li>
           </ul>
+          <p className={styles.muted}>
+            The details are in <a href="#/inkwell/privacy">Inkwell&rsquo;s privacy policy</a>.
+          </p>
         </div>
       </section>
 
