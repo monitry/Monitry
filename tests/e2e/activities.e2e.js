@@ -7,7 +7,7 @@ async function seed(page) {
     const now = Date.now();
     const D = 86400000;
     const mk = (title, course, o = {}) => P.makeTask({ title, course, plan: null, ...o });
-    await P.addTasks([mk('CAD the claw', 'CAD', { estimate: 40, done: now - 2 * D }), mk('CAD mounting brackets', 'CAD', { due: P.dateKey(new Date(now + D)), kind: 'due', estimate: 30 })]);
+    await P.addTasks([mk('CAD the dynamic claw', 'CAD', { estimate: 45, someday: true }), mk('CAD the claw', 'CAD', { estimate: 40, done: now - 2 * D }), mk('CAD mounting brackets', 'CAD', { due: P.dateKey(new Date(now + D)), kind: 'due', estimate: 30 })]);
     const claw = (await P.store.get('pl:activities', [])).find((a) => a.key === 'cad the claw');
     const s = (min, d, o = {}) => ({ id: P.newId(), title: 'CAD the claw', activityId: claw.id, course: 'CAD', kind: 'focus', minutes: min, planned: min, start: now - d * D - min * 60000, end: now - d * D, outcome: 'done', ...o });
     await P.store.set('pl:sessions', [s(40, 2), s(40, 5, { onitry: { onPct: 80 } })]);

@@ -43,6 +43,9 @@ module.exports = {
       await tc.fill('#arName', 'Read chapter 4');
       await tc.click('#arAdd');
       await tc.waitForSelector('#queue .q-task');
+      // The "nothing to do" list starts empty since 2026-12-29; give it a row so it is audited and has an Edit button.
+      await tc.evaluate(() => InkPlan.addTasks([InkPlan.makeTask({ title: 'Practice problems', estimate: 30, someday: true })]));
+      await tc.waitForSelector('button.icon-btn[title="Edit"]');
       await audit(tc, `Timecheck planner (${scheme})`, found, source);
       const panel = await open(`chrome-extension://${TC_ID}/today.html?view=panel`);
       await audit(panel, `Timecheck panel (${scheme})`, found, source);

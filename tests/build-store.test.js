@@ -55,9 +55,7 @@ test('Timecheck store build: the edition flag turns Onitry off and gives general
   mem[P.K.settings] = { onitry: { enabled: true } };
   assert.equal((await P.getSettings()).onitry.enabled, false);
   assert.equal(await P.ensureSeeded(), true);
-  const tasks = mem[P.K.tasks];
-  assert.ok(tasks.length >= 3 && tasks.every((t) => typeof t.title === 'string' && t.title && t.someday));
-  assert.ok(!tasks.some((t) => /onitry|kaggle|internship/i.test(t.title)));
+  assert.equal(mem[P.K.tasks], undefined); // the "nothing to do" list starts empty
 });
 
 test('Inkwell store build: only runtime files, and it trusts the Timecheck ID it was given', () => {

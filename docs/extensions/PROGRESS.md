@@ -5,6 +5,20 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-29: Timecheck's "nothing to do" list starts empty
+
+- User: the first-run list showed the developer's own projects (CV2, Onitry, CAD, Kaggle…); "the general user does not
+  do these activities, start it off as blank". `ensureSeeded()` (`timecheck/lib/planner.js`) now adds no tasks in either
+  build (the store build used to add four general ones); it still sets `pl:meta.seeded`. Existing users keep their tasks.
+- Not changed: the source build's default subjects (`JOURNAL_COURSES`: Calc, MUN, FRC, ISAK…); the store build already
+  uses `STORE_COURSES` (Math, English, Science…).
+- Tests: `tests/build-store.test.js` expects no seeded tasks; `tests/e2e/activities.e2e.js` and `a11y.e2e.js` add the
+  task they need themselves. Verified: 241 unit tests pass; e2e activities, queue, advance, allow, breaks, link, stats
+  and a11y (with `AXE_PATH`) all pass; a fresh profile has 0 tasks and shows the empty list with its add box.
+- Timecheck's version was not bumped (0.9.0 has not been uploaded yet).
+
+---
+
 ## 2026-12-29: Inkwell submitted to the store before Timecheck
 
 - The user submitted Inkwell first (built with the development Timecheck ID, `build-store.js` without `--timecheck-id`).

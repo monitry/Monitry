@@ -1729,7 +1729,8 @@ carry `crop` fractions. Right-click menus use the shared `TCMenu` (`shared/menu.
   `docs.js` drops `[data-onitry]` tutorial steps, counts the review step from a finished session before this week, and
   rewrites `#archDesc`. Effects of `store: true` (`STORE` in `lib/planner.js`): `DEFAULT_COURSES` are `STORE_COURSES` (Math,
   English, Science, Chemistry, Physics, History, Language, Econ, CS, Art) instead of `JOURNAL_COURSES` (the developer's own),
-  and `ensureSeeded()` seeds four general someday tasks instead of the journal's projects. Storage keys are unchanged.
+  (`ensureSeeded()` seeds no tasks in any build since 2026-12-29: the "nothing to do" list starts empty; it only sets
+  `pl:meta.seeded`). Storage keys are unchanged.
 - `lib/planner.js` (`InkPlan`): pure logic **and** the storage layer. Used by the service worker and the pages.
 - `planner-bg.js` (`PlanBg`): all background behaviour: focus start/stop/advance, alarms, the gate, Onitry bridge calls,
   notifications, external messages.

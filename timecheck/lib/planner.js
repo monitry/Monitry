@@ -20,8 +20,8 @@
 
   const COLORS = ['#2f9e44', '#1971c2', '#e8590c', '#7048e8', '#c2255c', '#0c8599', '#e67700', '#5c940d', '#9c36b5', '#d6336c', '#1098ad', '#f08c00', '#495057', '#364fc7'];
 
-  // The store build (lib/edition.js: { store: true }) starts everyone with common school subjects and a few general
-  // first-run tasks; the source keeps the ones seeded from the journal this was built from.
+  // The store build (lib/edition.js: { store: true }) starts everyone with common school subjects; the source keeps the
+  // ones seeded from the journal this was built from. Neither seeds any tasks (ensureSeeded).
   const STORE = !!(g.TC_EDITION && g.TC_EDITION.store);
   const STORE_COURSES = [
     { name: 'Math', aliases: ['math', 'calc', 'calculus', 'algebra', 'geometry', 'precalc', 'stats'] },
@@ -982,24 +982,12 @@
     });
   }
 
-  // First run: seed the "nothing to do" list from the journal's recurring projects.
+  // First run. The "nothing to do" list starts empty in every build (2026-12-29, user: "the general user does not do
+  // these activities, start it off as blank"); it used to be seeded with the developer's own projects (source) or four
+  // general tasks (store). Kept as a function so the first-run mark (meta.seeded) still exists for older code paths.
   async function ensureSeeded() {
     const meta = await store.get(K.meta, {});
     if (meta.seeded) return false;
-    const seeds = (STORE ? [
-      ['Review today’s class notes', null, 20],
-      ['Read for 20 minutes', 'English', 20],
-      ['Plan next week', null, 15],
-      ['Clear out your bag and desk', null, 10],
-    ] : [
-      ['Finish the CV2 screen-grab project', 'CV2', 60],
-      ['Work on Onitry', 'Onitry', 60],
-      ['CAD the dynamic claw', 'CAD', 45],
-      ['Write 2 internship cold emails', null, 30],
-      ['Update personal website + CV', null, 45],
-      ['Kaggle practice', 'Kaggle', 30],
-    ]).map(([title, course, estimate], i) => makeTask({ title, course, estimate, someday: true, order: i }));
-    await store.update(K.tasks, [], (tasks) => (tasks.length ? tasks : seeds));
     await store.set(K.meta, { ...meta, seeded: Date.now() });
     return true;
   }
