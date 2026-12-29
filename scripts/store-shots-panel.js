@@ -108,6 +108,34 @@ const PAGES = {
 <p>On <span id="date">28 June 1914</span>, Archduke Franz Ferdinand was assassinated in Sarajevo. <span id="spark">Within weeks the alliances had turned a regional crisis into a European war.</span></p>
 <p>Britain entered when Germany invaded neutral <span id="bel">Belgium</span>.</p>`,
   }),
+  'chemclass.test/unit-7': sitePage({
+    title: 'Unit 7: Reactions · Chemistry',
+    brand: 'Chemistry · Period 3',
+    color: '#8a4b12',
+    nav: ['Calendar', 'Labs', 'Grades'],
+    body: `<h1>Unit 7: Chemical reactions</h1><p class="by">This week and next</p>
+<div class="box"><b>Unit 7 test: Wednesday.</b> Covers balancing, the five reaction types and stoichiometry (ch. 7.1–7.4).</div>
+<h2>Due</h2><ol><li>Lab write-up: decomposition of baking soda · Monday</li><li>Practice set 7.3 (1–20) · Tuesday</li><li>Test review packet · Wednesday</li></ol>
+<h2>Study tips</h2><p>Work the review packet in two or three short sessions instead of one long one the night before. Check each answer against the key, then redo the ones you missed.</p>`,
+  }),
+  'englishclass.test/gatsby/essay': sitePage({
+    title: 'Gatsby essay · English 11',
+    brand: 'English 11',
+    color: '#3b5b2a',
+    nav: ['Readings', 'Essays', 'Rubric'],
+    body: `<h1>Essay: The Great Gatsby</h1><p class="by">Draft due Friday · 800–1000 words</p>
+<p>Choose one symbol from the novel (the green light, the valley of ashes, or Gatsby's parties) and argue what it shows about the American Dream.</p>
+<h2>Steps</h2><ol><li>Finish chapters 5–7 and mark three passages.</li><li>Write a thesis you could argue against.</li><li>Outline: one paragraph per passage.</li><li>Draft, then read it aloud once before you hand it in.</li></ol>`,
+  }),
+  'schoolnews.test/clubs': sitePage({
+    title: 'Clubs and activities · Westfield High',
+    brand: 'Westfield High',
+    color: '#1f4e79',
+    nav: ['News', 'Clubs', 'Calendar'],
+    body: `<h1>Clubs and activities</h1><p class="by">Sign-ups open this week</p>
+<p>Robotics meets Tuesdays and Thursdays in room 114. No experience needed: the team builds, codes and drives a robot for the spring competition.</p>
+<p>Debate, art club and the school paper are also looking for new members. Stop by the library at lunch to sign up.</p>`,
+  }),
 };
 const HOSTS = [...new Set(Object.keys(PAGES).map((k) => k.split('/')[0]))];
 
@@ -198,20 +226,21 @@ function cdpEval(wsUrl, expression) {
   });
 }
 
-async function inkwellPanelShots({ STORE, OUT, W, H }) {
-  for (const cmd of ['import', 'convert']) if (!has(cmd)) throw new Error(`inkwell side-panel shots need ${cmd} (ImageMagick)`);
+// Chromium on the X display with one extension loaded and its side panel open, PANEL px wide, next to a tab. Returns
+// what the picture-taking code needs. `dir` is the extension folder to copy; `edit(manifest)` may change the copy.
+async function launchWithPanel({ STORE, OUT, W, H, dir, panelPath, panelWidth, edit, initScript }) {
+  for (const cmd of ['import', 'convert']) if (!has(cmd)) throw new Error(`side-panel shots need ${cmd} (ImageMagick)`);
   const { loadPlaywright, findChrome } = require(path.join(__dirname, '..', 'tests', 'e2e', 'lib.js'));
   const { chromium } = loadPlaywright();
-  // the copy of the store build, with host access to the made-up pages
-  const ext = fs.mkdtempSync(path.join(os.tmpdir(), 'ink-shots-ext-'));
-  fs.cpSync(path.join(STORE, 'inkwell'), ext, { recursive: true });
+  const ext = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-ext-'));
+  fs.cpSync(path.join(STORE, dir), ext, { recursive: true });
   const mf = JSON.parse(fs.readFileSync(path.join(ext, 'manifest.json'), 'utf8'));
-  mf.host_permissions = ['http://*.test/*'];
+  if (edit) edit(mf);
   fs.writeFileSync(path.join(ext, 'manifest.json'), JSON.stringify(mf, null, 2));
-  // a profile that already has the panel at PANEL_W
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ink-shots-profile-'));
+  // a profile that already has the panel at panelWidth
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-profile-'));
   fs.mkdirSync(path.join(profile, 'Default'));
-  fs.writeFileSync(path.join(profile, 'Default', 'Preferences'), JSON.stringify({ side_panel: { id_to_width: { kExtension: PANEL_W } } }));
+  fs.writeFileSync(path.join(profile, 'Default', 'Preferences'), JSON.stringify({ side_panel: { id_to_width: { kExtension: panelWidth } } }));
 
   const server = http.createServer((req, res) => {
     const html = PAGES[`${(req.headers.host || '').split(':')[0]}${req.url.split('?')[0]}`];
@@ -243,7 +272,14 @@ async function inkwellPanelShots({ STORE, OUT, W, H }) {
       `--unsafely-treat-insecure-origin-as-secure=${HOSTS.map(origin).join(',')}`,
     ],
   });
+  const cleanup = async () => {
+    await ctx.close();
+    server.close();
+    fs.rmSync(ext, { recursive: true, force: true });
+    fs.rmSync(profile, { recursive: true, force: true });
+  };
   try {
+    if (initScript) await ctx.addInitScript(initScript);
     let sw;
     for (let i = 0; i < 200 && !sw; i++) {
       sw = ctx.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://'));
@@ -251,38 +287,18 @@ async function inkwellPanelShots({ STORE, OUT, W, H }) {
     }
     const id = sw.url().split('/')[2];
     const devPort = fs.readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
-    const panelUrl = `chrome-extension://${id}/app.html`;
-    const inPanel = async (expr) => {
+    const panelUrl = `chrome-extension://${id}/${panelPath}`;
+    const panelTarget = async () => {
       for (let i = 0; i < 50; i++) {
         const list = await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json();
         const t = list.find((x) => x.url === panelUrl || x.url.startsWith(`${panelUrl}#`));
-        if (t) return cdpEval(t.webSocketDebuggerUrl, expr);
+        if (t) return t.webSocketDebuggerUrl;
         await sleep(200);
       }
       throw new Error('the side panel never showed up in /json/list');
     };
-
+    const inPanel = async (expr) => cdpEval(await panelTarget(), expr);
     const page = ctx.pages()[0] || (await ctx.newPage());
-    await page.goto(url('biologynotes.test/photosynthesis'));
-    // open the panel from a click in an extension page (sidePanel.open needs a user gesture)
-    const helper = await ctx.newPage();
-    await helper.goto(`chrome-extension://${id}/guide.html`);
-    await helper.evaluate(() => {
-      const b = document.createElement('button');
-      b.id = 'openPanel';
-      b.style = 'position:fixed;inset:0;z-index:99999';
-      b.onclick = async () => chrome.sidePanel.open({ windowId: (await chrome.windows.getCurrent()).id });
-      document.body.append(b);
-    });
-    await helper.click('#openPanel');
-    await sleep(1500);
-    await helper.close();
-    await page.bringToFront();
-    // the graph a little taller than the default in the stacked (narrow) layout; then reload so the panel reads it
-    await inPanel(`Store.setSettings({ calcSplit: { graph: 280 } }).then(() => location.reload())`);
-    await sleep(1500);
-    if (has('xdotool')) execFileSync('xdotool', ['mousemove', '4', String(H - 4)]); // the pointer out of the way
-
     const grab = (name) => {
       const raw = path.join(OUT, `.raw-${name}`);
       execFileSync('import', ['-window', 'root', raw]);
@@ -290,6 +306,43 @@ async function inkwellPanelShots({ STORE, OUT, W, H }) {
       fs.rmSync(raw);
       console.log(name);
     };
+    // open the panel from a click in an extension page (sidePanel.open needs a user gesture)
+    const openPanel = async (helperPath) => {
+      const helper = await ctx.newPage();
+      await helper.goto(`chrome-extension://${id}/${helperPath}`);
+      await helper.evaluate(() => {
+        const b = document.createElement('button');
+        b.id = 'openPanel';
+        b.style = 'position:fixed;inset:0;z-index:99999';
+        b.onclick = async () => chrome.sidePanel.open({ windowId: (await chrome.windows.getCurrent()).id });
+        document.body.append(b);
+      });
+      await helper.click('#openPanel');
+      await sleep(1500);
+      await helper.close();
+      await page.bringToFront();
+    };
+    return { ctx, sw, id, page, url, inPanel, panelTarget, grab, openPanel, cleanup };
+  } catch (e) {
+    await cleanup();
+    throw e;
+  }
+}
+
+async function inkwellPanelShots({ STORE, OUT, W, H }) {
+  const { sw, page, url, inPanel, grab, openPanel, cleanup } = await launchWithPanel({
+    STORE, OUT, W, H, dir: 'inkwell', panelPath: 'app.html', panelWidth: PANEL_W,
+    // host access to the made-up pages, so the drawing layer can go on without a toolbar click (activeTab)
+    edit: (mf) => { mf.host_permissions = ['http://*.test/*']; },
+  });
+  try {
+    await page.goto(url('biologynotes.test/photosynthesis'));
+    await openPanel('guide.html');
+    // the graph a little taller than the default in the stacked (narrow) layout; then reload so the panel reads it
+    await inPanel(`Store.setSettings({ calcSplit: { graph: 280 } }).then(() => location.reload())`);
+    await sleep(1500);
+    if (has('xdotool')) execFileSync('xdotool', ['mousemove', '4', String(H - 4)]); // the pointer out of the way
+
     const show = async (note, pageKey) => {
       await inPanel(`(async () => { const n = Store.createNote(${JSON.stringify(note)}); await Store.put(n); await Store.requestOpen(n.id); })()`);
       await page.goto(url(pageKey));
@@ -359,11 +412,129 @@ async function inkwellPanelShots({ STORE, OUT, W, H }) {
     await sleep(4200); // the "Draw on the page · Esc to exit" toast goes after 3.2 s
     grab('inkwell-5.png');
   } finally {
-    await ctx.close();
-    server.close();
-    fs.rmSync(ext, { recursive: true, force: true });
-    fs.rmSync(profile, { recursive: true, force: true });
+    await cleanup();
   }
 }
 
-module.exports = { inkwellPanelShots };
+// ---------- Timecheck (timecheck-1…5.png) ----------
+// The store build of Timecheck in the side panel (today.html?view=panel), next to made-up class pages. `setup(page)` fills
+// in the plan (store-shots.js: a class schedule, a week of use, today's queue, a running focus block); it runs in a tab
+// of today.html. The clock is shifted to `fakeTime` everywhere (pages, the panel, the service worker) so the pictures
+// are the same on every run; the panel isn't a Playwright page, so it gets the shift over the DevTools protocol.
+const TC_PANEL_W = 460;
+function shiftDate(off) {
+  const RealDate = Date;
+  class ShiftedDate extends RealDate {
+    constructor(...a) {
+      if (a.length) super(...a);
+      else super(RealDate.now() + off);
+    }
+    static now() {
+      return RealDate.now() + off;
+    }
+  }
+  globalThis.Date = ShiftedDate;
+}
+
+// Sends the calls in order. With waitForLoad, keeps the socket open until the page's next load event: a script added with
+// Page.addScriptToEvaluateOnNewDocument belongs to this DevTools session and is dropped when the socket closes, so
+// closing right after Page.reload would reload the page without it (found by trying: the panel kept the real clock).
+function cdpRun(wsUrl, calls, waitForLoad = false) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(wsUrl);
+    let n = 0;
+    let sent = false;
+    const done = () => {
+      ws.close();
+      resolve();
+    };
+    const next = () => {
+      if (n === calls.length) {
+        sent = true;
+        if (!waitForLoad) done();
+        return;
+      }
+      const [method, params] = calls[n];
+      ws.send(JSON.stringify({ id: ++n, method, params }));
+    };
+    ws.onopen = next;
+    ws.onmessage = (m) => {
+      const d = JSON.parse(m.data);
+      if (d.method === 'Page.loadEventFired' && sent) return setTimeout(done, 500);
+      if (d.id !== n) return;
+      if (d.error) return reject(new Error(JSON.stringify(d.error)));
+      next();
+    };
+    ws.onerror = () => reject(new Error('DevTools socket error'));
+  });
+}
+
+async function timecheckPanelShots({ STORE, OUT, W, H, setup, fakeTime }) {
+  const off = fakeTime.getTime() - Date.now();
+  const shift = `(${shiftDate.toString()})(${off});`;
+  const L = await launchWithPanel({ STORE, OUT, W, H, dir: 'timecheck', panelPath: 'today.html?view=panel', panelWidth: TC_PANEL_W, initScript: shift });
+  const { sw, id, page, url, inPanel, panelTarget, grab, openPanel, ctx } = L;
+  try {
+    await sw.evaluate((o) => {
+      const RealDate = Date;
+      class ShiftedDate extends RealDate {
+        constructor(...a) {
+          if (a.length) super(...a);
+          else super(RealDate.now() + o);
+        }
+        static now() {
+          return RealDate.now() + o;
+        }
+      }
+      globalThis.Date = ShiftedDate;
+    }, off);
+    const tc = await ctx.newPage();
+    await tc.goto(`chrome-extension://${id}/today.html`);
+    await tc.waitForSelector('#arName');
+    await setup(tc);
+    await tc.close();
+    await page.goto(url('mathclass.test/calculus/unit-4/practice'));
+    await openPanel('today.html');
+    // Timecheck opens its guide in a tab on install; only the class page stays
+    for (const p of ctx.pages()) if (p !== page) await p.close();
+    await page.bringToFront();
+    // the panel: the same clock shift before its scripts run, then a reload
+    await cdpRun(await panelTarget(), [['Page.enable', {}], ['Page.addScriptToEvaluateOnNewDocument', { source: shift }], ['Page.reload', {}]], true);
+    await sleep(2500);
+    if (has('xdotool')) execFileSync('xdotool', ['mousemove', '4', String(H - 4)]); // the pointer out of the way
+    const tab = async (name) => {
+      await inPanel(`(async () => { document.querySelector('button[data-tab="${name}"]').click(); window.scrollTo(0, 0); })()`);
+      await sleep(700);
+    };
+
+    // 1: today's queue with a focus block running, next to the homework it is for
+    await tab('today');
+    await sleep(1500);
+    grab('timecheck-1.png');
+    // 2: the week and what's coming up, next to the class page with the test on it
+    await page.goto(url('chemclass.test/unit-7'));
+    await tab('week');
+    await sleep(800);
+    grab('timecheck-2.png');
+    // 3: the gate: a distracting site during the block goes to Timecheck's page instead
+    await page.goto('http://www.youtube.com/watch?v=dQw4w9WgXcQ').catch(() => {});
+    await sleep(2000);
+    await tab('today');
+    grab('timecheck-3.png');
+    // 4: the log and Sunday's weekly review, next to the essay prompt
+    await page.goto(url('englishclass.test/gatsby/essay'));
+    await tab('journal');
+    await inPanel(`(async () => { const d = document.querySelector('#reviewCard details'); if (d) d.open = true; })()`);
+    await sleep(800);
+    grab('timecheck-4.png');
+    // 5: the free-time list (what to do instead of scrolling), next to a school page
+    await page.goto(url('schoolnews.test/clubs'));
+    await tab('someday');
+    await sleep(800);
+    grab('timecheck-5.png');
+  } finally {
+    await L.cleanup();
+  }
+}
+
+module.exports = { inkwellPanelShots, timecheckPanelShots };

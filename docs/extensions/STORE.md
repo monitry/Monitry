@@ -104,8 +104,10 @@ Works with Inkwell (notes and graphing calculator, also free): send a block from
 sold, not used for unrelated purposes, not used for creditworthiness). Privacy policy URL: see below.
 
 **Screenshots** (1280×800 RGB PNG, no alpha; the store takes at most 5, upload in this order):
-`build/store/shots/timecheck-1.png` (planner in a tab with a block running), `timecheck-2.png` (side panel next to a page),
-`timecheck-3.png` (the gate page), `timecheck-4.png` (class blocks), `timecheck-5.png` (Sunday's weekly review and log).
+all five show Timecheck in Chrome's side panel next to a class page (since 2026-12-29): `build/store/shots/timecheck-1.png`
+(queue with a focus block running, next to calculus homework), `timecheck-2.png` (Week tab: the 7 days and what's coming
+up, next to a chemistry class page), `timecheck-3.png` (the gate page in the tab after a YouTube visit during the block),
+`timecheck-4.png` (Log tab with Sunday's weekly review), `timecheck-5.png` (Free time tab with four ideas).
 **Small promo tile** (440×280): `build/store/shots/promo-timecheck.png`. **Store icon**: `timecheck/icons/icon-128.png`.
 
 ## Inkwell

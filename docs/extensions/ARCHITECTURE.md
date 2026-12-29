@@ -1849,8 +1849,20 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
   pictures and Sunday's weekly review is open. Timecheck: a class schedule, `seedWeek()` (a week of sessions, done tasks,
   journal lines, two gate passes, six check-ins, and a test/essay/quiz coming up, in the shapes `planner-bg.js` and
   `today.js` write; blocks that ran out are marked done two days later so nothing is overdue), four queued tasks and a
-  running block. `timecheck-5` is taken before `timecheck-1` with the review open, then the review is folded.
-  `timecheck-2` is a made-up article page and the panel page side by side.
+  running block, plus four free-time ideas (`setupTimecheck` in `store-shots.js`; the free-time list starts empty since
+  2026-12-29, so the pictures add their own).
+- **Timecheck's five (since 2026-12-29, `store-shots-panel.js` `timecheckPanelShots`)** use the same headful side-panel
+  setup as Inkwell's (shared `launchWithPanel`; panel width `TC_PANEL_W` = 460, panel page `today.html?view=panel`), each
+  panel tab next to a made-up page: 1 Queue (calculus homework), 2 Week (`chemclass.test/unit-7`), 3 the gate (a real
+  `http://www.youtube.com/watch` visit redirected by the DNR rule to `guard.html`; panel on Queue), 4 Log with the review
+  `<details>` open (`englishclass.test/gatsby/essay`), 5 Free time (`schoolnews.test/clubs`). Tabs are switched by
+  clicking `button[data-tab]` over the DevTools protocol. The setup runs in a separate `today.html` tab, which is closed
+  with the install-time guide tab, so only the class page is in the tab strip.
+  - Clock: `shiftDate(off)` (an offset `Date`) goes into pages via `ctx.addInitScript`, into the service worker via
+    `sw.evaluate`, and into the panel via CDP `Page.addScriptToEvaluateOnNewDocument` + `Page.reload`. Gotcha: that script
+    belongs to the DevTools session and is dropped when the socket closes, so `cdpRun(..., waitForLoad=true)` keeps the
+    socket open until `Page.loadEventFired`; closing right after the reload left the panel on the real clock (a
+    37971-minute timer and an empty queue, found on the first run).
 - **Inkwell's five (since 2026-12-27, `scripts/store-shots-panel.js` `inkwellPanelShots`)** are whole-window captures of a
   headful Chromium with Inkwell open in Chrome's real side panel next to a made-up page: 1 calculus homework (f, f′ = 0 on
   [0, 2π] solved, midpoint sum), 2 pendulum lab (table, `y_1 ~ a x_1^b`, g), 3 statistics practice (t-test, shaded normal
