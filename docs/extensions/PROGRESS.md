@@ -5,6 +5,18 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2026-12-29: Inkwell submitted to the store before Timecheck
+
+- The user submitted Inkwell first (built with the development Timecheck ID, `build-store.js` without `--timecheck-id`).
+  So the store Inkwell can't talk to the store Timecheck. Fix once Timecheck's item exists: bump Inkwell's `version`,
+  `node scripts/build-store.js --timecheck-id <id>`, upload the new `inkwell-<v>.zip` to the existing Inkwell item. The
+  "&" menu label fix (`PLAN.md`) can ride in the same update.
+- The user's merge (f3b82b4, cdad017) committed `.DS_Store` at the repo root; not yet removed.
+- Checked today: `node scripts/build-store.js` makes `timecheck-0.9.0.zip` (130 KB), no `key`, description 114 chars,
+  permissions match the justification table in `STORE.md`.
+
+---
+
 ## 2026-12-28: store privacy-policy URLs are now website pages
 
 - The website has a policy page per product (details in `docs/PROGRESS.md`, same date): use
