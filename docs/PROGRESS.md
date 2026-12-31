@@ -101,8 +101,8 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
     there.
 - **Known issues:**
   - `website-deploy` (efdfd6f, 2026-12-28) predates the copy changes above; deploy after the release (checklist D3).
-  - `main` is still 9cc9251 (October layout), 220 commits behind the branch with 0 ahead (counting this entry's last
-    commit), so updating it is a fast-forward.
+  - `main` is still 9cc9251 (October layout), about 220 commits behind the branch with 0 ahead (2026-12-31), so updating
+    it is a fast-forward.
   - No release exists: `/releases/latest` answers 302 to the empty Releases page (LAUNCH said 404; corrected there).
 - **Left:** `docs/FULLFOCUS_LAUNCH.md` for the owner; `docs/PLAN.md` for agents.
 
