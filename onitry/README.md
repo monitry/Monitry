@@ -14,6 +14,17 @@ Two AI-powered focus-monitoring products, one site (`../website/`), built on sha
 This README mostly covers **Full Focus**, the app with most of the setup steps. ClassWatch's setup/usage is in
 [`../classwatch/README.md`](../classwatch/README.md) and `room_cli.py --help`.
 
+## Download the Mac app
+
+Each version is on the repository's **Releases** page: `Onitry-apple-silicon.dmg` (M-series Macs) and `Onitry-intel.dmg`,
+with `SHA256SUMS.txt`. Open the `.dmg`, drag Onitry to Applications. The app is not notarized by Apple, so macOS refuses
+the first open: Control-click → Open (macOS 14 and earlier), or System Settings → Privacy & Security → Open Anyway
+(macOS 15 and later). The release notes (`packaging/RELEASE_NOTES.md`) and the website's Docs page have the rest.
+
+The app is built by `.github/workflows/build-mac.yml` on GitHub's Macs. Every build also checks that nothing in the
+bundle needs a newer macOS than it says (`packaging/check_min_macos.py`) and that the Keychain works
+(`Onitry --selftest`). A version tag (`v1.0.0`) makes a draft release; publish it on GitHub after testing the files.
+
 ## Free, bring your own key
 
 Onitry is free. You bring your own Anthropic API key (saved in the macOS Keychain, or set `ANTHROPIC_API_KEY`).

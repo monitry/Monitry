@@ -39,7 +39,7 @@ const FULLFOCUS_BUILT = [
   },
   {
     title: "Spending limit",
-    body: "Each session stops by itself when its estimated cost reaches a limit you set in Settings ($3 unless you change it; 0 turns it off). It is the app's own estimate, so keep a spend limit in the Anthropic Console too.",
+    body: "Each session stops by itself when its estimated cost reaches a limit you set in Configure ($3 unless you change it; 0 turns it off). It is the app's own estimate, so keep a spend limit in the Anthropic Console too.",
   },
   {
     title: "Session summary",

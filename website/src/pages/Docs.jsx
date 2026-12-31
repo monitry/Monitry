@@ -607,7 +607,7 @@ function Costs() {
         limit or run out of credit, checks fail with an error in the log until you fix it.
       </p>
       <p>
-        The window also has its own safety net: <em>Settings</em> has &ldquo;Stop when a session has
+        The window also has its own safety net: <strong>Configure</strong> (the Settings window) has &ldquo;Stop when a session has
         cost&rdquo;, set to $3 by default (enter 0 to turn it off). When the running estimate for the
         session reaches it, monitoring stops and the window tells you. It is Onitry&rsquo;s own
         estimate, not Anthropic&rsquo;s invoice, so the Console limit is still the hard stop.

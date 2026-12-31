@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in Full Focus, ClassWatch, Inkwell or Timecheck doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please **leave out screenshots of your screen, API keys and other private details**: this
+        page is public. A description of what you saw is enough.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which product?
+      options:
+        - Full Focus (the Mac app)
+        - ClassWatch
+        - Inkwell (Chrome extension)
+        - Timecheck (Chrome extension)
+        - The website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: >-
+        Mac app: Finder → Applications → Onitry → Get Info. From source: say so (and the commit, `git log -1 --oneline`).
+        Extensions: chrome://extensions, or "from the Chrome Web Store".
+      placeholder: "1.0.0, Apple Silicon"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS or Chrome version
+      description: Apple menu → About This Mac, or chrome://version
+      placeholder: "macOS 15.2, M2"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to make it happen again help most. Paste error lines from the app's log if there are any.
+    validations:
+      required: true

@@ -11,7 +11,7 @@ from PIL import Image
 
 def grab_screenshot(max_width: int = 1280, quality: int = 75) -> str:
     """Capture the primary screen and return it as a base64-encoded JPEG string."""
-    with mss.mss() as sct:
+    with mss.MSS() as sct:  # mss >= 10.2 (mss.mss() is deprecated there)
         monitor = sct.monitors[1]  # primary monitor ([0] is all displays together)
         raw = sct.grab(monitor)
         # mss hands over BGRA pixels; "BGRX" reads them as RGB and drops the alpha byte
