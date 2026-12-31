@@ -29,13 +29,16 @@ if [ "$want_py" = 1 ]; then
   . .venv/bin/activate
   python -m pip install --quiet --upgrade pip
   TMP="$(mktemp)"
+  # ClassWatch's tests need OpenCV and numpy (ultralytics is faked in them); Full Focus doesn't since 2026-12-31
   if [ "$(uname)" = "Darwin" ]; then
     cat onitry/requirements.txt > "$TMP"
+    OPENCV=opencv-python
   else
     # rumps (menu bar) is macOS-only; the headless OpenCV build has no GUI dependencies
-    grep -v '^rumps' onitry/requirements.txt | sed 's/^opencv-python\b/opencv-python-headless/' > "$TMP"
+    grep -v '^rumps' onitry/requirements.txt > "$TMP"
+    OPENCV=opencv-python-headless
   fi
-  python -m pip install --quiet -r "$TMP" -r onitry/server/requirements.txt ruff pytest pillow pyinstaller
+  python -m pip install --quiet -r "$TMP" -r onitry/server/requirements.txt "$OPENCV" numpy ruff pytest pillow pyinstaller
   rm -f "$TMP"
   echo "Python environment ready in .venv ($(python --version))"
 fi

@@ -1,25 +1,31 @@
-import base64
+"""The screenshot each check sends. Captured, scaled and JPEG-encoded in memory; nothing is written to disk.
 
-import cv2
+Pillow does the colour conversion, scaling and encoding (until 2026-12-31 OpenCV and numpy did; their current wheels need
+macOS 14/15, which made the packaged app fail on older Macs, see docs/DECISIONS.md)."""
+import base64
+import io
+
 import mss
-import numpy as np
+from PIL import Image
 
 
 def grab_screenshot(max_width: int = 1280, quality: int = 75) -> str:
-    """Capture the primary screen and return as base64-encoded JPEG string."""
+    """Capture the primary screen and return it as a base64-encoded JPEG string."""
     with mss.mss() as sct:
-        monitor = sct.monitors[1]  # primary monitor
+        monitor = sct.monitors[1]  # primary monitor ([0] is all displays together)
         raw = sct.grab(monitor)
-        img = np.array(raw)  # BGRA
+        # mss hands over BGRA pixels; "BGRX" reads them as RGB and drops the alpha byte
+        img = Image.frombytes("RGB", raw.size, raw.bgra, "raw", "BGRX")
 
-    img_bgr = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
-
-    h, w = img_bgr.shape[:2]
+    w, h = img.size
     if w > max_width:
         scale = max_width / w
-        img_bgr = cv2.resize(img_bgr, (max_width, int(h * scale)), interpolation=cv2.INTER_AREA)
+        # BOX averages the pixels each output pixel covers, like OpenCV's INTER_AREA that this replaced
+        img = img.resize((max_width, int(h * scale)), Image.Resampling.BOX)
 
-    ok, buf = cv2.imencode(".jpg", img_bgr, [cv2.IMWRITE_JPEG_QUALITY, quality])
-    if not ok:
-        raise ValueError("Failed to JPEG-encode screenshot")
-    return base64.b64encode(buf.tobytes()).decode("utf-8")
+    buf = io.BytesIO()
+    try:
+        img.save(buf, format="JPEG", quality=quality)
+    except (OSError, ValueError) as exc:
+        raise ValueError("Failed to JPEG-encode screenshot") from exc
+    return base64.b64encode(buf.getvalue()).decode("utf-8")

@@ -2,7 +2,11 @@
 # Run from the repo root. packaging/build_mac.sh does the whole thing, including the icon and the .dmg.
 import os
 
+from PyInstaller.utils.hooks import copy_metadata
+
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
+# CI passes the tag (v1.0.0); a bundle version is numbers only, so drop the "v".
+VERSION = os.environ.get("ONITRY_VERSION", "1.0.0").strip().lstrip("vV") or "1.0.0"
 
 block_cipher = None
 
@@ -10,7 +14,9 @@ a = Analysis(
     [os.path.join(ROOT, "onitry_app.py")],
     pathex=[ROOT],
     binaries=[],
-    datas=[],
+    # keyring finds its backends through its package metadata (entry points); without it in the bundle it falls back
+    # to keyring.backends.fail and Set Key fails. `Onitry --selftest` checks for that.
+    datas=copy_metadata("keyring"),
     hiddenimports=[
         # keyring picks its backend at runtime, so PyInstaller cannot see it
         "keyring.backends.macOS",
@@ -21,8 +27,9 @@ a = Analysis(
     ],
     hookspath=[],
     runtime_hooks=[],
-    # not part of Full Focus: the menu bar app (rumps) and ClassWatch's heavy dependencies
-    excludes=["rumps", "ultralytics", "torch", "torchvision", "matplotlib", "pytest", "IPython"],
+    # not part of Full Focus: the menu bar app (rumps) and ClassWatch's heavy dependencies (OpenCV and numpy too since
+    # 2026-12-31: the screenshot is Pillow's job now, and their wheels need macOS 14/15)
+    excludes=["rumps", "ultralytics", "torch", "torchvision", "matplotlib", "pytest", "IPython", "cv2", "numpy"],
     noarchive=False,
 )
 pyz = PYZ(a.pure)
@@ -48,8 +55,8 @@ app = BUNDLE(
     info_plist={
         "CFBundleName": "Onitry",
         "CFBundleDisplayName": "Onitry",
-        "CFBundleShortVersionString": os.environ.get("ONITRY_VERSION", "1.0.0"),
-        "CFBundleVersion": os.environ.get("ONITRY_VERSION", "1.0.0"),
+        "CFBundleShortVersionString": VERSION,
+        "CFBundleVersion": VERSION,
         "NSHighResolutionCapable": True,
         "LSMinimumSystemVersion": "11.0",
         # shown if macOS asks whether Onitry may control System Events (the focus reminder uses it)

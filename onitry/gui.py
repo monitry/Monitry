@@ -1317,7 +1317,8 @@ class FullFocusApp:
                  "see an empty desktop and every check would be wasted.\n\n"
                  "1. Press Open System Settings.\n"
                  "2. Switch on Onitry under Screen Recording (if you started it from a terminal, "
-                 "switch on that terminal).\n"
+                 "switch on that terminal). If it is already on, for example after installing a new "
+                 "version, switch it off and on again.\n"
                  "3. Quit Onitry and open it again. macOS only applies the change to a fresh start.",
             bg=BG, fg=FG, wraplength=380, justify="left",
         ).pack(anchor="w", pady=(0, 14))

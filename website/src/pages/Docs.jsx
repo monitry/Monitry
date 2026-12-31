@@ -148,8 +148,8 @@ conda activate onitry
 pip install -r requirements.txt`}</Code>
       <p>
         <code>requirements.txt</code> installs <code>anthropic</code>, <code>httpx</code>,{" "}
-        <code>keyring</code>, <code>rumps</code>, <code>mss</code>, <code>opencv-python</code>,{" "}
-        <code>Pillow</code> and <code>numpy</code>. Nothing else is needed for Full Focus.
+        <code>keyring</code>, <code>rumps</code>, <code>mss</code> and <code>Pillow</code>. Nothing
+        else is needed for Full Focus.
       </p>
 
       <h3>3. Run it</h3>
@@ -960,6 +960,17 @@ function Troubleshooting() {
           Settings, Privacy &amp; Security, Screen Recording (section 4), then quit it
           completely, reopen it and start again. Without the permission macOS does not hand over other
           apps&rsquo; windows, so the AI sees an empty desktop.
+        </p>
+      </QA>
+
+      <QA q="It worked, then I installed a new version and now it only sees the desktop">
+        <p>
+          The app is not signed by a registered Apple developer, so macOS may treat each new version as a
+          different app: the Screen Recording switch can still look on while it no longer applies. Switch
+          Onitry <strong>off and on again</strong> under System Settings, Privacy &amp; Security, Screen
+          Recording (or remove it with the minus button and start a session to add it back), then quit and
+          reopen Onitry. macOS may also ask once more for access to the Keychain item that holds your key;
+          allow it.
         </p>
       </QA>
 

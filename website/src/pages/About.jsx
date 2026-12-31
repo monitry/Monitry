@@ -38,12 +38,16 @@ const FULLFOCUS_BUILT = [
     body: "Checks stop after 5 minutes without mouse or keyboard input, so you are not paying for checks while you are away.",
   },
   {
+    title: "Spending limit",
+    body: "Each session stops by itself when its estimated cost reaches a limit you set in Settings ($3 unless you change it; 0 turns it off). It is the app's own estimate, so keep a spend limit in the Anthropic Console too.",
+  },
+  {
     title: "Session summary",
     body: "When you stop, you get the time monitored, percent on task, a timeline bar, the number of interruptions and what the session cost.",
   },
   {
     title: "Browser bridge",
-    body: "A local connection, protected by a pairing code, lets the separate Timecheck browser extension start, pause and stop monitoring and show your status.",
+    body: "A local connection, protected by a pairing code, lets the separate Timecheck browser extension start, pause and stop monitoring and show your status. Only the copy of Timecheck loaded from source has this link; the Chrome Web Store version does not.",
   },
   {
     title: "Weekly review",

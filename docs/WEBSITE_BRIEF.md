@@ -52,7 +52,9 @@ everything in the browser:
 **Platform and setup**
 - macOS only: `alerts/notifier.py` uses `osascript` and `say`; `requirements.txt` includes `rumps` (menu bar).
 - Python 3.11 is what CI uses; 3.10 is the floor (`X | None` annotations). Needs Tk (conda and python.org builds have it).
-- Dependencies: `requirements.txt` (anthropic, httpx, keyring, rumps, mss, opencv-python, Pillow, numpy).
+- Dependencies: `onitry/requirements.txt` (anthropic, httpx, keyring, rumps, mss, Pillow). Since 2026-12-31 no OpenCV or
+  numpy in Full Focus (the screenshot is scaled and encoded with Pillow, `capture/screen.py`); ClassWatch still needs both
+  (`classwatch/requirements-room.txt`).
 - Run: `python gui.py` (window) or `python menubar.py` (menu bar app, optional) or `python cli.py "task"` (terminal).
 - API key: stored in the macOS Keychain (service `onitry`) through the app's Set Key row. `cli.py` and `room_cli.py` read that
   same item, else `ANTHROPIC_API_KEY`. `cli.py` and the menu bar chat use Haiku like the window (`ONITRY_MODEL` overrides, terminal only). "No minimum macOS version" is known; do not write "macOS 13+".

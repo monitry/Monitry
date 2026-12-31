@@ -24,6 +24,7 @@ jobs:
           pip install -r onitry/requirements.txt
           pip install -r onitry/requirements-dev.txt
           pip install -r onitry/server/requirements.txt
+          pip install opencv-python numpy   # ClassWatch's tests (ultralytics is faked in them)
 
       - name: Run tests
         run: |

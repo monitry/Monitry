@@ -10,10 +10,24 @@ import multiprocessing
 import sys
 
 
+def keyring_problem(backend) -> str | None:
+    """None if `backend` (what keyring.get_keyring() returned) can store the API key, else why it can't.
+
+    When keyring finds no backend it falls back to keyring.backends.fail.Keyring, whose class name is "Keyring", the same
+    as the macOS backend's, so the module is what tells them apart. In a frozen app this happens if the backends' entry
+    points (keyring's package metadata) were not bundled; Set Key would then fail for every user."""
+    module = type(backend).__module__
+    if module.startswith("keyring.backends.fail"):
+        return f"no usable keyring backend ({module})"
+    if module.startswith("keyring.backends.chainer") and not getattr(backend, "backends", None):
+        return f"no usable keyring backend ({module} with nothing in it)"
+    return None
+
+
 def selftest() -> int:
     """Import every module the window needs, without opening one. Exits non-zero with the reason on failure."""
     problems = []
-    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "numpy", "cv2", "config", "gui", "core.paths", "core.budget", "capture.permission"):
+    for name in ("tkinter", "httpx", "anthropic", "keyring", "mss", "PIL.Image", "config", "gui", "core.paths", "core.budget", "capture.screen", "capture.permission"):
         try:
             __import__(name)
         except Exception as exc:  # report every failure, not just the first
@@ -21,8 +35,11 @@ def selftest() -> int:
     try:
         import keyring
 
-        backend = keyring.get_keyring().__class__.__name__
-        print(f"keyring backend: {backend}")
+        backend = keyring.get_keyring()
+        print(f"keyring backend: {type(backend).__module__}.{type(backend).__name__}")
+        problem = keyring_problem(backend)
+        if problem:
+            problems.append(f"keyring: {problem}")
     except Exception as exc:
         problems.append(f"keyring backend: {exc}")
     try:

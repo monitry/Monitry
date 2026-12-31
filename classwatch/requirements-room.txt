@@ -1,2 +1,5 @@
 -r ../onitry/requirements.txt
+# the camera and the detector; Full Focus itself needs neither since 2026-12-31
+opencv-python>=4.9.0
+numpy>=1.24.0
 ultralytics

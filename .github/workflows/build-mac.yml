@@ -1,14 +1,14 @@
 name: Build Mac app
 
-# Builds Onitry.app and a .dmg on real Macs. Runs when the packaging code changes, on a version tag (v*, which
-# also publishes a GitHub Release), or by hand from the Actions tab. The .dmg is also kept as a workflow artifact.
+# Builds Onitry.app and a .dmg on real Macs. Runs when the packaging code changes, on a version tag (v*), or by hand
+# from the Actions tab. The .dmg is always kept as a workflow artifact. On a tag, the `release` job then creates a DRAFT
+# GitHub Release with both .dmg files and SHA256SUMS.txt: test the files, then press Publish on GitHub (a draft is not
+# public, and the website's Download link only finds published releases).
 on:
   push:
     branches: ["claude/**", main]
     paths:
-      - "onitry/packaging/**"
-      - "onitry/onitry_app.py"
-      - "onitry/requirements.txt"
+      - "onitry/**"   # any app change: the bundle holds all of it (free minutes: the repo is public)
       - ".github/workflows/build-mac.yml"
     tags: ["v*"]
   workflow_dispatch:
@@ -51,6 +51,9 @@ jobs:
           ONITRY_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.0.0' }}
         run: sh packaging/build_mac.sh "dist/Onitry-${{ matrix.arch }}.dmg"
 
+      - name: Every library runs on the macOS the app promises (LSMinimumSystemVersion)
+        run: python packaging/check_min_macos.py dist/Onitry.app
+
       - name: Build the window and the permission dialog (a real screen session)
         run: |
           dist/Onitry.app/Contents/MacOS/Onitry --selftest-gui &
@@ -71,10 +74,29 @@ jobs:
           name: Onitry-${{ matrix.arch }}
           path: onitry/dist/Onitry-${{ matrix.arch }}.dmg
 
-      - name: Attach to the release
-        if: startsWith(github.ref, 'refs/tags/v')
+  # One job after both builds, so the release gets both files or nothing (two jobs creating the same draft would race
+  # and could make two drafts). Notes: onitry/packaging/RELEASE_NOTES.md.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Create the draft release (or update its files on a re-run)
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
         run: |
-          gh release view "${{ github.ref_name }}" >/dev/null 2>&1 || gh release create "${{ github.ref_name }}" --title "Onitry ${{ github.ref_name }}" --notes "Free. Bring your own Anthropic API key. Open the .dmg, drag Onitry to Applications, then right-click it and choose Open the first time."
-          gh release upload "${{ github.ref_name }}" "dist/Onitry-${{ matrix.arch }}.dmg" --clobber
+          (cd release && sha256sum Onitry-*.dmg > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/Onitry-*.dmg release/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" --draft --title "Onitry $TAG" --notes-file onitry/packaging/RELEASE_NOTES.md \
+              release/Onitry-*.dmg release/SHA256SUMS.txt
+          fi
