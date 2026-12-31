@@ -40,6 +40,7 @@ of the full-tab dashboard (and one fake side-by-side). Now all five are whole-wi
   `node scripts/build-store.js --timecheck-id <id>`, upload the new `inkwell-<v>.zip` to the existing Inkwell item. The
   "&" menu label fix (`PLAN.md`) can ride in the same update.
 - The user's merge (f3b82b4, cdad017) committed `.DS_Store` at the repo root; not yet removed.
+  - Note (2026-12-31): removed from the index and added to `.gitignore` in b10f7be (see `docs/PROGRESS.md`).
 - Checked today: `node scripts/build-store.js` makes `timecheck-0.9.0.zip` (130 KB), no `key`, description 114 chars,
   permissions match the justification table in `STORE.md`.
 

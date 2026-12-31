@@ -194,8 +194,9 @@ Gate: a published release whose `.dmg` you installed yourself.
 - [ ] **D2.** When the Chrome Web Store approves Inkwell and Timecheck, send the agent the two listing URLs
   (`https://chromewebstore.google.com/detail/…`). They go in `website/src/site.js`.
   - Until then the pages say "Coming to the Chrome Web Store".
-  - Also re-upload Inkwell 1.89.1, built with `--timecheck-id <Timecheck's store ID>`, so the two connect in the store
-    versions.
+  - Also send Timecheck's store ID (the 32 letters in its listing URL) right away. The agent bumps Inkwell to 1.89.1 and
+    builds it with `--timecheck-id <that ID>`; you upload that zip to the existing Inkwell item, so the two store
+    versions can talk to each other (the Inkwell you submitted trusts only the development Timecheck).
 - [ ] **D3.** Tell the agent "build the site and push it to website-deploy".
   - If Porkbun's static hosting is connected to that branch, the site updates by itself.
   - If not, download the branch as a ZIP from GitHub and upload its files in Porkbun's dashboard.
