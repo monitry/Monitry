@@ -4,6 +4,100 @@ Rule: see `CLAUDE.md`. Add an entry for every change. Don't edit old entries exc
 Each entry: what, why, files, how verified, not verified, known issues, what's left.
 
 
+## 2026-12-31: Full Focus launch blockers fixed (runs on macOS 11–14 again, keyring check, draft releases); the owner's launch checklist
+
+- **Why:** the user asked to "compile all the work needed to full launch full focus … be thorough … I want a
+  comprehensive thing for me to do by then". An audit (code, the Mac CI logs, website, release, repo) found blockers an
+  agent could fix; those are fixed below. Everything that needs the owner is in the new **`docs/FULLFOCUS_LAUNCH.md`**
+  (decisions, a step-by-step Mac test, release, website, announcement).
+- **Found:**
+  - In the Build Mac app logs of run 52084394081 (4e4fdef), pip installed `opencv_python-5.1.0.95-…-macosx_15_0` and
+    `numpy-2.4.6-…-macosx_14_0` wheels on both architectures, while `Info.plist` says `LSMinimumSystemVersion` 11.0. So
+    the shipped app would not load cv2/numpy on macOS 11–14.
+  - `--selftest` printed `keyring backend: Keyring`, which is the class name of both the macOS backend and keyring's
+    `fail` fallback.
+  - The release step raced between the two Mac jobs and published at once. Its notes said "right-click it and choose
+    Open", which macOS 15 no longer allows.
+- **Changed:**
+  - `onitry/capture/screen.py`: Pillow (`frombytes` "BGRX", `Resampling.BOX`, JPEG q75) instead of cv2/numpy, and
+    `mss.MSS()` (`mss.mss()` is deprecated in mss 10.2).
+  - Requirements and setup:
+    - `onitry/requirements.txt`: no opencv/numpy; `mss>=10.2.0`.
+    - `classwatch/requirements-room.txt` now lists `opencv-python` and `numpy`.
+    - `scripts/dev_env.sh` and `.github/workflows/ci.yml` install OpenCV (headless off macOS) and numpy for ClassWatch's
+      tests.
+  - `onitry/packaging/onitry.spec`:
+    - excludes `cv2`, `numpy`, `mss.linux`, `mss.windows`;
+    - `datas=copy_metadata("keyring")`;
+    - `VERSION` from `ONITRY_VERSION` with the leading `v` stripped.
+  - `onitry/packaging/check_min_macos.py` (new), wired into `build-mac.yml` right after the build.
+  - `onitry/onitry_app.py`: `keyring_problem()`; `--selftest` prints `module.class` and fails on a fail or empty
+    chainer backend; new `--selftest-capture` (one `grab_screenshot()`, decoded in memory, dropped).
+  - `.github/workflows/build-mac.yml`:
+    - runs on any `onitry/**` change;
+    - minimum-macOS step;
+    - capture step (30 s guard);
+    - new `release` job: on a `v*` tag, after both builds, a **draft** release with both `.dmg` files, `SHA256SUMS.txt`
+      and `onitry/packaging/RELEASE_NOTES.md` (new); a re-run uses `--clobber`.
+  - `onitry/gui.py`: Screen Recording dialog step 2 adds "If it is already on, for example after installing a new
+    version, switch it off and on again."
+  - Website:
+    - Docs: new troubleshooting answer for a new version that only sees the desktop; requirements sentence without
+      opencv/numpy; the spending limit is in **Configure**.
+    - About: a "Spending limit" card; "Browser bridge" says only the source copy of Timecheck has the link.
+  - Repo:
+    - `.github/ISSUE_TEMPLATE/bug_report.yml` and `config.yml` (new; it asks people to leave out screenshots and keys);
+    - `.DS_Store` untracked and added to `.gitignore`;
+    - `onitry/README.md`: "Download the Mac app" section.
+  - Docs: ARCHITECTURE (capture, bundle, checks, release), DECISIONS (two entries), WEBSITE_BRIEF (dependencies),
+    FULLFOCUS_LAUNCH (new), LAUNCH (pointer and corrections), PLAN.
+  - Commits: b10f7be, 82b9102, f832fc0, plus the docs commit.
+- **Verified (Linux, this container):**
+  - `onitry` unittest: 274 OK (new: `test_check_min_macos.py` 8, `test_onitry_app.py` 10; `test_screen.py` rewritten,
+    9). `classwatch`: 52 OK. `ruff check .` clean. `actionlint` (pip `actionlint-py`) clean on all workflows.
+  - Website: `npx vite build` OK; `node --test website/tests/*.test.js` 12 pass; `website/tests/a11y.mjs` reports "no
+    accessibility violations on 14 routes at 2 widths, and the phone menu".
+  - In a fresh venv with only `onitry/requirements.txt` (minus rumps) and `server/requirements.txt`: cv2 and numpy absent,
+    269 tests OK (before the 5 `--selftest-capture` tests existed).
+  - A real capture under `xvfb-run` at 2560×1440 with `-W error::DeprecationWarning`: 1280×720 JPEG, 15027 bytes,
+    0.19 s; `python onitry_app.py --selftest-capture` under Xvfb: ok.
+  - PyInstaller build of the spec on Linux: OK. `PYZ-00.toc` holds mss, mss.base, mss.darwin, mss.exception, mss.factory,
+    mss.models, mss.screenshot and mss.tools, with no mss.linux or mss.windows. The `keyring-25.7.0.dist-info` is bundled.
+- **Verified (Mac CI):**
+  - b10f7be: the new check failed on Intel. Seven Homebrew X11 libraries at minos 14.0 (`libX11`, `libxcb*`,
+    `libXdmcp`) came in through mss's Linux backend (`ctypes.util.find_library("X11")` etc.).
+  - 82b9102 (run 53008325668): both green.
+    - `keyring backend: keyring.backends.macOS.Keyring`.
+    - The highest minimum is 10.13 on Intel and 11.0 on arm64, over 80 Mach-O files.
+    - `selftest-gui ok`; `screen recording permission: granted` on both runners; the app stays up.
+    - `.dmg` artifacts: 25.9 MB arm64 and 27.7 MB Intel, against 53.8 and 81.3 MB in run 52084394081.
+  - f832fc0 (run 53009038157): both green. Intel (macOS 15): `selftest-capture ok: 1280x720 JPEG, 33599 bytes, kept in
+    memory only`. Apple Silicon (macOS 26): `selftest-capture ok: 1024x768 JPEG, 42651 bytes` (that runner's screen is
+    1024×768, so no downscale). The `release` job was skipped, as it should be without a tag. Linux tests green.
+  - Runner images: `macos-15-intel` is macOS 15 (`macos-15` 20261215.0925); `macos-latest` is `macos-26-arm64`
+    (20261215.0569).
+- **Checked outside the repo (2026-12-31):**
+  - Anthropic Consumer Terms (effective 2025-10-08): 18+, but they say the Commercial Terms govern "any Anthropic API key,
+    the Anthropic Console".
+  - Commercial Terms (effective 2025-06-17): no age; "not for consumer use".
+  - So the API age rule is unclear for students. This is decision A2 in the checklist.
+  - Apple Developer Program: legal age of majority, 18 on Apple's comparison page.
+  - Artifacts expire after 90 days (`expires_at` 2027-03-31).
+- **Not verified:**
+  - the `release` job (runs only on a tag; no tag pushed);
+  - the app on macOS 11–14;
+  - anything a person does: Gatekeeper, Set Key, the Keychain prompt, granting Screen Recording, a session with a real
+    key, the spending limit tripping for real;
+  - the "switch it off and on after an update" advice (written from how ad-hoc signing and TCC behave, not observed);
+  - whether soft notifications (osascript `display notification`) are filed under Script Editor and need allowing
+    there.
+- **Known issues:**
+  - `website-deploy` (efdfd6f, 2026-12-28) predates the copy changes above; deploy after the release (checklist D3).
+  - `main` is still 9cc9251 (October layout), 217 commits behind with 0 ahead.
+  - No release exists: `/releases/latest` answers 302 to the empty Releases page (LAUNCH said 404; corrected there).
+- **Left:** `docs/FULLFOCUS_LAUNCH.md` for the owner; `docs/PLAN.md` for agents.
+
+
 ## 2026-12-28: a privacy policy page for each product on the website; build pushed to `website-deploy`
 
 - **Why:** the user asked: "add a privacy policy tab to the website and push to main so link like

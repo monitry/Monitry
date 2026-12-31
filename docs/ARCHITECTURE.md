@@ -213,7 +213,8 @@ macOS-only `node_modules`; it is untracked now, and `website/dist/` is git-ignor
   selftests and "stays running for 8 s"), a real monitoring session (needs a real key and screen). The capture code itself can be run
   on Linux under Xvfb: `xvfb-run -a -s "-screen 0 2560x1440x24" .venv/bin/python onitry/onitry_app.py --selftest-capture` (run in
   `onitry/`); this uses mss's Linux backend, not the macOS one.
-- Not tested anywhere yet: the app on macOS 11–14 (CI Macs are macOS 15 and the `macos-latest` image), a person's first install.
+- Not tested anywhere yet: the app on macOS 11–14 (the CI Macs, 2026-12: `macos-15-intel` = macOS 15 on Intel, `macos-latest` =
+  macOS 26 on Apple Silicon), a person's first install.
 
 ## Known issues and traps (from the 2026-11-26 audit)
 

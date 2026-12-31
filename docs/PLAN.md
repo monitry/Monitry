@@ -4,7 +4,27 @@ What is being worked on now, what is queued, and why. Update it when a task star
 `PROGRESS.md`, how things work is in `ARCHITECTURE.md`, and the launch checklist (decisions only a person can make) is in
 `LAUNCH.md`. This file is the "what next" for agents.
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-31.
+
+## Now: launch Full Focus (2026-12-31)
+
+The owner's ordered list is **`docs/FULLFOCUS_LAUNCH.md`**: A decisions, B a step-by-step test on their Mac, C release
+(fast-forward `main`, tag, test the draft, publish), D website, E announce, F after launch. Agent-fixable blockers were
+fixed on 2026-12-31 (PROGRESS): the app runs on macOS 11–14 again (no OpenCV/numpy/X11 libs in the bundle,
+`check_min_macos.py` guards it), the self-test checks the keyring backend and takes a screenshot, a tag makes a draft release.
+
+Agent tasks, each waiting for the owner:
+
+1. Part B report: fix what broke; if soft notifications don't show, document the Script Editor setting in the Docs
+   troubleshooting (only once observed); correct the "switch off and on after an update" answer if B11 shows otherwise;
+   put the macOS versions tested into `onitry/packaging/RELEASE_NOTES.md`.
+2. Part A answers: `LICENSE` and the "open source"/"free" wording (A1); audience wording on the site (A2); the model and
+   cost text if Haiku 5.5 wins (A3: `config.HAIKU_MODEL`, `website/src/costModel.js`, WEBSITE_BRIEF together); About (A10).
+3. When asked: fast-forward `main` to `claude/bold-davinci-spz652` (C1); tag `v1.0.0` on `main` (C2, then watch the
+   `release` job: it has never run); build the site and push it to `website-deploy` (D3, only after the release is
+   published); store URLs into `site.js` (D2); `og:` tags once the domain is confirmed (D5).
+4. Later (Part F): the app installs its native-messaging host for the store Timecheck ID; a Timecheck update that asks
+   for `nativeMessaging` again; notarization in `build-mac.yml` if the owner buys the Apple membership.
 
 **Done 2026-12-28:** a privacy policy page per product (`#/fullfocus/privacy`, `#/classwatch/privacy`,
 `#/inkwell/privacy`, `#/timecheck/privacy`, overview `#/privacy`); the build pushed to `website-deploy`. Not pushed to
@@ -26,7 +46,7 @@ Website pages for the extensions (`#/inkwell`, `#/timecheck`) were added 2026-12
 store URLs into `website/src/site.js` once approved, merge `claude/bold-davinci-spz652` to `main` here (the ZIP link and the privacy-policy link), then
 deploy (LAUNCH.md step 9). Retake `public/shots/*.webp` after any visible UI change.
 
-## Needs a person (blocking the Onitry launch, see LAUNCH.md "Still open")
+## Needs a person (blocking the Onitry launch; superseded 2026-12-31 by `docs/FULLFOCUS_LAUNCH.md`, kept for history)
 
 1. Decide: repo public + license, one name, contact address, ClassWatch in or out.
 2. Try the app on a real Mac: the permission dialog, the spending limit tripping with a real key, a full session.

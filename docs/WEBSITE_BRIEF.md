@@ -57,7 +57,10 @@ everything in the browser:
   (`classwatch/requirements-room.txt`).
 - Run: `python gui.py` (window) or `python menubar.py` (menu bar app, optional) or `python cli.py "task"` (terminal).
 - API key: stored in the macOS Keychain (service `onitry`) through the app's Set Key row. `cli.py` and `room_cli.py` read that
-  same item, else `ANTHROPIC_API_KEY`. `cli.py` and the menu bar chat use Haiku like the window (`ONITRY_MODEL` overrides, terminal only). "No minimum macOS version" is known; do not write "macOS 13+".
+  same item, else `ANTHROPIC_API_KEY`. `cli.py` and the menu bar chat use Haiku like the window (`ONITRY_MODEL` overrides, terminal only). Minimum macOS (since 2026-12-31): the Mac app declares 11.0 (`LSMinimumSystemVersion`), and the build fails if any
+  bundled binary needs newer (`onitry/packaging/check_min_macos.py`). CI runs it on macOS 15 (Intel) and 26 (Apple Silicon);
+  nobody has run it on 11–14. Copy may say "made for macOS 11 and later", not "tested on macOS 11". From source: no stated
+  minimum; do not write "macOS 13+".
 
 **Permissions**
 - Screen Recording for the app that runs Python (the terminal or Python itself). `capture/screen.py` uses `mss`.

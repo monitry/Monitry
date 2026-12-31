@@ -1,5 +1,9 @@
 # Launch plan
 
+**Full Focus (the Mac app): the owner's step-by-step checklist is [`FULLFOCUS_LAUNCH.md`](FULLFOCUS_LAUNCH.md)**
+(2026-12-31: decisions, Mac test script, release, website, announcement). The sections below are the earlier plans and
+their status, kept for history.
+
 ## Suite launch, December 2026: the two Chrome extensions first (added 2026-12-23)
 
 The user's direction (2026-12-23): launch before Christmas; Inkwell and Timecheck go to the Chrome Web Store now, Timecheck
@@ -119,6 +123,8 @@ looked at it in a real browser at phone and desktop width.
 (PyInstaller; app icon; data in `~/Library/Application Support/Onitry`). Each build runs `Onitry --selftest`, opens the
 app for 8 seconds and checks it is still running, then keeps the `.dmg` as a workflow artifact. Pushing a tag such as
 `v1.0.0` also creates a GitHub Release with both `.dmg` files attached. First run on 2026-11-26: both builds green.
+*(2026-12-31: a tag now creates a **draft** release, published by hand after testing; the build also checks the
+minimum macOS, the keyring backend and one in-memory screenshot. See ARCHITECTURE "Mac app".)*
 
 What it is not: **notarized**. macOS asks each new user to approve the app once (Control-click, Open; on macOS 15 and
 later, System Settings, Privacy & Security, Open Anyway). The site says so. Removing that step needs an Apple Developer
@@ -183,6 +189,8 @@ Still open, in order:
    `room_cli.py` needs a key just to print `--help`; the GUI and `BRIDGE.md` disagree on where the pairing code goes.
 3. **Try the app on a Mac** (section 4), then tag `v1.0.0` to publish the release. Publish the release BEFORE deploying the
    site: the Download button points at the latest release and shows a 404 until one exists.
+   *(Correction 2026-12-31: not a 404. `/releases/latest` answers 302 to the Releases page, which is empty until a
+   release is published.)*
 4. **Legal review** of Privacy and Terms; add a real name or story to the About page (marker in `About.jsx`).
 5. **Merge and deploy:** open the pull request, merge, tag `v1.0.0`, build the site, push `dist/` to `website-deploy`,
    upload to Porkbun, re-run the browser checks on the real domain. Publish the Timecheck extension (or link it) first.

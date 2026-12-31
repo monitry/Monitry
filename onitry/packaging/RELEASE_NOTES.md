@@ -9,7 +9,8 @@ Onitry is free. You bring your own Anthropic API key. There is no account and no
 | `Onitry-apple-silicon.dmg` | Macs with an M-series chip (M1 and later) |
 | `Onitry-intel.dmg` | Macs with an Intel processor |
 
-Not sure which? Apple menu → About This Mac shows the chip. Needs macOS 11 (Big Sur) or later.
+Not sure which? Apple menu → About This Mac shows the chip. Made for macOS 11 (Big Sur) and later. Every build is checked
+automatically on macOS 15 (Intel) and macOS 26 (Apple Silicon): it starts, builds its window and takes a screenshot.
 
 `SHA256SUMS.txt` has the checksums. To check a download: `shasum -a 256 ~/Downloads/Onitry-*.dmg`.
 
