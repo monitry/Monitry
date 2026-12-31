@@ -148,6 +148,11 @@ public repo), tags `v*`, and workflow_dispatch; always uploads the artifact `Oni
 (a re-run) it re-uploads with `--clobber`. A **draft** is invisible to the public and to `/releases/latest`: the person tests the
 files, then presses Publish on GitHub. (Before 2026-12-31 each Mac job created/uploaded to a public release itself, racing.) **Not notarized**: macOS asks for approval on first open (Control-click, Open; macOS 15+: Settings,
 Privacy & Security, Open Anyway). Notarization needs an Apple Developer account (not set up).
+Gotcha (seen 2026-12-31, run 53010619895): a `macos-latest` (arm64) job can sit queued and end **cancelled** after ~15 min with
+the annotation "The job was not acquired by Runner of type hosted even after multiple attempts" (plus a notice that macOS arm64
+runners have capacity constraints). No step ran, so it says nothing about the code: re-run it with
+`gh api -X POST repos/monitry/Monitry/actions/runs/<run id>/rerun-failed-jobs` (or **Re-run failed jobs** on GitHub). On a tag
+that also re-runs `release`, which was skipped because a `needs` job didn't succeed.
 `ci.yml` (tests on macOS) runs on pushes to `main` and pull requests.
 `linux-tests.yml` (new 2026-12-06): on every push to `claude/**`/`main` and on pull requests, on `ubuntu-latest`: `scripts/dev_env.sh --py` then
 `unittest` in `onitry/` and in `classwatch/`, and `ruff check .` at the root; `scripts/dev_env.sh --site` then `node --test website/tests/*.test.js`, a site build and `website/tests/a11y.mjs` (axe-core on every route at 360 and 1280 px, plus the open phone menu;

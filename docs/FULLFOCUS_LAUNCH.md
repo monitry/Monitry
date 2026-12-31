@@ -163,6 +163,8 @@ Gate: B2–B10 behave as expected, or the agent has fixed what didn't and you re
   - Then the `release` job creates a **draft** release "Onitry v1.0.0" with `Onitry-apple-silicon.dmg`,
     `Onitry-intel.dmg` and `SHA256SUMS.txt`. The notes come from `onitry/packaging/RELEASE_NOTES.md`.
   - If a build fails, there is no draft. Tell the agent.
+  - One exception you can fix yourself: if the Apple Silicon job ends **cancelled** with "The job was not acquired by
+    Runner", GitHub had no free Mac and nothing ran. Open the run and press **Re-run failed jobs**; the draft follows.
 - [ ] **C3. Test the draft.**
   1. GitHub → Releases → the draft (only you can see it) → download your `.dmg`.
   2. In Terminal, run `shasum -a 256 ~/Downloads/Onitry-*.dmg` and compare with `SHA256SUMS.txt`.

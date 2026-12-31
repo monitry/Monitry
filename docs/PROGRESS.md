@@ -74,6 +74,12 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
   - f832fc0 (run 53009038157): both green. Intel (macOS 15): `selftest-capture ok: 1280x720 JPEG, 33599 bytes, kept in
     memory only`. Apple Silicon (macOS 26): `selftest-capture ok: 1024x768 JPEG, 42651 bytes` (that runner's screen is
     1024×768, so no downscale). The `release` job was skipped, as it should be without a tag. Linux tests green.
+  - b8a805c (run 53010619895; in `onitry/` only the release notes changed): Intel green. The Apple Silicon job never
+    started: cancelled after 15 min with "The job was not acquired by Runner of type hosted even after multiple
+    attempts" and a GitHub notice about macOS arm64 capacity. One re-run of the failed job (attempt 2) passed:
+    `selftest-capture ok: 1024x768 JPEG, 32034 bytes`. Artifacts 25.9 MB (arm64) and 27.7 MB (Intel). The gotcha is
+    now in ARCHITECTURE (Mac app) and the checklist (C2).
+  - The docs-only commit 18f0e86 started no Mac build (the `onitry/**` path filter), as intended.
   - Runner images: `macos-15-intel` is macOS 15 (`macos-15` 20261215.0925); `macos-latest` is `macos-26-arm64`
     (20261215.0569).
 - **Checked outside the repo (2026-12-31):**
@@ -93,7 +99,8 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
     there.
 - **Known issues:**
   - `website-deploy` (efdfd6f, 2026-12-28) predates the copy changes above; deploy after the release (checklist D3).
-  - `main` is still 9cc9251 (October layout), 217 commits behind with 0 ahead.
+  - `main` is still 9cc9251 (October layout), 220 commits behind the branch with 0 ahead (counting this entry's last
+    commit), so updating it is a fast-forward.
   - No release exists: `/releases/latest` answers 302 to the empty Releases page (LAUNCH said 404; corrected there).
 - **Left:** `docs/FULLFOCUS_LAUNCH.md` for the owner; `docs/PLAN.md` for agents.
 
