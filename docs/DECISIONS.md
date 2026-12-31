@@ -2,6 +2,42 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## Full Focus captures with Pillow, not OpenCV; the build checks the minimum macOS (2026-12-31)
+
+- **Found:** the Mac CI logs installed `opencv_python-5.1.0.95-…-macosx_15_0` and `numpy-2.4.6-…-macosx_14_0` wheels on both
+  architectures, while `Info.plist` promises `LSMinimumSystemVersion` 11.0. A Mac on macOS 11–14 would download the app
+  and fail to load cv2/numpy (dyld refuses a library built for a newer macOS). Nobody had noticed: the CI Macs run
+  macOS 15 or later, where everything loads.
+- **Decision:** `capture/screen.py` uses Pillow (already a dependency) for the colour conversion, the resize and the
+  JPEG. cv2 and numpy were used only there; they move to `classwatch/requirements-room.txt` (ClassWatch needs them) and
+  are excluded from the bundle. Resize filter `Image.Resampling.BOX`: an area average like OpenCV's `INTER_AREA`, good
+  for shrinking text-heavy screens. (Size of the `.dmg` before and after: PROGRESS 2026-12-31.)
+- **And a guard:** `packaging/check_min_macos.py` fails the build if any Mach-O in `Onitry.app` needs a newer macOS than
+  `LSMinimumSystemVersion`. Its first run caught a second case: libX11/libxcb (macOS 14, from Homebrew on the runner)
+  pulled in through mss's Linux backend; fixed by excluding `mss.linux` and `mss.windows`.
+- **Rejected:** raising `LSMinimumSystemVersion` to 15 (shuts out every Mac that can't run macOS 15, e.g. MacBook Airs
+  from 2019 and earlier); pinning older OpenCV/numpy releases with older wheels (a pin rots, misses fixes, and each
+  wheel's minimum would still need checking, for two libraries Full Focus barely used: one colour conversion, one
+  resize, one JPEG encode).
+- **Not verified:** that the app runs on macOS 11–14. The check proves no binary *declares* a newer minimum; an API
+  missing at runtime on an old macOS would still fail. Needs a person with an older Mac.
+
+## Releases are drafts; the self-test checks the keyring backend's module (2026-12-31)
+
+- **Decision:** a `v*` tag makes a **draft** release from one `release` job after both Mac builds pass (both `.dmg`
+  files plus `SHA256SUMS.txt`, notes from `onitry/packaging/RELEASE_NOTES.md`). The person downloads the exact files,
+  tests them on a Mac, then presses Publish. The website's Download button (`/releases/latest`) only sees published
+  releases, so nothing reaches users before that click.
+- **Why:** before, each Mac job ran `gh release view || gh release create` itself: two jobs could both see no release
+  and race; a release went public before anyone had tried the files; the notes said "right-click it and choose Open",
+  which macOS 15 no longer accepts for an unnotarized app.
+- **Keyring:** `--selftest` printed `keyring backend: Keyring`, which is the class name of both the macOS backend and
+  keyring's `fail` fallback (used when no backend is found, e.g. if the frozen app lacks keyring's entry-point
+  metadata). It now prints `module.class` and fails on `keyring.backends.fail` or an empty `chainer`; the spec bundles
+  `copy_metadata("keyring")`.
+- **Rejected:** publishing straight from CI (no human check of the files); a separate release workflow triggered by a
+  published release (more moving parts for one person).
+
 ## Privacy: one page per product at #/<product>/privacy (2026-12-28)
 
 - **Decision:** each product (Full Focus, ClassWatch, Inkwell, Timecheck) has its own policy page at

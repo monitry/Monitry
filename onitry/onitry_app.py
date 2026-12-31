@@ -3,6 +3,7 @@
     Onitry.app            opens the Full Focus window
     Onitry --selftest     imports everything the app needs and exits 0 (used by CI to check a build)
     Onitry --selftest-gui builds the window and the permission dialog, then exits 0 (CI; needs a screen)
+    Onitry --selftest-capture takes one screenshot the way a check does and decodes it, in memory only (CI)
 
 From a checkout you can still run `python gui.py` or `python menubar.py` as before.
 """
@@ -86,12 +87,40 @@ def selftest_gui() -> int:
     return 0
 
 
+def selftest_capture() -> int:
+    """Take one screenshot with capture.screen.grab_screenshot (what every check sends) and decode the JPEG, then drop it.
+    Nothing is written to disk or sent anywhere. Proves the bundled mss + CoreGraphics + Pillow path runs; it says nothing
+    about the Screen Recording permission (without it macOS can hand over the desktop alone)."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    from capture import screen
+
+    try:
+        data = base64.b64decode(screen.grab_screenshot())
+        with Image.open(io.BytesIO(data)) as img:
+            img.load()  # decode every pixel, not just the header
+            fmt, (width, height) = img.format, img.size
+    except Exception as exc:
+        print(f"selftest-capture FAILED: {type(exc).__name__}: {exc}")
+        return 1
+    if fmt != "JPEG":
+        print(f"selftest-capture FAILED: got {fmt}, not a JPEG")
+        return 1
+    print(f"selftest-capture ok: {width}x{height} JPEG, {len(data)} bytes, kept in memory only")
+    return 0
+
+
 def main() -> int:
     multiprocessing.freeze_support()  # needed in a frozen app before anything else
     if "--selftest" in sys.argv:
         return selftest()
     if "--selftest-gui" in sys.argv:
         return selftest_gui()
+    if "--selftest-capture" in sys.argv:
+        return selftest_capture()
     import gui
 
     gui.main()

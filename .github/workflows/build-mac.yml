@@ -62,6 +62,14 @@ jobs:
           if kill -0 $PID 2>/dev/null; then kill $PID; echo "selftest-gui hung"; exit 1; fi
           wait $PID
 
+      - name: Take one screenshot with the bundled app (in memory; nothing is saved or sent)
+        run: |
+          dist/Onitry.app/Contents/MacOS/Onitry --selftest-capture &
+          PID=$!
+          for i in $(seq 1 30); do kill -0 $PID 2>/dev/null || break; sleep 1; done
+          if kill -0 $PID 2>/dev/null; then kill $PID; echo "selftest-capture hung"; exit 1; fi
+          wait $PID
+
       - name: Open the app for a few seconds (it must start and stay up)
         run: |
           open dist/Onitry.app
