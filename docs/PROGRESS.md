@@ -89,6 +89,8 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
   - So the API age rule is unclear for students. This is decision A2 in the checklist.
   - Apple Developer Program: legal age of majority, 18 on Apple's comparison page.
   - Artifacts expire after 90 days (`expires_at` 2027-03-31).
+  - The name: a web search found "Pomodoro Timer - Full Focus" (iPhone, apps.apple.com/app/id6769541458) and "Full Focus"
+    (iPad, apps.apple.com/us/app/-/id6760304448); no Mac app with that name. Not a trademark search. In checklist A8.
 - **Not verified:**
   - the `release` job (runs only on a tag; no tag pushed);
   - the app on macOS 11–14;

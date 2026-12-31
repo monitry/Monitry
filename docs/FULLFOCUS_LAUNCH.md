@@ -52,7 +52,7 @@ Write your answers down and tell the agent; most need a small change it can make
 | A5 | **Timecheck link at launch** | launch without (the store Timecheck can't talk to the app; the site already says "source copy only") / wait | Launch without; add it in an update (Part F) | nothing now |
 | A6 | **ClassWatch** | keep its "experimental" page, leave it out of the announcement / remove the page | Keep the page, don't announce it | nothing now |
 | A7 | **Version number** | `v1.0.0`, or `v0.9.0` to say "beta" | `v1.0.0` | the tag in Part C |
-| A8 | **Name** | the repo and org are "Monitry", the product "Onitry" | Leave it for launch (GitHub redirects after a rename, but every link on the site would change) | nothing now |
+| A8 | **Name** | the repo and org are "Monitry", the product "Onitry". Also: the App Store already has a "Pomodoro Timer - Full Focus" (iPhone) and a "Full Focus" (iPad); a web search on 2026-12-31 found no Mac app with the name (not a trademark search) | Leave it for launch (GitHub redirects after a rename, but every link on the site would change). Say "Full Focus for Mac" or "Onitry Full Focus" when you post, so people don't land on those apps | nothing now |
 | A9 | **Git history** | leave / rewrite | Leave it. The repo is already public, so a rewrite can't take anything back. If a real secret is in it, revoke the secret instead | nothing |
 | A10 | **About page** | 2–3 sentences about you, or remove the placeholder | Your call | send the text to the agent (marker `OWNER` in `website/src/pages/About.jsx`) |
 
