@@ -45,6 +45,26 @@ Inkwell), upload the zip to the existing item, submit.
 - Visibility: Public, Unlisted (only people with the link), or Private (test users). Unlisted is a good first step if you
   want to try the store build on your own machine before telling anyone.
 
+## Listing text: what the store rejected
+
+- **2026-12-31: Timecheck 0.9.0 rejected.** Violation type "Spam and Placement in the Store", reference **Yellow Argon**:
+  "Having excessive keywords in the item's description", quoting "YouTube, Reddit, Instagram, TikTok, X, Netflix,
+  Twitch, Facebook" (the default gated sites, in the description's gate bullet). "How to rectify: Remove the excessive
+  keywords in the description and resubmit the item." Fixed 2027-01-01 in `docs/extensions/store-description-timecheck.txt`.
+  The rejection names only the description, so the same 0.9.0 package is resubmitted. Not verified that the dashboard
+  takes it without a new upload; if it doesn't, bump Timecheck to 0.9.1 and rebuild.
+- Google's keyword-spam guidance ([policy update, 2021](https://developer.chrome.com/blog/policy-update-kwspam-and-circumvention),
+  [spam policy FAQ](https://developer.chrome.com/docs/webstore/program-policies/spam-faq); read through search results,
+  because this sandbox can't reach developer.chrome.com): no lists of sites, brands or keywords that add nothing, and no
+  keyword more than 5 times (more can bring extra scrutiny).
+- So the listing says "a short list of popular video and social sites" and never lists them. The host-permission
+  justification (Privacy practices tab) still names the domains: reviewers need them there, and it isn't shown on the
+  listing. The extension's own help (`timecheck/docs.html`) and the website may name them; they aren't store metadata.
+- `tests/store-text.test.js` fails if the Timecheck description names a default gated site (read from the manifest's
+  `host_permissions`), uses a keyword more than 5 times, or if either description is over 16,000 characters.
+- Inkwell's description (submitted 2026-12-29) names Desmos once and the TI-84 twice and lists only its own features.
+  Not changed: it was already submitted, and changing it would mean another review.
+
 ## Timecheck
 
 **Name**: Timecheck
@@ -53,30 +73,10 @@ block days, nudges and a weekly review.
 **Category**: Productivity → Workflow & Planning (or "Productivity")
 **Language**: English
 
-**Description** (paste as is):
-
-```
-Timecheck is a planner and focus timer that lives in Chrome's side panel.
-
-PLAN THE DAY
-• A queue for today: type what you need to do, and how long it takes. Timecheck lays it out around your classes and shows when each thing will start and finish.
-• A/B/C/D block days: tell it your rotation once and it knows which classes you have today, skipping holidays.
-• Week view, due dates, and a list of things to do when there's "nothing" to do.
-
-FOCUS
-• Start a focus block on any task. The timer runs in the toolbar and the side panel, rings when it ends, and moves to the next thing.
-• While a block runs, distracting sites (YouTube, Reddit, Instagram, TikTok, X, Netflix, Twitch, Facebook, and any you add) are gated: you see what you should be doing instead. Allow one video or page when you need it.
-• Breaks with a daily budget, and an off-switch code if you really need out.
-
-LOOK BACK
-• Done today, a log of every block, and a weekly review with your hours by subject, your streak, and what you said about each block.
-• Nudges when you've been away from your plan for a while, only during your work hours.
-
-PRIVATE BY DESIGN
-• No account, no server, no analytics. Everything stays in your browser (chrome.storage). Back up to a file and restore whenever you like.
-
-Works with Inkwell (notes and graphing calculator, also free): send a block from your notes to the queue.
-```
+**Description** (the dashboard's Description field): paste all of `docs/extensions/store-description-timecheck.txt`
+(1,427 characters). Rewritten 2027-01-01 after the store rejected the first text, see "Listing text: what the store
+rejected" above: the gate bullet no longer names the default sites, and no keyword is used more than 5 times ("block"
+was used 6 times).
 
 **Single purpose** (Privacy practices tab):
 

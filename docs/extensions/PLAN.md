@@ -5,6 +5,12 @@ What is being worked on now, what is queued, and why. Update it when a task star
 
 Last updated: 2027-01-01.
 
+**Now (2027-01-01): Timecheck's store listing, second try.** The store rejected Timecheck 0.9.0 on 2026-12-31 for keyword
+spam (Yellow Argon): the description named the default gated sites. The fixed text is
+`store-description-timecheck.txt` (see `STORE.md`, "Listing text: what the store rejected"). Waiting on the user: paste it
+into the Description field and resubmit. Then: Inkwell 1.89.1 built with `--timecheck-id <Timecheck's item ID>` (the ID
+is in the dashboard already; the user sends it), uploaded to the existing Inkwell item.
+
 **Done 2026-12-28:** store privacy-policy URLs are website pages (`#/inkwell/privacy`, `#/timecheck/privacy`; see
 `STORE.md`). Queued, small: an "off" button for Inkwell's "Notes for the site you're on" (`chrome.permissions.remove({
 permissions: ['tabs'] })`, then update the Inkwell privacy page, which says there's no switch yet).

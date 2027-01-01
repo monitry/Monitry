@@ -5,6 +5,38 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2027-01-01: Timecheck's store listing rewritten after a keyword-spam rejection
+
+- **What happened:** the Chrome Web Store rejected Timecheck 0.9.0 (violation date 2026-12-31). Violation type "Spam and
+  Placement in the Store", reference ID **Yellow Argon**: "Having excessive keywords in the item's description", quoting
+  "YouTube, Reddit, Instagram, TikTok, X, Netflix, Twitch, Facebook". The user sent a screenshot of the notice: "fix".
+- **Cause:** the description's gate bullet, "While a block runs, distracting sites (YouTube, Reddit, Instagram, TikTok, X,
+  Netflix, Twitch, Facebook, and any you add) are gated…". Also "block" was used 6 times; Google flags more than 5.
+- **Changed:**
+  - `docs/extensions/store-description-timecheck.txt` (new, 1,427 characters) is the text to paste. The gate bullet now
+    says "…the sites that distract you are gated… Timecheck starts with a short list of popular video and social sites,
+    and you can add or remove any in settings." The log line says "session" instead of "block". The Inkwell line says
+    "add a note to your queue from Inkwell's menu" (the menu item is "Add to Timecheck queue" in `inkwell/app.js`). The
+    most-used keyword is now "focus", 4 times.
+  - `docs/extensions/STORE.md`: a new section, "Listing text: what the store rejected" (the rejection, Google's rules,
+    what the test checks). The Timecheck Description now points at the file; the inline copy is gone.
+  - `tests/store-text.test.js` (new, 3 tests); ARCHITECTURE (store builds, Testing), DECISIONS, PLAN.
+- **Verified:**
+  - `node --test tests/store-text.test.js` fails on the rejected text (2 of 3 fail: `"youtube" is in the description`,
+    and a keyword over 5) and passes on the new text.
+  - All unit tests: `node --test tests/*.test.js timecheck/tests/planner.test.js`, 244 pass.
+- **Checked outside the repo:** search results for Google's keyword-spam guidance (the 2021 policy update and the spam
+  policy FAQ): lists of sites, brands or keywords without added value, and one keyword more than 5 times.
+  developer.chrome.com itself is blocked in this sandbox, so its troubleshooting entry for Yellow Argon wasn't read.
+- **Kept:** the host-permission justification still names the domains (reviewers need them, and it isn't shown on the
+  listing). `timecheck-3.png` shows "youtube.com" as plain text on the gate page (no logo); the rejection didn't mention
+  screenshots.
+- **Not verified:** that the new text passes review; whether the dashboard resubmits 0.9.0 without a new upload.
+- **Left for the user:** paste the new text into Timecheck's Description (Store listing tab), save, and submit for
+  review. Send Timecheck's item ID for the Inkwell 1.89.1 upload (D2 in `docs/FULLFOCUS_LAUNCH.md`).
+
+---
+
 ## 2027-01-01: `main` now holds the extensions (the site's ZIP link and the `main` privacy URL work)
 
 - At the owner's go-ahead, `main` in `monitry/Monitry` was fast-forwarded to `claude/bold-davinci-spz652` (9cc9251 →

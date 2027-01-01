@@ -1838,7 +1838,11 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
   description without Onitry (checked ≤ 132 characters). Its ID on the store will differ from the development one.
 - `checkRefs` fails the build if a page's `src`/`href`, an `importScripts`, or a manifest path names a missing file.
 - Order of first upload (IDs): Timecheck first, then build Inkwell with `--timecheck-id <its store ID>`. Details and listing text:
-  `docs/STORE.md`.
+  `docs/extensions/STORE.md`. The Description fields are pasted from `docs/extensions/store-description-{inkwell,timecheck}.txt`.
+- `tests/store-text.test.js` (2027-01-01, after the store rejected Timecheck's first description for keyword spam): both
+  description files ≤ 16,000 characters; Timecheck's names none of the default gated sites (the labels of
+  `timecheck/manifest.json` `host_permissions` like `*://*.youtube.com/*`, one-letter ones skipped) and uses no word of 4+
+  letters more than 5 times (function words like "your" don't count).
 - `tests/build-store.test.js` builds into a temp dir and checks the manifests, the stubbed bridge, the forced-off setting and
   the store seeds. `E2E_TIMECHECK=build/store/timecheck node tests/e2e/run.js …` runs the Timecheck e2e files against the
   build (`tests/e2e/lib.js` then derives the unpacked ID: first 32 hex digits of sha256(absolute path), 0–f → a–p).
@@ -1900,7 +1904,7 @@ Chrome can't load files outside an extension's folder, hence the copies. Never e
 ## Testing
 
 - Unit: `node --test tests/*.test.js timecheck/tests/planner.test.js` (math engine, contour, crop, drawing ops, shared drift, periodic
-  table data, planner logic, palette contrast, a seeded fuzz of the calculator in `tests/fuzz.test.js` and of the Timecheck parsers in `tests/fuzz-planner.test.js`). 241 tests at last run (2026-12-27, after the move into `inkwell/`), including `tests/build-store.test.js` and `tests/guide.test.js`.
+  table data, planner logic, palette contrast, a seeded fuzz of the calculator in `tests/fuzz.test.js` and of the Timecheck parsers in `tests/fuzz-planner.test.js`). 241 tests at last run (2026-12-27, after the move into `inkwell/`), including `tests/build-store.test.js` and `tests/guide.test.js`; 244 since 2027-01-01 (`tests/store-text.test.js`, the store listing text).
 - E2E: `node tests/e2e/run.js [filter ...]` (any number of name filters; the summary lists the files it ran. Until 2026-12-06 only the first
   filter was read, so a multi-filter run silently ran just one file). `tests/e2e/lib.js` finds Playwright (`PLAYWRIGHT_PATH`, `playwright`, or
   `/opt/node22/lib/node_modules/playwright`) and Chromium (`CHROME` or `/opt/pw-browsers`), launches with both extensions

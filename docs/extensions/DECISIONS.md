@@ -2,6 +2,19 @@
 
 Rule: see `CLAUDE.md`. Add an entry when you choose between approaches. Format: decision, reason, rejected alternatives.
 
+## Timecheck's store description describes the gate without naming any site (2027-01-01)
+
+- **Decision:** the listing says Timecheck "starts with a short list of popular video and social sites" that the user can
+  edit, and names none of them. The text is `docs/extensions/store-description-timecheck.txt`; `tests/store-text.test.js`
+  keeps it that way.
+- **Why:** the store rejected 0.9.0 on 2026-12-31 (Yellow Argon, keyword spam) over the list "YouTube, Reddit, Instagram,
+  TikTok, X, Netflix, Twitch, Facebook". Google's guidance counts lists of sites or brands as spam, and flags a keyword
+  used more than 5 times ("block" was used 6 times).
+- **Rejected:**
+  1. An appeal: the text did list brands, so an appeal would most likely fail and cost days.
+  2. Naming two or three examples ("like YouTube"): still third-party brands in the metadata, for little gain.
+  3. Keeping the text inline in `STORE.md`: the pasted text is now one file that a test can read, so there's one source.
+
 ## Inkwell's store screenshots are real captures of the side panel (2026-12-27)
 
 - **Decision:** inkwell-1…5 are screenshots of a whole headful Chromium window under Xvfb, with Inkwell in Chrome's own

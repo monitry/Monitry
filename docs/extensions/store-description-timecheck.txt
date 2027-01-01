@@ -1,0 +1,20 @@
+Timecheck is a planner and focus timer that lives in Chrome's side panel.
+
+PLAN THE DAY
+• A queue for today: type what you need to do, and how long it takes. Timecheck lays it out around your classes and shows when each thing will start and finish.
+• A/B/C/D block days: tell it your rotation once and it knows which classes you have today, skipping holidays.
+• Week view, due dates, and a list of things to do when there's "nothing" to do.
+
+FOCUS
+• Start a focus block on any task. The timer runs in the toolbar and the side panel, rings when it ends, and moves to the next thing.
+• While a focus block runs, the sites that distract you are gated: you see what you should be doing instead. Timecheck starts with a short list of popular video and social sites, and you can add or remove any in settings. Allow one video or page when you need it.
+• Breaks with a daily budget, and an off-switch code if you really need out.
+
+LOOK BACK
+• Done today, a log of every session, and a weekly review with your hours by subject, your streak, and what you said about each session.
+• Nudges when you've been away from your plan for a while, only during your work hours.
+
+PRIVATE BY DESIGN
+• No account, no server, no analytics. Everything stays in your browser (chrome.storage). Back up to a file and restore whenever you like.
+
+Works with Inkwell (notes and graphing calculator, also free): add a note to your queue from Inkwell's menu.
