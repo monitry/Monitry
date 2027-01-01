@@ -33,9 +33,8 @@ Not done by anyone yet (Part B is how you do it):
   System Events prompt, notifications, idle, pause, the spending limit stopping a session, the summary.
 - macOS 11–14, and installing a new version over an old one.
 
-Not public yet: there is no release (the site's **Download for Mac** button lands on an empty Releases page), and `main`
-is the October version (old folder layout), so the site's "run from source" steps and the extensions zip are broken until
-`main` is updated (Part C).
+Not public yet: there is no release (the site's **Download for Mac** button lands on an empty Releases page). `main` was
+brought up to date on 2027-01-01 (C1), so the site's "run from source" steps and the extensions zip work again.
 
 ---
 
@@ -78,7 +77,8 @@ What you need:
 
 - [ ] **B1. Get the test build.** No release exists yet, so use the build GitHub made today:
   1. Open github.com/monitry/Monitry → **Actions** → **Build Mac app**.
-  2. Pick the newest green run on `claude/bold-davinci-spz652` (commit `f832fc0` or later).
+  2. Pick the newest green run on `main` or `claude/bold-davinci-spz652` (commit `f832fc0` or later; for example
+     `main`'s run of 2027-01-01, commit `a7ec348`).
   3. Scroll to **Artifacts** and download **Onitry-apple-silicon** or **Onitry-intel** (you must be signed in). It
      unzips to a `.dmg`. Artifacts are kept for 90 days.
 - [ ] **B2. Install.**
@@ -150,13 +150,12 @@ Gate: B2–B10 behave as expected, or the agent has fixed what didn't and you re
 
 ## Part C: release (about 30 minutes)
 
-- [ ] **C1. Update `main`.** Tell the agent "fast-forward main to the branch". `main` has nothing the branch lacks, so
-  this adds commits and loses nothing. Or do it yourself on GitHub with a pull request from `claude/bold-davinci-spz652`
-  into `main`.
-  - Why: `main.zip` and `git clone` then get the new layout, so the site's source install and the extensions download
-    work.
-  - This also starts CI on `main`.
-- [ ] **C2. Tag.** Tell the agent "tag v1.0.0 on main and push the tag", or in Terminal on an up-to-date clone:
+- [x] **C1. Update `main`.** Done 2027-01-01, at your go-ahead: fast-forwarded from 9cc9251 (October) to a7ec348, the
+  branch's head then. `main.zip` and `git clone` now get the new layout, so the site's source install and the
+  extensions download work.
+  - New work still lands on `claude/bold-davinci-spz652` first; `main` only moves when you say so.
+- [ ] **C2. Tag.** Tell the agent "tag v1.0.0". If the branch has commits `main` lacks (fixes from Part B), the agent
+  first fast-forwards `main` again, then tags `main` and pushes the tag. Or in Terminal on an up-to-date clone:
   `git tag v1.0.0 origin/main && git push origin v1.0.0`.
   - The tag starts **Build Mac app**: usually about 10 minutes (a 2–3 minute build per Mac, plus waiting for a free
     one).

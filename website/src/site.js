@@ -17,8 +17,8 @@ export const PRIVACY_UPDATED = "2026-12-28"; // shown on the privacy pages (#/pr
 // timecheck/ folders (before that: Craig47313/ChromeExtensionTest).
 export const EXTENSIONS_REPO_URL = "https://github.com/monitry/Monitry";
 export const EXTENSIONS_ISSUES_URL = `${EXTENSIONS_REPO_URL}/issues`;
-// Holds the extensions once branch claude/bold-davinci-spz652 is merged to main (on 2026-12-27 main didn't have them yet).
-// Merge before deploying the site.
+// main holds the extensions since 2027-01-01 (fast-forwarded to the work branch; before that main didn't have them).
+// main lags the work branch until the owner moves it: bring it up to date before deploying the site.
 export const EXTENSIONS_ZIP_URL = `${EXTENSIONS_REPO_URL}/archive/refs/heads/main.zip`;
 // Chrome Web Store pages. Empty until the store approves each item; the pages then show a "coming soon" note instead of
 // a button. Paste the listing URL (https://chromewebstore.google.com/detail/...) here once it exists.

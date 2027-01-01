@@ -4,7 +4,10 @@ Keep this file in step with the code. See `CLAUDE.md` for the rule. Last full re
 
 Product: **Onitry**, a macOS app that watches your screen with Claude and interrupts you when you drift. Free; the user
 brings an Anthropic API key. Two products share the code: **Full Focus** (screen) and **ClassWatch** (camera, experimental).
-GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652` (contains `main` merged in; no PR opened).
+GitHub repo: `monitry/Monitry`. Work branch: `claude/bold-davinci-spz652`. `main` was fast-forwarded to it on 2027-01-01
+(9cc9251 → a7ec348; no PR) and otherwise lags it: work lands on the branch, and `main` moves only when the owner says so.
+`main` is what the site's `EXTENSIONS_ZIP_URL` (`main.zip`), the source install (`git clone`) and the `blob/main/...`
+privacy URL serve.
 
 ## Repository layout (since 2026-12-27: one repo for the suite)
 

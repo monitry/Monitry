@@ -193,9 +193,9 @@ host (pushed to `website-deploy` on 2026-12-28; uploading to Porkbun is the user
 The short text is `PRIVACY-EXTENSIONS.md` at the repo root (it was `PRIVACY.md` in the old extensions repo); keep it
 and the website pages saying the same. Its URLs, as fallbacks:
 
-1. `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` once `claude/bold-davinci-spz652` is merged to
-   `main` (not yet: on 2026-12-28 the user said not to push to `main`), or
-   `https://github.com/monitry/Monitry/blob/claude/bold-davinci-spz652/PRIVACY-EXTENSIONS.md` until then.
+1. `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` (works since 2027-01-01, when `main` was
+   fast-forwarded to `claude/bold-davinci-spz652`), or the branch copy
+   `https://github.com/monitry/Monitry/blob/claude/bold-davinci-spz652/PRIVACY-EXTENSIONS.md`, which also still works.
 2. The old URL, `https://github.com/Craig47313/ChromeExtensionTest/blob/claude/bold-davinci-spz652/PRIVACY.md`, keeps
    working as long as that repo and branch exist (the move to Monitry was not pushed there), and shows the same text.
 3. (Done 2026-12-28: the website pages above.)

@@ -2,7 +2,7 @@
 
 **Full Focus (the Mac app): the owner's step-by-step checklist is [`FULLFOCUS_LAUNCH.md`](FULLFOCUS_LAUNCH.md)**
 (2026-12-31: decisions, Mac test script, release, website, announcement). The sections below are the earlier plans and
-their status, kept for history.
+their status, kept for history. 2027-01-01: `main` was fast-forwarded to the work branch (checklist C1; no pull request).
 
 ## Suite launch, December 2026: the two Chrome extensions first (added 2026-12-23)
 
@@ -140,6 +140,8 @@ before announcing.
 - Add `LICENSE`; remove personal data and placeholder URLs; `git rm -r --cached website/node_modules`
   (it is already in `.gitignore`); stop committing `website/dist` to `main`.
 - Merge `claude/bold-davinci-spz652` into `main` (needs a pull request; not opened yet).
+  - Note (2027-01-01): done as a fast-forward push at the owner's go-ahead (9cc9251 → a7ec348); no pull request needed.
+    `main` no longer tracks `website/dist` or `node_modules`; `LICENSE` is still open (checklist A1).
 - Tag `v1.0.0`; write release notes.
 
 ### 6. Deploy

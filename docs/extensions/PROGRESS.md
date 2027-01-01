@@ -5,6 +5,19 @@ Each entry: what, why, files, how verified, not verified, known issues, what's l
 
 ---
 
+## 2027-01-01: `main` now holds the extensions (the site's ZIP link and the `main` privacy URL work)
+
+- At the owner's go-ahead, `main` in `monitry/Monitry` was fast-forwarded to `claude/bold-davinci-spz652` (9cc9251 →
+  a7ec348). Details are in `docs/PROGRESS.md`.
+- Effect on the extensions:
+  - The website's `EXTENSIONS_ZIP_URL` (`archive/refs/heads/main.zip`) now has `inkwell/` and `timecheck/` (downloaded
+    and listed).
+  - `https://github.com/monitry/Monitry/blob/main/PRIVACY-EXTENSIONS.md` exists (`git show origin/main:PRIVACY-EXTENSIONS.md`).
+- Verified on `main`: `Tests` unit 241/241; e2e "all passed (17 files)".
+- No extension code changed. The store items are untouched.
+
+---
+
 ## 2026-12-29: Timecheck's store screenshots show the side panel
 
 The user asked for Timecheck's store screenshots to show it only in the side panel. Before, they were page screenshots

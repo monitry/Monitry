@@ -112,8 +112,9 @@ store manifests made by `scripts/build-store.js`, `timecheck/README.md`, `timech
   deleted on uninstall; ⋯ → Back up all notes. Timecheck has ⚙ → Export backup.
 - Store listings are not live yet: `INKWELL_STORE_URL` / `TIMECHECK_STORE_URL` in `site.js` are `""`, so the pages show
   "Coming to the Chrome Web Store" and a load-unpacked route. Paste the listing URLs there once approved.
-- `EXTENSIONS_ZIP_URL` points at that repo's `main` branch. On 2026-12-26 `main` did not yet hold the extensions (the code
-  was on `claude/bold-davinci-spz652`), so merge before deploying the site or the download is wrong.
+- `EXTENSIONS_ZIP_URL` points at that repo's `main` branch. Since 2027-01-01 `main` holds the extensions (fast-forwarded to
+  `claude/bold-davinci-spz652`; before that the code was only on the branch). `main` lags the branch until the owner
+  says to move it, so bring it up to date before deploying a site that describes newer extension versions.
 - Inkwell's manifest has no `key`, so an unpacked copy from a different folder gets a new ID and empty storage. The
   install text says to update in the same folder and back up first.
 - The source Timecheck's weekly review sends `weekStats()` (totals, task titles, gate-pass reasons, moods) to Onitry,

@@ -3,6 +3,40 @@
 Rule: see `CLAUDE.md`. Add an entry for every change. Don't edit old entries except to add a correction note beneath.
 Each entry: what, why, files, how verified, not verified, known issues, what's left.
 
+## 2027-01-01: `main` fast-forwarded to the work branch (checklist C1)
+
+- **Why:** the owner pressed "Fast-forward main", answering "Fast-forward main to the work branch now? It fixes the
+  site's extensions ZIP and source install." Until then `main` was 9cc9251 (2026-10-19, the October layout), so
+  `main.zip` (the site's `EXTENSIONS_ZIP_URL`), `git clone` (the Docs' source install) and
+  `blob/main/PRIVACY-EXTENSIONS.md` served the old layout, without the extensions.
+- **What:** `git push origin a7ec348:refs/heads/main`, no force: `9cc9251..a7ec348`, 222 commits. Checked first with
+  `git merge-base --is-ancestor`: `main` had nothing the branch lacked. No pull request.
+- **Verified:**
+  - Right after the push, `origin/main` = `origin/claude/bold-davinci-spz652` = a7ec348.
+  - `https://github.com/monitry/Monitry/archive/refs/heads/main.zip` (2.87 MB) has top-level `.github archive classwatch
+    docs inkwell onitry scripts shared tests timecheck website`, including `inkwell/manifest.json`,
+    `timecheck/manifest.json` and `onitry/gui.py`.
+  - All four workflows green on `main` at a7ec348:
+    - `CI` (run 53084703301): `ci.yml` runs only on `main` and pull requests, so this was its first run on the new
+      layout (the last was 9cc9251, 2026-10-19). On `macos-26-arm64`: 274 Onitry tests OK, 52 ClassWatch tests OK,
+      `ruff` passes; the website job builds.
+    - `Linux tests` green.
+    - `Tests` (extensions): unit 241/241; e2e "all passed (17 files)".
+    - `Build Mac app` (run 53084703263): both Macs green (the arm64 job got a runner at once this time). Capture:
+      1280×720 on macOS 15 (Intel), 1024×768 on macOS 26 (arm64). Artifacts 25.9 MB and 27.7 MB. `release` skipped
+      (no tag).
+  - The app warned that unpushed work could be lost. Both session repos (this one and `craig47313/chromeextensiontest`)
+    were clean, with nothing unpushed and no stashes.
+- **Docs changed:**
+  - FULLFOCUS_LAUNCH: C1 ticked; C2 says the agent fast-forwards `main` again before tagging; "Where things stand";
+    B1 accepts runs on `main`.
+  - PLAN; ARCHITECTURE (the `main` line); WEBSITE_BRIEF (`EXTENSIONS_ZIP_URL`); LAUNCH (top, and a note in section 5).
+  - `docs/extensions/STORE.md` (the `main` privacy URL works now) and `docs/extensions/PLAN.md`.
+  - The comment above `EXTENSIONS_ZIP_URL` in `website/src/site.js` (comment only; the built site is unchanged).
+- **Not verified:** the live site (this sandbox can't reach the domain). `website-deploy` is still efdfd6f (2026-12-28).
+- **Known:** the commit with this entry is on the branch only. `main` stays at a7ec348 until the owner's next go-ahead
+  (C2). No `LICENSE` yet (A1).
+
 
 ## 2026-12-31: Full Focus launch blockers fixed (runs on macOS 11–14 again, keyring check, draft releases); the owner's launch checklist
 

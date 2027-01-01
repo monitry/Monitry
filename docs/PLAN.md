@@ -4,7 +4,7 @@ What is being worked on now, what is queued, and why. Update it when a task star
 `PROGRESS.md`, how things work is in `ARCHITECTURE.md`, and the launch checklist (decisions only a person can make) is in
 `LAUNCH.md`. This file is the "what next" for agents.
 
-Last updated: 2026-12-31.
+Last updated: 2027-01-01.
 
 ## Now: launch Full Focus (2026-12-31)
 
@@ -20,7 +20,8 @@ Agent tasks, each waiting for the owner:
    put the macOS versions tested into `onitry/packaging/RELEASE_NOTES.md`.
 2. Part A answers: `LICENSE` and the "open source"/"free" wording (A1); audience wording on the site (A2); the model and
    cost text if Haiku 5.5 wins (A3: `config.HAIKU_MODEL`, `website/src/costModel.js`, WEBSITE_BRIEF together); About (A10).
-3. When asked: fast-forward `main` to `claude/bold-davinci-spz652` (C1); tag `v1.0.0` on `main` (C2, then watch the
+3. When asked: ~~fast-forward `main` (C1)~~ done 2027-01-01 (9cc9251 → a7ec348, the owner's go-ahead); before tagging,
+   fast-forward `main` again if the branch has moved on (it only moves when the owner says so); tag `v1.0.0` on `main` (C2, then watch the
    `release` job: it has never run); build the site and push it to `website-deploy` (D3, only after the release is
    published); store URLs into `site.js` (D2); `og:` tags once the domain is confirmed (D5).
 4. Later (Part F): the app installs its native-messaging host for the store Timecheck ID; a Timecheck update that asks
@@ -33,7 +34,7 @@ two extension URLs into the store dashboard.
 
 **Done 2026-12-27:** one repo for the suite (`inkwell/`, `timecheck/`, `onitry/`, `classwatch/`, `website/`; see
 `ARCHITECTURE.md` "Repository layout"). Next: watch `build-mac.yml` on the pushed branch (first run in the new layout);
-the user merges `claude/bold-davinci-spz652` to `main`.
+the user merges `claude/bold-davinci-spz652` to `main` (done 2027-01-01 as a fast-forward).
 
 ## Now: the extensions launch first (2026-12-23)
 
@@ -43,7 +44,7 @@ Onitry follows after a Mac test. The ordered to-do list for the user and the mar
 `docs/extensions/STORE.md` (the extensions joined this repo on 2026-12-27). Nothing in the Onitry app blocks the extensions launch.
 
 Website pages for the extensions (`#/inkwell`, `#/timecheck`) were added 2026-12-26 at the user's request. Left: paste the
-store URLs into `website/src/site.js` once approved, merge `claude/bold-davinci-spz652` to `main` here (the ZIP link and the privacy-policy link), then
+store URLs into `website/src/site.js` once approved, merge `claude/bold-davinci-spz652` to `main` here (the ZIP link and the privacy-policy link; done 2027-01-01), then
 deploy (LAUNCH.md step 9). Retake `public/shots/*.webp` after any visible UI change.
 
 ## Needs a person (blocking the Onitry launch; superseded 2026-12-31 by `docs/FULLFOCUS_LAUNCH.md`, kept for history)
